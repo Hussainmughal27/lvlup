@@ -27,7 +27,7 @@ export const DayCard: React.FC<DayCardProps> = ({
         <button
             type="button"
             onClick={onSelect}
-            className={`flex min-h-[60px] w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition-colors ${isSelected
+            className={`flex min-h-14 w-full items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition-colors ${isSelected
                     ? 'border-accent bg-elevated'
                     : 'border-line bg-surface active:bg-elevated'
                 }`}

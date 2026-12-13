@@ -31,6 +31,8 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
   const [name, setName] = useState(initialName ?? '');
   const [kcalText, setKcalText] = useState('');
   const [proteinText, setProteinText] = useState('');
+  const [carbsText, setCarbsText] = useState('');
+  const [fatText, setFatText] = useState('');
   const [qtyText, setQtyText] = useState('1');
 
   const unit = units.find((u) => u.id === unitId) ?? units[0] ?? null;
@@ -47,10 +49,14 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
       servings: Math.min(20, entered),
       perKcal: num(kcalText),
       perProteinG: num(proteinText),
+      perCarbsG: num(carbsText),
+      perFatG: num(fatText),
     };
   }
   const totalKcal = entry ? Math.round(entry.perKcal * entry.servings) : 0;
   const totalProtein = entry ? Math.round(entry.perProteinG * entry.servings) : 0;
+  const totalCarbs = entry ? Math.round(entry.perCarbsG * entry.servings) : 0;
+  const totalFat = entry ? Math.round(entry.perFatG * entry.servings) : 0;
   const unitText = food ? (isLiquid(food) ? 'ml' : 'g') : '';
 
   const bump = (dir: 1 | -1) => {
@@ -119,15 +125,31 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
                 value={proteinText}
                 onChange={(e) => setProteinText(e.target.value)}
                 inputMode="numeric"
-                placeholder="Protein g (optional)"
+                placeholder="Protein g"
+                className={fieldClass}
+              />
+              <input
+                value={carbsText}
+                onChange={(e) => setCarbsText(e.target.value)}
+                inputMode="numeric"
+                placeholder="Carbs g"
+                className={fieldClass}
+              />
+              <input
+                value={fatText}
+                onChange={(e) => setFatText(e.target.value)}
+                inputMode="numeric"
+                placeholder="Fat g"
                 className={fieldClass}
               />
             </div>
           </div>
         )}
 
-        <p className="mt-5 text-xs font-bold tracking-wider text-muted uppercase">How much?</p>
-        {food && (
+        <p className="mt-5 text-xs font-bold tracking-wider text-muted uppercase">
+          {!food ? 'How many portions?' : units.length > 1 ? 'How much?' : 'How many?'}
+        </p>
+        {units.length > 1 && (
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Unit">
             {units.map((u) => (
               <button
@@ -160,7 +182,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
             <Plus className="h-5 w-5" />
           </button>
         </div>
-        {food && unit && entry && (
+        {units.length > 1 && unit && entry && (
           <p className="mt-2 text-center text-xs font-semibold text-muted">
             {unit.id === 'portion'
               ? `${quantityLabel(qty)} × ${food.serving} = ${amountOf(unit, qty)} ${unitText}`
@@ -173,8 +195,21 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
             {totalKcal}
             <span className="text-base text-muted"> kcal</span>
           </p>
-          {totalProtein > 0 && <p className="font-mono text-sm font-bold">{totalProtein} g protein</p>}
         </div>
+        {entry && (
+          <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+            {[
+              ['Protein', totalProtein],
+              ['Carbs', totalCarbs],
+              ['Fat', totalFat],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-xl bg-bg py-2">
+                <p className="font-mono text-base font-black">{value} g</p>
+                <p className="text-[10px] font-bold tracking-wider text-muted uppercase">{label}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <button
           type="button"

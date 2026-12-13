@@ -95,6 +95,10 @@ export interface Meal {
   servings?: number; // how many portions, kcal and protein are for this many
   perKcal?: number; // for one portion
   perProteinG?: number;
+  perCarbsG?: number;
+  perFatG?: number;
+  carbsG?: number;
+  fatG?: number;
 }
 
 export type SetType = 'working' | 'warmup' | 'drop' | 'failure';

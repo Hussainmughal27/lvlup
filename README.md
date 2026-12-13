@@ -112,3 +112,15 @@ GitHub Pages serves the app under `/lvlup/`; the workflow sets `GITHUB_PAGES=tru
 - Style: Solid (plain), Glass (frosted bar and buttons, the default) or Liquid (every card and sheet is frosted glass over the wallpaper).
 - Wallpaper: none, six built-in gradients, or the person's own photo. The photo is shrunk and stored in its own IndexedDB (`atrova-wallpaper`), so it stays out of the JSON backup.
 - The streak pill on Home opens a half-height sheet with the layered flame (blue, orange or red by streak length), a counting number and this week.
+
+## Where to change things
+
+| What | Where |
+| --- | --- |
+| Words on most screens (Plan, Home, player, achievements) | `src/i18n/en.json` |
+| Words on the Calories screen | `src/screens/Nutrition.tsx` and `src/components/FoodSheet.tsx` |
+| Foods, calories, protein, fat, emoji, which units each food gets | `src/data/foods.ts` (`kind`: piece, dish, dry, glass, cup) and `src/utils/foodUnits.ts` |
+| How the 24 weeks change from block to block | `src/utils/program.ts` (`EXTRA_SETS`, `BLOCK_FOCUS`) |
+| Colours, glow, animations | `src/index.css` |
+| Space between things | the `space-y-*`, `gap-*`, `p-*` classes in each screen (`space-y-4` is the page rhythm) |
+| Height of the scrolling lists on Calories | `MEALS_HEIGHT` and `FOODS_HEIGHT` at the top of `src/screens/Nutrition.tsx` |

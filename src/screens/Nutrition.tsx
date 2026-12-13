@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ChevronRight, Plus, ScanLine, Search, X } from 'lucide-react';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { generateId, getLocalDateISO } from '../storage';
@@ -8,7 +8,15 @@ import { FadeScroll } from '../components/FadeScroll';
 import { FoodSheet } from '../components/FoodSheet';
 import { ScanSoonSheet } from '../components/ScanSoonSheet';
 import { emojiFor, Food, FOODS, FOOD_GROUPS, FoodGroup } from '../data/foods';
-import { addMealEntry, addOneMore, dailyTargets, dayTotals, MealEntry, quantityLabel } from '../utils/nutrition';
+import {
+  addMealEntry,
+  addOneMore,
+  consolidateMeals,
+  dailyTargets,
+  dayTotals,
+  MealEntry,
+  quantityLabel,
+} from '../utils/nutrition';
 
 interface NutritionProps {
   settings: UserSettings;
@@ -25,6 +33,25 @@ const Bar: React.FC<{ value: number; max: number; over?: boolean }> = ({ value, 
       className={`h-full rounded-full transition-all duration-500 ${over ? 'bg-danger' : 'bg-accent'}`}
       style={{ width: `${Math.min(100, max > 0 ? (value / max) * 100 : 0)}%` }}
     />
+  </div>
+);
+
+/** One small nutrient line: what was eaten against the goal. */
+const Macro: React.FC<{ label: string; value: number; goal: number }> = ({ label, value, goal }) => (
+  <div>
+    <div className="flex items-baseline justify-between text-[11px] font-bold">
+      <span className="text-muted">{label}</span>
+      <span className="font-mono">
+        {value}
+        <span className="text-muted">/{goal}g</span>
+      </span>
+    </div>
+    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-bg">
+      <div
+        className="h-full rounded-full bg-accent transition-all duration-500"
+        style={{ width: `${Math.min(100, goal > 0 ? (value / goal) * 100 : 0)}%` }}
+      />
+    </div>
   </div>
 );
 
@@ -56,6 +83,13 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
     else next[dateKey] = list;
     onUpdateSettings({ mealLog: next });
   };
+
+  // Older logs can have the same food on two lines. Put them together once.
+  useEffect(() => {
+    const merged = consolidateMeals(meals);
+    if (merged.length !== meals.length) setMeals(merged);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dateKey, meals]);
 
   const q = query.trim().toLowerCase();
   const matches = useMemo(
@@ -129,14 +163,10 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
               </p>
             </div>
             <Bar value={totals.kcal} max={targets.kcal} over={totals.kcal > targets.kcal} />
-            <div>
-              <div className="mb-1.5 flex justify-between text-xs font-bold">
-                <span>Protein</span>
-                <span className="font-mono">
-                  {totals.proteinG} / {targets.proteinG} g
-                </span>
-              </div>
-              <Bar value={totals.proteinG} max={targets.proteinG} />
+            <div className="grid grid-cols-3 gap-3">
+              <Macro label="Protein" value={totals.proteinG} goal={targets.proteinG} />
+              <Macro label="Carbs" value={totals.carbsG} goal={targets.carbsG} />
+              <Macro label="Fat" value={totals.fatG} goal={targets.fatG} />
             </div>
           </>
         ) : (
@@ -173,11 +203,11 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
           <button
             type="button"
             onClick={() => setScan(true)}
-            className="flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-xs font-extrabold active:opacity-70"
+            className="flex h-12 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-extrabold active:opacity-70"
           >
-            <ScanLine className="h-4 w-4" />
+            <ScanLine className="h-5 w-5" />
             Scan food
-            <span className="rounded-md bg-accent px-1.5 py-0.5 text-[9px] font-black text-accent-ink">PRO</span>
+            <span className="rounded-md bg-accent px-2 py-0.5 text-[10px] font-black text-accent-ink">PRO</span>
           </button>
         </div>
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { DayCard } from '../components/DayCard';
 import { ExerciseCard } from '../components/ExerciseCard';
+import { ChevronDown } from 'lucide-react';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { t } from '../i18n';
 import { RoutineBuilder } from '../components/RoutineBuilder';
@@ -11,7 +12,6 @@ import {
   getProgramProgress,
   getTodayWeekdayKey,
   PLAN,
-  sessionLabel,
   WEEKDAY_ORDER,
 } from '../utils/planHelpers';
 
@@ -49,14 +49,14 @@ export const Plan: React.FC<PlanProps> = ({
 }) => {
   const [editing, setEditing] = useState(false);
   const todayKey = getTodayWeekdayKey();
-  const { currentBlock, weekNumber, isPreStart } = getProgramProgress(settings.startDate);
+  const { currentBlock, isPreStart } = getProgramProgress(settings.startDate);
   const [blockId, setBlockId] = useState(currentBlock.id);
-  const [selectedDay, setSelectedDay] = useState<WeekdayKey>(todayKey);
+  const [selectedDay, setSelectedDay] = useState<WeekdayKey | null>(todayKey);
+  const [showSets, setShowSets] = useState(false);
 
   const block = PLAN.blocks.find((b) => b.id === blockId) ?? currentBlock;
   const days = getBlockDays(block);
-  const selectedSession = PLAN.week_template[selectedDay];
-  const selectedItems = selectedSession !== 'rest' ? (days[selectedSession] ?? []) : [];
+  const selectedSession = selectedDay ? PLAN.week_template[selectedDay] : 'rest';
 
   // Sets per muscle in one week of this block
   const weeklySets = new Map<MuscleGroup, number>();
@@ -70,7 +70,7 @@ export const Plan: React.FC<PlanProps> = ({
   }
 
   return (
-    <div className={embedded ? 'space-y-6' : 'space-y-6 px-4 pt-6 pb-28'}>
+    <div className={embedded ? 'space-y-4' : 'space-y-4 px-4 pt-6 pb-28'}>
       {!embedded && (
         <div>
           <h1 className="text-2xl font-black">{t('plan.title')}</h1>
@@ -110,18 +110,16 @@ export const Plan: React.FC<PlanProps> = ({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setBlockId(b.id)}
-                className={`rounded-2xl border p-3 text-left ${
+                className={`relative min-h-[60px] rounded-2xl border px-3 py-2.5 text-left ${
                   selected ? 'border-accent bg-elevated' : 'border-line bg-surface active:bg-elevated'
                 }`}
               >
-                <span className={`block text-xs font-extrabold ${selected ? 'text-accent' : ''}`}>
-                  {b.name}
-                </span>
-                <span className="mt-1 block text-[11px] font-medium text-muted">
+                <span className={`block text-[13px] font-extrabold ${selected ? 'text-accent' : ''}`}>{b.name}</span>
+                <span className="mt-0.5 block text-[11px] font-medium text-muted">
                   {t('plan.weeksRange', { start: b.weeks[0], end: b.weeks[1] })}
                 </span>
                 {isCurrent && (
-                  <span className="mt-2 inline-block rounded-md bg-accent px-1.5 py-0.5 text-[10px] font-extrabold text-accent-ink">
+                  <span className="absolute top-2 right-2 rounded-md bg-accent px-1.5 py-0.5 text-[9px] font-black text-accent-ink">
                     {t('plan.currentBadge')}
                   </span>
                 )}
@@ -129,105 +127,96 @@ export const Plan: React.FC<PlanProps> = ({
             );
           })}
         </div>
-        <Card className="space-y-2">
-          <p className="text-sm leading-relaxed">{block.focus ?? t(`plan.focus.${block.id}`)}</p>
-          <p className="text-xs leading-relaxed text-muted">
-            {t('plan.deloadNote', { week: block.weeks[1] })}
-          </p>
-          {!isPreStart && block.id === currentBlock.id && (
-            <p className="text-xs font-bold text-accent">
-              {t('plan.youAreHere', { week: weekNumber })}
-            </p>
+        <p className="px-1 text-sm leading-snug">{block.focus ?? t(`plan.focus.${block.id}`)}</p>
+        <p className="px-1 text-xs text-muted">{t('plan.deloadNote', { week: block.weeks[1] })}</p>
+
+        <div className="rounded-3xl border border-line bg-surface">
+          <button
+            type="button"
+            onClick={() => setShowSets((v) => !v)}
+            aria-expanded={showSets}
+            className="flex min-h-12 w-full items-center justify-between px-4 text-left"
+          >
+            <span className="text-sm font-extrabold">
+              {t('plan.weeklySets')} <span className="font-semibold text-muted">· {block.name}</span>
+            </span>
+            <ChevronDown className={`h-4 w-4 text-muted transition-transform ${showSets ? 'rotate-180' : ''}`} />
+          </button>
+          {showSets && (
+            <div className="space-y-2.5 px-4 pb-4">
+              {MUSCLES.filter((m) => weeklySets.has(m)).map((m) => {
+                const sets = weeklySets.get(m) ?? 0;
+                return (
+                  <div key={m} className="flex items-center gap-3">
+                    <span className="w-20 shrink-0 text-xs font-bold">{t(`muscles.${m}`)}</span>
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-bg">
+                      <div
+                        className="h-full rounded-full bg-accent"
+                        style={{ width: `${Math.min(100, (sets / BAR_MAX) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="w-6 shrink-0 text-right font-mono text-xs font-bold">{sets}</span>
+                  </div>
+                );
+              })}
+            </div>
           )}
-        </Card>
+        </div>
       </section>
 
-      {/* Weekly split */}
+      {/* Weekly split: tap a day and its exercises open right below it */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
           <SectionTitle>{t('plan.weeklySplitTitle')}</SectionTitle>
           <span className="text-[11px] text-muted">{t('plan.tapDayHint')}</span>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {WEEKDAY_ORDER.map((dayKey) => {
             const sessionKey = PLAN.week_template[dayKey];
-            const count = sessionKey === 'rest' ? 0 : (days[sessionKey] ?? []).length;
+            const isRest = sessionKey === 'rest';
+            const items = isRest ? [] : (days[sessionKey] ?? []);
+            const open = dayKey === selectedDay && !isRest;
             return (
-              <DayCard
-                key={dayKey}
-                dayKey={dayKey}
-                sessionKey={sessionKey}
-                exerciseCount={count}
-                isToday={dayKey === todayKey}
-                isSelected={dayKey === selectedDay}
-                onSelect={() => setSelectedDay(dayKey)}
-              />
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Selected day */}
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-extrabold">
-            {t(`days.${selectedDay}`)} — {selectedSession === 'rest' ? t('sessions.rest') : sessionLabel(selectedSession)}
-          </h3>
-          {selectedItems.length > 0 && (
-            <span className="text-xs font-semibold text-accent">
-              {t('today.exerciseCount', { count: selectedItems.length })}
-            </span>
-          )}
-        </div>
-        {settings.program && selectedSession !== 'rest' && onUpdateProgram && (
-          <button
-            type="button"
-            onClick={() => setEditing(true)}
-            className="min-h-10 w-full rounded-xl border border-line bg-bg text-xs font-extrabold active:bg-elevated"
-          >
-            Edit this workout: add, remove or change exercises
-          </button>
-        )}
-        {selectedSession === 'rest' ? (
-          <p className="rounded-2xl bg-bg p-3.5 text-sm text-muted">{t('plan.restSummary')}</p>
-        ) : (
-          <div className="space-y-2">
-            {selectedItems.map((item, idx) => {
-              const ex = getExerciseById(item.exerciseId);
-              if (!ex) return null;
-              return (
-                <ExerciseCard
-                  key={`${item.exerciseId}-${idx}`}
-                  exercise={ex}
-                  prescription={{ sets: item.sets, reps: item.reps }}
-                  onSelect={onSelectExercise}
+              <div key={dayKey}>
+                <DayCard
+                  dayKey={dayKey}
+                  sessionKey={sessionKey}
+                  exerciseCount={items.length}
+                  isToday={dayKey === todayKey}
+                  isSelected={open}
+                  onSelect={() => {
+                    if (!isRest) setSelectedDay((cur) => (cur === dayKey ? null : dayKey));
+                  }}
                 />
-              );
-            })}
-          </div>
-        )}
-      </Card>
-
-      {/* Weekly volume */}
-      <section className="space-y-2.5">
-        <SectionTitle>{t('plan.weeklySets')}</SectionTitle>
-        <Card className="space-y-2.5">
-          {MUSCLES.filter((m) => weeklySets.has(m)).map((m) => {
-            const sets = weeklySets.get(m) ?? 0;
-            return (
-              <div key={m} className="flex items-center gap-3">
-                <span className="w-20 shrink-0 text-xs font-bold">{t(`muscles.${m}`)}</span>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-bg">
-                  <div
-                    className="h-full rounded-full bg-accent"
-                    style={{ width: `${Math.min(100, (sets / BAR_MAX) * 100)}%` }}
-                  />
-                </div>
-                <span className="w-6 shrink-0 text-right font-mono text-xs font-bold">{sets}</span>
+                {open && (
+                  <div className="anim-page mt-1.5 space-y-2 rounded-2xl border border-line bg-surface p-2.5">
+                    {settings.program && onUpdateProgram && (
+                      <button
+                        type="button"
+                        onClick={() => setEditing(true)}
+                        className="min-h-10 w-full rounded-xl border border-line bg-bg text-xs font-extrabold active:bg-elevated"
+                      >
+                        Edit this workout
+                      </button>
+                    )}
+                    {items.map((item, idx) => {
+                      const ex = getExerciseById(item.exerciseId);
+                      if (!ex) return null;
+                      return (
+                        <ExerciseCard
+                          key={`${item.exerciseId}-${idx}`}
+                          exercise={ex}
+                          prescription={{ sets: item.sets, reps: item.reps }}
+                          onSelect={onSelectExercise}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}
-        </Card>
+        </div>
       </section>
 
       {editing && settings.program && onUpdateProgram && (() => {

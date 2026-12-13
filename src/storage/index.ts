@@ -216,6 +216,10 @@ function sanitizeMealPortion(m: Partial<Meal>): Partial<Meal> {
     servings: Math.min(1000, Math.round(m.servings * 1000) / 1000),
     perKcal: Math.min(10000, m.perKcal),
     perProteinG: finite(m.perProteinG) ? Math.min(500, Math.max(0, m.perProteinG)) : 0,
+    ...(finite(m.perCarbsG) ? { perCarbsG: Math.min(1000, Math.max(0, m.perCarbsG)) } : {}),
+    ...(finite(m.perFatG) ? { perFatG: Math.min(500, Math.max(0, m.perFatG)) } : {}),
+    ...(finite(m.carbsG) ? { carbsG: Math.min(5000, Math.max(0, Math.round(m.carbsG))) } : {}),
+    ...(finite(m.fatG) ? { fatG: Math.min(2000, Math.max(0, Math.round(m.fatG))) } : {}),
   };
 }
 

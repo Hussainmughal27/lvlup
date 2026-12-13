@@ -60,10 +60,29 @@ export interface ProgramPlan {
 const BLOCK_WEEKS = 4;
 const BLOCK_COUNT = 6; // 24 weeks, the longest span the app tracks
 
-/**
- * The shape the rest of the app already understands: sessions, a week template and blocks.
- * Every fourth week is a lighter deload week, so the body can recover.
- */
+/** Extra sets on the first two exercises of every day, block by block. Volume builds, then holds. */
+const EXTRA_SETS = [0, 1, 1, 2, 2, 2];
+const MAX_SETS = 6;
+const MAIN_LIFTS = 2;
+
+const BLOCK_FOCUS = [
+  'Learn the movements. Use weights you can control.',
+  'One more set on your first two exercises each day.',
+  'Same sets. Add weight or a rep whenever the last set felt good.',
+  'Two more sets than week 1 on your first two exercises.',
+  'Same sets. Keep adding weight when it feels good.',
+  'Hold the sets and go for your best lifts.',
+];
+
+/** A day for one block: the first exercises get the extra sets of that block. */
+function dayForBlock(exercises: Program['days'][number]['exercises'], block: number) {
+  const extra = EXTRA_SETS[block] ?? 0;
+  return exercises.map((e, i) => ({
+    ...e,
+    sets: i < MAIN_LIFTS ? Math.min(MAX_SETS, e.sets + extra) : e.sets,
+  }));
+}
+
 export function programToPlan(program: Program): ProgramPlan {
   const days: TrainingPlan['days'] = {};
   const labels: Record<string, string> = {};
@@ -79,15 +98,19 @@ export function programToPlan(program: Program): ProgramPlan {
     week_template[wd] = dayIndex === null || dayIndex === undefined ? 'rest' : sessionKeyForDay(dayIndex);
   });
 
-  const blocks = Array.from({ length: BLOCK_COUNT }, (_, i) => ({
-    id: `block${i + 1}`,
-    name: `Weeks ${i * BLOCK_WEEKS + 1} to ${(i + 1) * BLOCK_WEEKS}`,
-    weeks: [i * BLOCK_WEEKS + 1, (i + 1) * BLOCK_WEEKS] as [number, number],
-    focus:
-      i === 0
-        ? 'Learn the movements and build the habit. Use weights you can control.'
-        : 'Add a little weight or one more rep whenever the last set felt good.',
-  }));
+  const blocks = Array.from({ length: BLOCK_COUNT }, (_, i) => {
+    const blockDays: TrainingPlan['days'] = {};
+    program.days.forEach((d, di) => {
+      blockDays[sessionKeyForDay(di)] = dayForBlock(d.exercises, i);
+    });
+    return {
+      id: `block${i + 1}`,
+      name: `Block ${i + 1}`,
+      weeks: [i * BLOCK_WEEKS + 1, (i + 1) * BLOCK_WEEKS] as [number, number],
+      days: blockDays,
+      focus: BLOCK_FOCUS[i] ?? '',
+    };
+  });
 
   return { plan: { blocks, week_template, days }, labels };
 }

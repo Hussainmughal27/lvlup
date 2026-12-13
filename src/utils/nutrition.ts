@@ -63,15 +63,29 @@ export interface MealEntry {
   servings: number;
   perKcal: number;
   perProteinG: number;
+  perCarbsG: number;
+  perFatG: number;
 }
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
-function mealFrom(entry: MealEntry, servings: number): Pick<Meal, 'kcal' | 'proteinG' | 'servings'> {
+function mealFrom(entry: MealEntry, servings: number): Pick<Meal, 'kcal' | 'proteinG' | 'carbsG' | 'fatG' | 'servings'> {
   return {
     servings: round3(servings),
     kcal: Math.round(entry.perKcal * servings),
     proteinG: Math.round(entry.perProteinG * servings),
+    carbsG: Math.round(entry.perCarbsG * servings),
+    fatG: Math.round(entry.perFatG * servings),
+  };
+}
+
+function perPortionFields(entry: MealEntry): Pick<Meal, 'key' | 'perKcal' | 'perProteinG' | 'perCarbsG' | 'perFatG'> {
+  return {
+    key: entry.key,
+    perKcal: entry.perKcal,
+    perProteinG: entry.perProteinG,
+    perCarbsG: entry.perCarbsG,
+    perFatG: entry.perFatG,
   };
 }
 
@@ -81,38 +95,64 @@ export function addMealEntry(meals: Meal[], entry: MealEntry, id: string, at: nu
     (m) => m.key === entry.key && m.perKcal !== undefined && Math.abs(m.perKcal - entry.perKcal) < 0.5
   );
   if (i === -1) {
-    return [
-      ...meals,
-      {
-        id,
-        at,
-        name: entry.name,
-        key: entry.key,
-        perKcal: entry.perKcal,
-        perProteinG: entry.perProteinG,
-        ...mealFrom(entry, entry.servings),
-      },
-    ];
+    return [...meals, { id, at, name: entry.name, ...perPortionFields(entry), ...mealFrom(entry, entry.servings) }];
   }
   const old = meals[i];
-  const total = (old.servings ?? 1) + entry.servings;
   const next = [...meals];
-  next[i] = { ...old, ...mealFrom(entry, total) };
+  next[i] = { ...old, ...perPortionFields(entry), ...mealFrom(entry, (old.servings ?? 1) + entry.servings) };
   return next;
 }
 
-/** One more portion of something already logged. Older entries without portion data count as one portion. */
+/** The meal as portion data. Older entries without it count as one portion, or the "×3" in their name. */
+function entryOf(m: Meal): MealEntry & { servings: number } {
+  if (m.key && m.perKcal !== undefined && m.servings !== undefined) {
+    return {
+      key: m.key,
+      name: m.name,
+      servings: m.servings,
+      perKcal: m.perKcal,
+      perProteinG: m.perProteinG ?? 0,
+      perCarbsG: m.perCarbsG ?? 0,
+      perFatG: m.perFatG ?? 0,
+    };
+  }
+  const found = /^(.*?)\s×(\d*)(½?)$/.exec(m.name.trim());
+  const qty = found && (found[2] !== '' || found[3] !== '') ? Number(found[2] || 0) + (found[3] ? 0.5 : 0) : 1;
+  const name = found && qty > 0 ? found[1] : m.name.trim();
+  const n = found && qty > 0 ? qty : 1;
+  return {
+    key: name.toLowerCase(),
+    name,
+    servings: n,
+    perKcal: m.kcal / n,
+    perProteinG: m.proteinG / n,
+    perCarbsG: (m.carbsG ?? 0) / n,
+    perFatG: (m.fatG ?? 0) / n,
+  };
+}
+
+/** Puts the same food on one line. Used on older logs that have the same food twice. */
+export function consolidateMeals(meals: Meal[]): Meal[] {
+  const out: Meal[] = [];
+  for (const m of meals) {
+    const e = entryOf(m);
+    const i = out.findIndex((o) => entryOf(o).key === e.key && Math.abs(entryOf(o).perKcal - e.perKcal) < 0.5);
+    if (i === -1) {
+      out.push(m);
+      continue;
+    }
+    const old = entryOf(out[i]);
+    out[i] = { ...out[i], ...perPortionFields(old), name: old.name, ...mealFrom(old, old.servings + e.servings) };
+  }
+  return out;
+}
+
+/** One more portion of something already logged. */
 export function addOneMore(meals: Meal[], id: string): Meal[] {
   return meals.map((m) => {
     if (m.id !== id) return m;
-    const entry: MealEntry = {
-      key: m.key ?? m.name.trim().toLowerCase(),
-      name: m.name,
-      servings: 1,
-      perKcal: m.perKcal ?? m.kcal,
-      perProteinG: m.perProteinG ?? m.proteinG,
-    };
-    return { ...m, key: entry.key, perKcal: entry.perKcal, perProteinG: entry.perProteinG, ...mealFrom(entry, (m.servings ?? 1) + 1) };
+    const e = entryOf(m);
+    return { ...m, name: e.name, ...perPortionFields(e), ...mealFrom(e, e.servings + 1) };
   });
 }
 
@@ -124,9 +164,14 @@ export function quantityLabel(q: number): string {
   return String(whole);
 }
 
-export function dayTotals(meals: Meal[]): { kcal: number; proteinG: number } {
+export function dayTotals(meals: Meal[]): { kcal: number; proteinG: number; carbsG: number; fatG: number } {
   return meals.reduce(
-    (acc, m) => ({ kcal: acc.kcal + m.kcal, proteinG: acc.proteinG + m.proteinG }),
-    { kcal: 0, proteinG: 0 }
+    (acc, m) => ({
+      kcal: acc.kcal + m.kcal,
+      proteinG: acc.proteinG + m.proteinG,
+      carbsG: acc.carbsG + (m.carbsG ?? 0),
+      fatG: acc.fatG + (m.fatG ?? 0),
+    }),
+    { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 }
   );
 }
