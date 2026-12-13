@@ -1,6 +1,6 @@
 import React from 'react';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -8,10 +8,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'md' | 'lg';
 }
 
+/**
+ * One primary button per screen. Primary is the only lime fill.
+ * Secondary is outlined, ghost is just text, danger is text and border only (never filled).
+ */
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-accent text-accent-ink active:opacity-90',
-  secondary: 'btn-glass text-ink',
+  secondary: 'btn-glass border border-line text-ink active:bg-elevated',
   ghost: 'text-muted active:text-ink',
+  danger: 'border border-danger/60 text-danger active:bg-danger/10',
 };
 
 export const Button: React.FC<ButtonProps> = ({
@@ -24,8 +29,8 @@ export const Button: React.FC<ButtonProps> = ({
 }) => (
   <button
     type="button"
-    className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 font-extrabold disabled:opacity-40 ${
-      size === 'lg' ? 'min-h-14 text-base' : 'min-h-12 text-sm'
+    className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 font-bold disabled:opacity-40 ${
+      size === 'lg' ? 'min-h-[52px] text-base' : 'min-h-12 text-sm'
     } ${VARIANTS[variant]} ${full ? 'w-full' : ''} ${className}`}
     {...rest}
   >

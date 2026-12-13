@@ -44,18 +44,22 @@ export const Stepper: React.FC<StepperProps> = ({
     setEditing(false);
   };
 
-  const btn = xl ? 'h-16 w-16' : big ? 'h-14 w-14' : 'h-11 w-11';
-  const numClass = xl ? 'text-5xl' : big ? 'text-3xl' : 'text-xl';
+  const btn = xl ? 'h-12 w-12' : big ? 'h-14 w-14' : 'h-11 w-11';
+  const numClass = xl ? 'num-xl' : big ? 'text-3xl font-mono font-black' : 'text-xl font-mono font-black';
 
   return (
     <div>
-      <p className="mb-1.5 text-xs font-bold text-muted">{label}</p>
-      <div className="flex items-center justify-between rounded-2xl border border-line bg-bg p-1.5">
+      <p className="section-label mb-1.5">{label}</p>
+      <div
+        className={`flex items-center justify-between ${
+          xl ? 'gap-2' : 'rounded-2xl border border-line bg-bg p-1.5'
+        }`}
+      >
         <button
           type="button"
           aria-label={`${label} -`}
           onClick={() => applyValue(value - step)}
-          className={`${btn} flex shrink-0 items-center justify-center rounded-xl bg-surface text-ink active:bg-elevated`}
+          className={`${btn} flex shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink active:bg-elevated`}
         >
           <Minus className={xl ? 'h-6 w-6' : 'h-5 w-5'} />
         </button>
@@ -71,7 +75,7 @@ export const Stepper: React.FC<StepperProps> = ({
             onKeyDown={(e) => {
               if (e.key === 'Enter') commit();
             }}
-            className={`w-32 bg-transparent text-center font-mono font-black text-accent focus:outline-none ${numClass}`}
+            className={`${xl ? 'w-48' : 'w-32'} bg-transparent text-center text-accent focus:outline-none ${numClass}`}
           />
         ) : (
           <button
@@ -83,12 +87,8 @@ export const Stepper: React.FC<StepperProps> = ({
             }}
             className="min-h-11 flex-1 text-center"
           >
-            <span className={`font-mono font-black tabular-nums ${numClass}`}>
-              {value}
-            </span>
-            {unit && (
-              <span className="ml-1 text-sm font-bold text-muted">{unit}</span>
-            )}
+            <span className={numClass}>{value}</span>
+            {unit && <span className="ml-1.5 text-base font-bold text-muted">{unit}</span>}
           </button>
         )}
 
@@ -96,7 +96,7 @@ export const Stepper: React.FC<StepperProps> = ({
           type="button"
           aria-label={`${label} +`}
           onClick={() => applyValue(value + step)}
-          className={`${btn} flex shrink-0 items-center justify-center rounded-xl bg-surface text-ink active:bg-elevated`}
+          className={`${btn} flex shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink active:bg-elevated`}
         >
           <Plus className={xl ? 'h-6 w-6' : 'h-5 w-5'} />
         </button>

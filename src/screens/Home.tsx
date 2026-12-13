@@ -111,13 +111,13 @@ const Shortcut: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="flex min-h-[84px] flex-col items-start justify-between rounded-2xl border border-line bg-surface p-3 text-left transition-transform active:scale-[0.97] active:bg-elevated"
+    className="flex min-h-[84px] flex-col items-start justify-between rounded-2xl bg-surface p-3 text-left [box-shadow:var(--card-shadow)] transition-transform active:scale-[0.98] active:bg-elevated"
   >
-    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent">
+    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-elevated text-ink">
       <Icon className="h-5 w-5" />
     </span>
     <span className="min-w-0 max-w-full">
-      <span className="block truncate text-sm font-extrabold">{label}</span>
+      <span className="block truncate text-sm font-bold">{label}</span>
       {sub && <span className="block truncate text-[11px] font-medium text-muted">{sub}</span>}
     </span>
   </button>
@@ -276,10 +276,10 @@ export const Home: React.FC<HomeProps> = ({
             className="btn-glass flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pr-4 pl-2.5"
           >
             <Flame tier={flameTier(streak.current, streakLit)} className="h-9 w-8" />
-            <span className="font-mono text-2xl leading-none font-black">{streak.current}</span>
+            <span className="font-mono text-2xl leading-none font-extrabold">{streak.current}</span>
           </button>
         </div>
-        <h1 className="text-3xl leading-tight font-black">
+        <h1 className="text-2xl font-bold">
           {settings.displayName.trim()
             ? t(`${greetingKey(now.getHours())}Named`, {
                 name: settings.displayName.trim(),
@@ -295,12 +295,12 @@ export const Home: React.FC<HomeProps> = ({
 
       {showSickPrompt && !inProgressSession && (
         <Card className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-ink">
             <HeartPulse className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1 space-y-3">
             <div>
-              <p className="text-sm font-extrabold">You missed yesterday's workout</p>
+              <p className="text-sm font-bold">You missed yesterday's workout</p>
               <p className="text-xs text-muted">Were you sick?</p>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -320,7 +320,7 @@ export const Home: React.FC<HomeProps> = ({
         <Hero photo={heroPhoto} focus={heroFocus}>
           <div>
             <SectionTitle>{t('home.todayLabel')}</SectionTitle>
-            <h2 className="mt-1 text-2xl font-black">
+            <h2 className="title mt-1">
               {sessionName(inProgressSession)}
             </h2>
             <p className="mt-1 text-sm text-muted">
@@ -393,7 +393,7 @@ export const Home: React.FC<HomeProps> = ({
         <Hero photo={heroPhoto} focus={heroFocus}>
           <div>
             <SectionTitle>{t('home.todayLabel')}</SectionTitle>
-            <h2 className="mt-1 text-2xl font-black">
+            <h2 className="title mt-1">
               {sessionLabel(todaySessionKey)}
             </h2>
             <p className="mt-1 text-sm text-muted">
@@ -404,7 +404,7 @@ export const Home: React.FC<HomeProps> = ({
               })}
             </p>
             {deload && (
-              <p className="mt-1 text-xs font-semibold text-accent">
+              <p className="caption mt-1 font-semibold">
                 {t('home.deloadNote')}
               </p>
             )}
@@ -520,31 +520,29 @@ export const Home: React.FC<HomeProps> = ({
 
       <LevelCard info={levelInfo} />
 
-      {/* This week */}
-      <Card className="space-y-3">
+      {/* This week: three numbers, no heavy card */}
+      <section className="space-y-2 px-1">
         <SectionTitle>{t('home.thisWeek')}</SectionTitle>
-        <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl bg-bg p-3">
-            <p className="font-mono text-lg font-black">
+        <div className="grid grid-cols-3 divide-x divide-line text-center">
+          <div className="px-2">
+            <p className="num-lg">
               {doneThisWeek.length}
               <span className="text-muted">/{plannedThisWeek}</span>
             </p>
-            <p className="text-[11px] text-muted">{t('home.statSessions')}</p>
+            <p className="caption mt-1">{t('home.statSessions')}</p>
           </div>
-          <div className="rounded-2xl bg-bg p-3">
-            <p className="font-mono text-lg font-black">{weekSets}</p>
-            <p className="text-[11px] text-muted">{t('home.statSets')}</p>
+          <div className="px-2">
+            <p className="num-lg">{weekSets}</p>
+            <p className="caption mt-1">{t('home.statSets')}</p>
           </div>
-          <div className="rounded-2xl bg-bg p-3">
-            <p className="font-mono text-lg font-black text-accent">
-              {weekVolume}
-            </p>
-            <p className="text-[11px] text-muted">
+          <div className="px-2">
+            <p className="num-lg">{weekVolume}</p>
+            <p className="caption mt-1">
               {t('home.statVolume')} ({settings.weightUnit})
             </p>
           </div>
         </div>
-      </Card>
+      </section>
 
       <BackupReminder
         lastBackupAt={settings.lastBackupAt}

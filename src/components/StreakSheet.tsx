@@ -101,7 +101,7 @@ export const StreakSheet: React.FC<StreakSheetProps> = ({
       onClick={onClose}
     >
       <div
-        className="anim-sheet relative w-full max-w-[480px] rounded-t-3xl border-t border-line bg-surface px-5 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
+        className="anim-sheet relative w-full max-w-[480px] rounded-t-[20px] border-t border-line bg-surface px-5 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-2 h-1.5 w-12 rounded-full bg-line" />

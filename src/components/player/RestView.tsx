@@ -118,7 +118,7 @@ export const RestView: React.FC<RestViewProps> = ({
           if (up > SWIPE_PX && Math.abs(end.clientX - start.x) < up / 2) onContinue();
         }}
       >
-        <p className="text-xs font-bold tracking-wider text-muted uppercase">{t('player.restTitle')}</p>
+        <p className="section-label">{t('player.restTitle')}</p>
 
         <div className="rest-ring-in relative mt-6 h-[260px] w-[260px]">
           <svg
@@ -126,14 +126,14 @@ export const RestView: React.FC<RestViewProps> = ({
             className={`h-full w-full -rotate-90 ${finishedNow ? 'rest-snap' : ''}`}
             style={{ filter: `drop-shadow(0 0 ${urgent || finishedNow ? 14 : 8}px ${ringColor})` }}
           >
-            <circle cx="120" cy="120" r={RADIUS} className="fill-none stroke-elevated" strokeWidth="12" />
+            <circle cx="120" cy="120" r={RADIUS} className="fill-none stroke-elevated" strokeWidth="8" />
             <circle
               cx="120"
               cy="120"
               r={RADIUS}
               fill="none"
               stroke={ringColor}
-              strokeWidth="12"
+              strokeWidth="8"
               strokeLinecap="round"
               strokeDasharray={CIRC}
               strokeDashoffset={CIRC * (1 - (finishedNow ? 1 : fraction))}
@@ -142,11 +142,11 @@ export const RestView: React.FC<RestViewProps> = ({
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             {finishedNow ? (
-              <span className="anim-pop font-mono text-6xl font-black text-accent">{t('timer.go')}</span>
+              <span className="anim-pop num-xl text-accent">{t('timer.go')}</span>
             ) : (
               <span
                 key={totalSeconds}
-                className={`rest-digit font-mono text-6xl font-black tabular-nums ${urgent ? 'rest-pulse' : ''}`}
+                className={`rest-digit num-xl ${urgent ? 'rest-pulse' : ''}`}
                 style={urgent ? { color: WARN } : undefined}
                 aria-live="off"
               >
@@ -156,16 +156,16 @@ export const RestView: React.FC<RestViewProps> = ({
           </div>
         </div>
 
-        <div className="mt-6 flex w-full items-center gap-3 rounded-2xl border border-line bg-surface p-3">
+        <div className="mt-6 flex w-full items-center gap-3 rounded-2xl border border-line bg-surface p-3 [box-shadow:var(--card-shadow)]">
           {frames.length > 0 && (
             <div className="h-14 w-14 shrink-0">
               <ExerciseAnimation variant="thumb" frames={frames} alt={exerciseName} />
             </div>
           )}
           <div className="min-w-0">
-            <p className="text-[11px] font-bold tracking-wider text-muted uppercase">{t('player.nextUp')}</p>
-            <p className="truncate text-base font-extrabold">{nextTitle}</p>
-            <p className="font-mono text-sm font-semibold text-accent">{nextDetail}</p>
+            <p className="section-label">{t('player.nextUp')}</p>
+            <p className="heading truncate">{nextTitle}</p>
+            <p className="font-mono text-sm font-semibold text-muted">{nextDetail}</p>
           </div>
         </div>
 
@@ -188,7 +188,7 @@ export const RestView: React.FC<RestViewProps> = ({
       </div>
 
       <PlayerFooter>
-        <Button size="lg" full onClick={onContinue}>
+        <Button size="lg" full variant={finishedNow ? 'primary' : 'ghost'} onClick={onContinue}>
           {finishedNow ? t('player.startNextSet') : 'Skip rest'}
         </Button>
       </PlayerFooter>

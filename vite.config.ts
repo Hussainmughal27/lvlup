@@ -28,6 +28,17 @@ export default defineConfig({
         // Voice clips are cached the first time they are played or shown.
         runtimeCaching: [
           {
+            // Fonts are fetched once, then kept for offline use.
+            urlPattern: ({ url }: { url: URL }) =>
+              url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'atrova-fonts-v1',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith(`${BASE}audio/`),
             handler: 'CacheFirst',
             options: {

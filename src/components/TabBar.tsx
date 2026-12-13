@@ -6,7 +6,7 @@ import { navigate, RoutePath } from '../router';
 const TABS: {
   path: RoutePath;
   labelKey: string;
-  Icon: React.FC<{ className?: string }>;
+  Icon: React.FC<{ className?: string; strokeWidth?: number }>;
 }[] = [
   { path: '/', labelKey: 'nav.home', Icon: House },
   { path: '/train', labelKey: 'nav.train', Icon: Dumbbell },
@@ -26,11 +26,11 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current }) => {
       aria-label="Primary"
       className="pointer-events-none fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 px-4 pb-[calc(env(safe-area-inset-bottom)+10px)]"
     >
-      <div className="glass-bar pointer-events-auto relative grid grid-cols-3 rounded-[28px] p-1.5">
+      <div className="glass-bar pointer-events-auto relative grid grid-cols-3 rounded-[20px] p-1.5">
         {/* sliding highlight */}
         <span
           aria-hidden="true"
-          className="tab-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-[22px]"
+          className="tab-pill absolute top-1.5 bottom-1.5 left-1.5 rounded-[14px]"
           style={{
             width: 'calc((100% - 12px) / 3)',
             transform: `translateX(${index * 100}%)`,
@@ -44,12 +44,17 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current }) => {
               type="button"
               aria-current={active ? 'page' : undefined}
               onClick={() => navigate(path)}
-              className="relative z-10 flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[22px]"
+              className="relative z-10 flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[14px]"
             >
-              <Icon
-                className={`h-[26px] w-[26px] transition-all duration-300 ease-out ${
-                  active ? 'scale-110 text-accent' : 'scale-100 text-muted'
+              <span
+                aria-hidden="true"
+                className={`absolute top-1 h-[3px] w-6 rounded-full bg-accent transition-opacity duration-300 ${
+                  active ? 'opacity-100' : 'opacity-0'
                 }`}
+              />
+              <Icon
+                strokeWidth={active ? 2.25 : 1.75}
+                className={`h-6 w-6 transition-colors duration-300 ease-out ${active ? 'text-accent' : 'text-muted'}`}
               />
               <span
                 className={`text-[12px] leading-none font-bold transition-colors duration-300 ${

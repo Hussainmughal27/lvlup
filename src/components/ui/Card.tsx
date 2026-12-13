@@ -13,7 +13,7 @@ export const Card: React.FC<CardProps> = ({
   ...rest
 }) => (
   <section
-    className={`rounded-3xl border bg-surface ${compact ? 'p-3' : 'p-4'} ${
+    className={`rounded-3xl border bg-surface [box-shadow:var(--card-shadow)] ${compact ? 'p-3' : 'p-4'} ${
       highlight ? 'border-accent/50' : 'border-line'
     } ${className}`}
     {...rest}
@@ -25,7 +25,7 @@ export const Card: React.FC<CardProps> = ({
 export const SectionTitle: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
-  <h2 className="text-xs font-bold tracking-wider text-muted uppercase">
+  <h2 className="section-label">
     {children}
   </h2>
 );

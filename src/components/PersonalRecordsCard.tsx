@@ -79,7 +79,7 @@ export const PersonalRecordsCard: React.FC<{ sessions: WorkoutSession[]; unit: W
             onClick={() => setOpen(false)}
           >
             <div
-              className="anim-sheet flex max-h-[85dvh] w-full max-w-[480px] flex-col rounded-t-3xl border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+              className="anim-sheet flex max-h-[85dvh] w-full max-w-[480px] flex-col rounded-t-[20px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mx-auto mb-3 h-1.5 w-12 shrink-0 rounded-full bg-line" />

@@ -126,3 +126,12 @@ GitHub Pages serves the app under `/lvlup/`; the workflow sets `GITHUB_PAGES=tru
 | Height of the scrolling lists on Calories | `MEALS_HEIGHT` and `FOODS_HEIGHT` at the top of `src/screens/Nutrition.tsx` |
 
 Meal reminders: times and names are in `settings.mealReminders` (defaults in `src/utils/mealReminders.ts`). They are turned into a daily repeating calendar file, because a web app cannot ring once it is closed.
+
+## Design tokens
+
+All in `src/index.css`.
+- Fonts: Barlow Condensed (titles and every number, `font-mono` = number font) and Inter (text). Loaded from Google Fonts in `index.html`. To self-host later: `npm i @fontsource/barlow-condensed @fontsource-variable/inter`, import them in `src/main.tsx`, and remove the link tags.
+- Type classes: `num-xl`, `num-lg`, `title`, `heading`, `section-label`, `caption`.
+- Radius: `rounded-lg` 8, `rounded-xl` and `rounded-2xl` 12, `rounded-3xl` 16 (cards), sheets 20.
+- Buttons: `src/components/ui/Button.tsx` (primary lime, secondary outlined, ghost text, danger text and border).
+- Lime is for primary actions, active states and progress only.

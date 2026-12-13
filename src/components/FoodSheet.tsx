@@ -79,7 +79,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
       onClick={onClose}
     >
       <div
-        className="anim-sheet max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+        className="anim-sheet max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[20px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />

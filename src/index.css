@@ -2,18 +2,31 @@
 
 /* ---------- Design tokens (single source of truth for new UI) ---------- */
 @theme {
-  --color-bg: #0a0a0b;
-  --color-surface: #131316;
-  --color-elevated: #1b1b20;
-  --color-line: #26262d;
+  /* Surfaces: three steps you can actually tell apart */
+  --color-bg: #08080a;
+  --color-surface: #111114;
+  --color-elevated: #1a1a1f;
+  --color-line: #2a2a31;
   --color-accent: #c6ff3d;
-  --color-accent-ink: #0a0a0b;
+  --color-accent-ink: #08080a;
   --color-ink: #f5f5f3;
-  --color-muted: #8a8a93;
+  --color-muted: #9a9aa4;
   --color-danger: #ff5c5c;
+
+  /* Type: Barlow Condensed for titles and every number, Inter for reading */
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; /* font-mono = the number font */
+
+  /* Radius: few steps, none above 20px. rounded-xl 12 = buttons and inputs, rounded-2xl 12, rounded-3xl 16 = cards */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
 }
 
 :root {
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
   --dur-base: 240ms;
@@ -34,6 +47,7 @@
 }
 
 :root[data-theme='light'] {
+  --card-shadow: 0 1px 2px rgb(20 20 30 / 0.05);
   color-scheme: light;
   --color-bg: #f4f5f8;
   --color-surface: #ffffff;
@@ -90,8 +104,20 @@
   body {
     background-color: var(--color-bg);
     color: var(--color-ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.45;
     -webkit-tap-highlight-color: transparent;
+  }
+  h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  /* Every number in the app uses the same width digits, so timers and sets do not jump */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
   }
 
   /* Every button gets the same tactile press feedback */
@@ -103,7 +129,7 @@
       opacity var(--dur-fast) ease;
   }
   button:not(:disabled):active {
-    transform: scale(0.96);
+    transform: scale(0.98);
   }
   input, select, textarea {
     transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
@@ -112,6 +138,51 @@
   body, section, header {
     transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, color var(--dur-base) ease;
   }
+}
+
+/* ---------- Type scale ---------- */
+/* num-xl: weight, reps, rest timer. num-lg: stats and XP. title: screen titles. */
+@utility num-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 80px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@utility num-lg {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+@utility section-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+@utility heading {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+@utility caption {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-muted);
 }
 
 /* ---------- Motion ---------- */

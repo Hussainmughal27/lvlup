@@ -263,7 +263,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
             onClick={() => setOpen(false)}
           >
             <div
-              className="anim-sheet w-full max-w-[480px] rounded-t-3xl border-t border-line bg-surface p-5 pb-[max(2rem,env(safe-area-inset-bottom))]"
+              className="anim-sheet w-full max-w-[480px] rounded-t-[20px] border-t border-line bg-surface p-5 pb-[max(2rem,env(safe-area-inset-bottom))]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />

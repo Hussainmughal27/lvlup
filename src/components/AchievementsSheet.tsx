@@ -37,7 +37,7 @@ export const AchievementsSheet: React.FC<AchievementsSheetProps> = ({ unlocked, 
       onClick={onClose}
     >
       <div
-        className="anim-sheet flex h-[92dvh] w-full max-w-[480px] flex-col rounded-t-3xl border-t border-line bg-surface pt-5"
+        className="anim-sheet flex h-[92dvh] w-full max-w-[480px] flex-col rounded-t-[20px] border-t border-line bg-surface pt-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-4 h-1.5 w-12 shrink-0 rounded-full bg-line" />
