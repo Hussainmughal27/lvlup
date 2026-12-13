@@ -182,7 +182,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
             <Plus className="h-5 w-5" />
           </button>
         </div>
-        {units.length > 1 && unit && entry && (
+        {food && units.length > 1 && unit && entry && (
           <p className="mt-2 text-center text-xs font-semibold text-muted">
             {unit.id === 'portion'
               ? `${quantityLabel(qty)} × ${food.serving} = ${amountOf(unit, qty)} ${unitText}`
