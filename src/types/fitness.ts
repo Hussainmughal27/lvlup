@@ -83,6 +83,13 @@ export interface Program {
   schedule: (number | null)[];
 }
 
+export interface MealReminder {
+  id: string;
+  label: string;
+  time: string; // "HH:MM", 24 hour
+  on: boolean;
+}
+
 export interface Meal {
   id: string;
   name: string;
@@ -142,6 +149,8 @@ export interface UserSettings {
   program: Program | null;
   // Food log by local date (YYYY-MM-DD). Old days are dropped after about four months.
   mealLog: Record<string, Meal[]>;
+  // Times to be reminded to eat. They go to the calendar as a file, since a web app cannot ring when closed.
+  mealReminders: MealReminder[];
 }
 
 export interface SetLog {

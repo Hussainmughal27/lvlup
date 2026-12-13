@@ -1,5 +1,7 @@
 import { DBSchema, IDBPDatabase, openDB } from 'idb';
 import { APP_CONFIG } from '../config/app';
+import { DEFAULT_MEAL_REMINDERS } from '../utils/mealReminders';
+import { isValidTime } from '../utils/reminder';
 import {
   BackupPayload,
   ExerciseBest,
@@ -8,6 +10,7 @@ import {
   Goal,
   BodyEntry,
   Meal,
+  MealReminder,
   Program,
   SetLog,
   Sex,
@@ -138,6 +141,7 @@ export function normalizeSettings(raw?: Partial<UserSettings>): UserSettings {
     bodyLog: sanitizeBodyLog(raw?.bodyLog),
     program: sanitizeProgram(raw?.program),
     mealLog: sanitizeMealLog(raw?.mealLog),
+    mealReminders: sanitizeMealReminders(raw?.mealReminders),
   };
 }
 
@@ -206,6 +210,25 @@ function sanitizeProgram(value: unknown): Program | null {
 }
 
 const MEAL_DAYS_KEPT = 120;
+
+function sanitizeMealReminders(raw: unknown): MealReminder[] {
+  if (!Array.isArray(raw)) return DEFAULT_MEAL_REMINDERS.map((r) => ({ ...r }));
+  const out: MealReminder[] = [];
+  for (const r of raw.slice(0, 8)) {
+    if (!r || typeof r !== 'object') continue;
+    const { id, label, time, on } = r as Partial<MealReminder>;
+    if (typeof label !== 'string' || !isValidTime(time)) continue;
+    const cleaned = label.trim().slice(0, 24);
+    if (cleaned === '') continue;
+    out.push({
+      id: typeof id === 'string' && id !== '' ? id.slice(0, 40) : generateId(),
+      label: cleaned,
+      time,
+      on: on !== false,
+    });
+  }
+  return out;
+}
 
 /** The optional portion fields of a meal, kept only when they make sense together. */
 function sanitizeMealPortion(m: Partial<Meal>): Partial<Meal> {

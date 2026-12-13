@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ChevronRight, Plus, ScanLine, Search, X } from 'lucide-react';
+import { ArrowLeft, Bell, ChevronRight, Plus, ScanLine, Search, X } from 'lucide-react';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { generateId, getLocalDateISO } from '../storage';
 import { navigate } from '../router';
 import { Meal, UserSettings } from '../types/fitness';
 import { FadeScroll } from '../components/FadeScroll';
+import { EditMealSheet } from '../components/EditMealSheet';
 import { FoodSheet } from '../components/FoodSheet';
+import { MealRemindersSheet } from '../components/MealRemindersSheet';
 import { ScanSoonSheet } from '../components/ScanSoonSheet';
 import { emojiFor, Food, FOODS, FOOD_GROUPS, FoodGroup } from '../data/foods';
 import {
@@ -16,6 +18,7 @@ import {
   dayTotals,
   MealEntry,
   quantityLabel,
+  setMealServings,
 } from '../utils/nutrition';
 
 interface NutritionProps {
@@ -25,7 +28,7 @@ interface NutritionProps {
 
 // Two rows of logged foods show, with a hint of the third. The food list shows about five and a half rows.
 const MEALS_HEIGHT = 222;
-const FOODS_HEIGHT = 308;
+const FOODS_HEIGHT = 244; // three rows of two foods and a hint of the fourth
 
 const Bar: React.FC<{ value: number; max: number; over?: boolean }> = ({ value, max, over }) => (
   <div className="h-2.5 overflow-hidden rounded-full bg-bg">
@@ -64,6 +67,8 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<FoodGroup | 'all'>('all');
   const [scan, setScan] = useState(false);
+  const [reminders, setReminders] = useState(false);
+  const [editId, setEditId] = useState<string | null>(null);
   const [sheet, setSheet] = useState<{ food: Food | null; name?: string } | null>(null);
   const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
 
@@ -90,6 +95,8 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
     if (merged.length !== meals.length) setMeals(merged);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateKey, meals]);
+
+  const editMeal = editId ? (meals.find((m) => m.id === editId) ?? null) : null;
 
   const q = query.trim().toLowerCase();
   const matches = useMemo(
@@ -143,6 +150,14 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
           <ArrowLeft className="h-5 w-5" />
         </button>
         <h1 className="flex-1 text-2xl font-black">Calories</h1>
+        <button
+          type="button"
+          onClick={() => setReminders(true)}
+          aria-label="Meal reminders"
+          className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface"
+        >
+          <Bell className="h-5 w-5" />
+        </button>
       </header>
 
       <Card className="space-y-4">
@@ -222,21 +237,26 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
                 const servings = m.servings ?? 1;
                 return (
                   <div key={m.id} className="flex flex-col rounded-2xl border border-line bg-surface p-2.5">
-                    <div className="flex items-start gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditId(m.id)}
+                      aria-label={`Edit ${m.name}`}
+                      className="flex items-start gap-2 text-left active:opacity-70"
+                    >
                       <span
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-bg text-lg"
                         aria-hidden
                       >
                         {emojiFor(m.name)}
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-[13px] leading-tight font-bold">{m.name}</p>
-                        <p className="mt-0.5 font-mono text-[11px] text-muted">
+                      <span className="min-w-0 flex-1">
+                        <span className="line-clamp-2 block text-[13px] leading-tight font-bold">{m.name}</span>
+                        <span className="mt-0.5 block font-mono text-[11px] text-muted">
                           {servings !== 1 ? `×${quantityLabel(servings)} · ` : ''}
                           {m.kcal} kcal
-                        </p>
-                      </div>
-                    </div>
+                        </span>
+                      </span>
+                    </button>
                     <div className="mt-2 grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
@@ -315,29 +335,22 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
           </div>
         ) : (
           <FadeScroll maxHeight={FOODS_HEIGHT} resetKey={`${group}|${q}`}>
-            <ul>
+            <ul className="grid grid-cols-2 gap-2 py-1">
               {matches.map((f) => (
                 <li key={f.name}>
                   <button
                     type="button"
                     onClick={() => setSheet({ food: f })}
-                    className="flex min-h-14 w-full items-center gap-3 py-2 text-left active:opacity-70"
+                    className="flex h-[58px] w-full items-center gap-2 rounded-xl border border-line bg-bg px-2 text-left active:bg-elevated"
                   >
-                    <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bg text-xl"
-                      aria-hidden
-                    >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center text-xl" aria-hidden>
                       {f.emoji}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold">{f.name}</span>
-                      <span className="block font-mono text-[11px] text-muted">
-                        {f.serving} · {f.kcal} kcal
-                        {f.proteinG > 0 ? ` · ${f.proteinG} g protein` : ''}
+                      <span className="block truncate text-[13px] leading-tight font-bold">{f.name}</span>
+                      <span className="block truncate font-mono text-[10.5px] text-muted">
+                        {f.serving} · {f.kcal}
                       </span>
-                    </span>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg text-accent">
-                      <Plus className="h-4 w-4" />
                     </span>
                   </button>
                 </li>
@@ -348,6 +361,31 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
       </Card>
 
       {scan && <ScanSoonSheet onClose={() => setScan(false)} />}
+
+      {reminders && (
+        <MealRemindersSheet
+          reminders={settings.mealReminders}
+          targets={targets ? { kcal: targets.kcal, proteinG: targets.proteinG } : null}
+          onChange={(list) => onUpdateSettings({ mealReminders: list })}
+          onClose={() => setReminders(false)}
+        />
+      )}
+
+      {editMeal && (
+        <EditMealSheet
+          key={editMeal.id}
+          meal={editMeal}
+          onClose={() => setEditId(null)}
+          onSave={(servings) => {
+            setMeals(setMealServings(meals, editMeal.id, servings));
+            setEditId(null);
+          }}
+          onRemove={() => {
+            setEditId(null);
+            removeMeal(editMeal);
+          }}
+        />
+      )}
 
       {sheet && (
         <FoodSheet

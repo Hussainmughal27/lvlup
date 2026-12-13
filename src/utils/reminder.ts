@@ -54,14 +54,18 @@ export function buildReminderIcs(
   ].join('\r\n');
 }
 
-export function downloadReminderIcs(ics: string): void {
+export function downloadIcs(ics: string, filename: string): void {
   const blob = new Blob([ics], { type: 'text/calendar' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'atrova-workout-reminder.ics';
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+export function downloadReminderIcs(ics: string): void {
+  downloadIcs(ics, 'atrova-workout-reminder.ics');
 }
 
 export const isValidTime = (v: unknown): v is string =>

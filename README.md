@@ -124,3 +124,5 @@ GitHub Pages serves the app under `/lvlup/`; the workflow sets `GITHUB_PAGES=tru
 | Colours, glow, animations | `src/index.css` |
 | Space between things | the `space-y-*`, `gap-*`, `p-*` classes in each screen (`space-y-4` is the page rhythm) |
 | Height of the scrolling lists on Calories | `MEALS_HEIGHT` and `FOODS_HEIGHT` at the top of `src/screens/Nutrition.tsx` |
+
+Meal reminders: times and names are in `settings.mealReminders` (defaults in `src/utils/mealReminders.ts`). They are turned into a daily repeating calendar file, because a web app cannot ring once it is closed.

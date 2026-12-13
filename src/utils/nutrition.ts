@@ -147,6 +147,21 @@ export function consolidateMeals(meals: Meal[]): Meal[] {
   return out;
 }
 
+/** How many portions a logged meal is, and what one portion holds. Works on older entries too. */
+export function mealPortion(m: Meal): MealEntry {
+  return entryOf(m);
+}
+
+/** Sets how many portions a meal is. Zero or less takes it out of the day. */
+export function setMealServings(meals: Meal[], id: string, servings: number): Meal[] {
+  if (!(servings > 0)) return meals.filter((m) => m.id !== id);
+  return meals.map((m) => {
+    if (m.id !== id) return m;
+    const e = entryOf(m);
+    return { ...m, name: e.name, ...perPortionFields(e), ...mealFrom(e, servings) };
+  });
+}
+
 /** One more portion of something already logged. */
 export function addOneMore(meals: Meal[], id: string): Meal[] {
   return meals.map((m) => {
