@@ -59,7 +59,7 @@ const Macro: React.FC<{ label: string; value: number; goal: number }> = ({ label
 );
 
 const dayButton =
-  'flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface disabled:opacity-30';
+  'flex h-10 w-10 items-center justify-center liquid-ctl disabled:opacity-30';
 
 /** Daily calories and protein: a target from the person's body and goal, and a simple food log. */
 export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings }) => {
@@ -145,7 +145,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
           type="button"
           onClick={() => navigate('/')}
           aria-label="Back"
-          className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface"
+          className="flex h-11 w-11 items-center justify-center liquid-ctl"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -154,7 +154,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
           type="button"
           onClick={() => setReminders(true)}
           aria-label="Meal reminders"
-          className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface"
+          className="flex h-11 w-11 items-center justify-center liquid-ctl"
         >
           <Bell className="h-5 w-5" />
         </button>

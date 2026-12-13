@@ -34,7 +34,7 @@ export const SickSheet: React.FC<SickSheetProps> = ({ open, daysInRow, onConfirm
             type="button"
             onClick={onClose}
             aria-label={t('sick.cancel')}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-bg"
+            className="flex h-12 w-12 shrink-0 items-center justify-center liquid-ctl"
           >
             <X className="h-5 w-5" />
           </button>

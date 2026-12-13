@@ -595,7 +595,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
             type="button"
             onClick={() => setShowExit(true)}
             aria-label={t('player.exitTitle')}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface"
+            className="flex h-12 w-12 shrink-0 items-center justify-center liquid-ctl"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -618,7 +618,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
               type="button"
               onClick={() => setShowOverview(true)}
               aria-label={t('player.overview')}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface"
+              className="flex h-12 w-12 shrink-0 items-center justify-center liquid-ctl"
             >
               <ListChecks className="h-5 w-5" />
             </button>

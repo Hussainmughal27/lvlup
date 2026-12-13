@@ -109,7 +109,7 @@ export const StreakSheet: React.FC<StreakSheetProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-bg"
+          className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center liquid-ctl"
         >
           <X className="h-5 w-5" />
         </button>

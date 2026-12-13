@@ -112,7 +112,7 @@ export const ExerciseSetup: React.FC<ExerciseSetupProps> = ({
               <button
                 type="button"
                 onClick={onOpenDetail}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-bg px-3 text-xs font-bold text-accent"
+                className="inline-flex min-h-10 items-center gap-1.5 liquid-ctl px-3 text-xs font-bold text-accent"
               >
                 <Info className="h-3.5 w-3.5" />
                 {t('player.formCues')}
@@ -121,7 +121,7 @@ export const ExerciseSetup: React.FC<ExerciseSetupProps> = ({
             <button
               type="button"
               onClick={onOpenHistory}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-bg px-3 text-xs font-bold text-ink"
+              className="inline-flex min-h-10 items-center gap-1.5 liquid-ctl px-3 text-xs font-bold text-ink"
             >
               <History className="h-3.5 w-3.5 text-accent" />
               {t('player.historyBtn')}
@@ -129,7 +129,7 @@ export const ExerciseSetup: React.FC<ExerciseSetupProps> = ({
             <button
               type="button"
               onClick={onSwap}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-bg px-3 text-xs font-bold text-ink"
+              className="inline-flex min-h-10 items-center gap-1.5 liquid-ctl px-3 text-xs font-bold text-ink"
             >
               <ArrowLeftRight className="h-3.5 w-3.5 text-accent" />
               {t('player.swapBtn')}

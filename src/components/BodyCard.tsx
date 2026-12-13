@@ -276,7 +276,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
                   type="button"
                   onClick={() => nudge(unit === 'lbs' ? -1 : -0.5)}
                   aria-label="Less"
-                  className="flex min-h-14 items-center justify-center rounded-2xl border border-line bg-bg"
+                  className="flex min-h-14 items-center justify-center liquid-ctl"
                 >
                   <Minus className="h-5 w-5" />
                 </button>
@@ -292,7 +292,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
                   type="button"
                   onClick={() => nudge(unit === 'lbs' ? 1 : 0.5)}
                   aria-label="More"
-                  className="flex min-h-14 items-center justify-center rounded-2xl border border-line bg-bg"
+                  className="flex min-h-14 items-center justify-center liquid-ctl"
                 >
                   <Plus className="h-5 w-5" />
                 </button>

@@ -89,7 +89,7 @@ export const PersonalRecordsCard: React.FC<{ sessions: WorkoutSession[]; unit: W
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-bg"
+                  className="flex h-11 w-11 items-center justify-center liquid-ctl"
                 >
                   <X className="h-5 w-5" />
                 </button>

@@ -328,7 +328,7 @@ export const SetView: React.FC<SetViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowPlates(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-bg px-2.5 py-1.5 text-xs font-bold text-ink active:bg-elevated"
+                  className="inline-flex items-center gap-1.5 liquid-ctl px-2.5 py-1.5 text-xs font-bold text-ink active:bg-elevated"
                 >
                   <Disc className="h-3.5 w-3.5 text-accent" />
                   {t('player.plateCalcBtn')}
@@ -338,7 +338,7 @@ export const SetView: React.FC<SetViewProps> = ({
                 <button
                   type="button"
                   onClick={onCopyPrevSet}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-bg px-2.5 py-1.5 text-xs font-bold text-accent active:bg-elevated"
+                  className="inline-flex items-center gap-1.5 liquid-ctl px-2.5 py-1.5 text-xs font-bold text-accent active:bg-elevated"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   {t('player.copyPrevSet', { set: activeSet })}

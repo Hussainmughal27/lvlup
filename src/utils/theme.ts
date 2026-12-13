@@ -16,7 +16,7 @@ const KEY = 'lvlup-theme';
 export const DEFAULT_THEME: ThemeChoice = {
   mode: 'dark',
   accent: 'lime',
-  surface: 'glass',
+  surface: 'solid',
   wallpaper: 'none',
 };
 

@@ -86,7 +86,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-line bg-bg"
+              className="flex h-11 w-11 shrink-0 items-center justify-center liquid-ctl"
             >
               <X className="h-5 w-5" />
             </button>

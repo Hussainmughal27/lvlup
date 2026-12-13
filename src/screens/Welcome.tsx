@@ -220,7 +220,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           type="button"
           onClick={() => setStep((s) => s - 1)}
           aria-label={t('welcome.back')}
-          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-surface text-ink"
+          className="flex h-12 w-12 items-center justify-center liquid-ctl text-ink"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>

@@ -135,3 +135,6 @@ All in `src/index.css`.
 - Radius: `rounded-lg` 8, `rounded-xl` and `rounded-2xl` 12, `rounded-3xl` 16 (cards), sheets 20.
 - Buttons: `src/components/ui/Button.tsx` (primary lime, secondary outlined, ghost text, danger text and border).
 - Lime is for primary actions, active states and progress only.
+
+## Liquid-glass controls
+Only controls are glass (tab bar, secondary buttons, round icon buttons): classes `.glass-bar`, `.btn-glass`, `.liquid-ctl` in `src/index.css`. Cards are solid by default; Settings → Surface still offers Glass and Liquid (wallpapers) for everything.

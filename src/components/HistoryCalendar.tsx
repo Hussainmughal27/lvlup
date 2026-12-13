@@ -50,7 +50,7 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
             setSelected(null);
           }}
           aria-label="Previous month"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-bg"
+          className="flex h-10 w-10 items-center justify-center liquid-ctl"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -63,7 +63,7 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
             setSelected(null);
           }}
           aria-label="Next month"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-bg disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center liquid-ctl disabled:opacity-30"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

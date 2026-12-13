@@ -42,7 +42,7 @@ export const OverviewSheet: React.FC<OverviewSheetProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t('player.close')}
-            className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-bg"
+            className="flex h-12 w-12 items-center justify-center liquid-ctl"
           >
             <X className="h-5 w-5" />
           </button>
