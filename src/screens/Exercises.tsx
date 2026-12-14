@@ -88,7 +88,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                             onClick={() => setSelectedMuscle(muscle)}
                             className={`min-h-[48px] shrink-0 rounded-xl border px-3.5 text-xs font-bold transition-colors ${isActive
                                     ? 'border-accent bg-accent text-accent-ink'
-                                    : 'border-line bg-surface text-ink active:bg-elevated'
+                                    : 'soft-glass text-ink'
                                 }`}
                         >
                             {muscle === 'all'

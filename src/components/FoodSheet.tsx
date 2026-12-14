@@ -158,7 +158,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
                 onClick={() => pickUnit(u.id)}
                 aria-pressed={u.id === unitId}
                 className={`min-h-10 rounded-full px-3.5 text-xs font-bold transition-colors ${
-                  u.id === unitId ? 'bg-accent text-accent-ink' : 'border border-line bg-bg text-muted'
+                  u.id === unitId ? 'bg-accent text-accent-ink' : 'soft-glass border text-muted'
                 }`}
               >
                 {u.label}

@@ -13,8 +13,8 @@ export const Card: React.FC<CardProps> = ({
   ...rest
 }) => (
   <section
-    className={`rounded-3xl border bg-surface [box-shadow:var(--card-shadow)] ${compact ? 'p-3' : 'p-4'} ${
-      highlight ? 'border-accent/50' : 'border-line'
+    className={`rounded-3xl border bg-surface soft-glass ${compact ? 'p-3' : 'p-4'} ${
+      highlight ? '!border-accent/50' : ''
     } ${className}`}
     {...rest}
   >

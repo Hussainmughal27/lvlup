@@ -111,7 +111,7 @@ const Shortcut: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="flex min-h-[84px] flex-col items-start justify-between rounded-2xl bg-surface p-3 text-left [box-shadow:var(--card-shadow)] transition-transform active:scale-[0.98] active:bg-elevated"
+    className="flex min-h-[84px] flex-col items-start justify-between rounded-2xl border soft-glass p-3 text-left [box-shadow:var(--card-shadow)] transition-transform active:scale-[0.98] active:bg-elevated"
   >
     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-elevated text-ink">
       <Icon className="h-5 w-5" />

@@ -285,8 +285,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
                   }}
                   className={`min-h-14 rounded-2xl border text-base font-bold ${
                     sex === o.id
-                      ? 'border-accent bg-accent/10 text-accent'
-                      : 'border-line bg-surface text-ink active:bg-elevated'
+                      ? 'soft-glass is-selected'
+                      : 'soft-glass text-ink'
                   }`}
                 >
                   {o.label}
@@ -365,8 +365,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
                   onClick={() => setGoal(g)}
                   className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left ${
                     goal === g
-                      ? 'border-accent bg-accent/10 text-accent'
-                      : 'border-line bg-surface text-ink active:bg-elevated'
+                      ? 'soft-glass is-selected'
+                      : 'soft-glass text-ink'
                   }`}
                 >
                   <span>
@@ -392,8 +392,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
                   onClick={() => setExperience(o.id)}
                   className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left ${
                     experience === o.id
-                      ? 'border-accent bg-accent/10 text-accent'
-                      : 'border-line bg-surface text-ink active:bg-elevated'
+                      ? 'soft-glass is-selected'
+                      : 'soft-glass text-ink'
                   }`}
                 >
                   <span>
@@ -438,8 +438,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
                   onClick={() => setGym(p.id)}
                   className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left ${
                     gym === p.id
-                      ? 'border-accent bg-accent/10 text-accent'
-                      : 'border-line bg-surface text-ink active:bg-elevated'
+                      ? 'soft-glass is-selected'
+                      : 'soft-glass text-ink'
                   }`}
                 >
                   <span>

@@ -315,7 +315,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
               onClick={() => setGroup(g.id)}
               aria-pressed={group === g.id}
               className={`h-9 shrink-0 rounded-full px-3.5 text-xs font-bold transition-colors ${
-                group === g.id ? 'bg-accent text-accent-ink' : 'border border-line bg-bg text-muted'
+                group === g.id ? 'bg-accent text-accent-ink' : 'soft-glass border text-muted'
               }`}
             >
               {g.label}
