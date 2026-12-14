@@ -232,7 +232,7 @@ export const Profile: React.FC<ProfileProps> = ({
     <div className="space-y-5 px-4 pt-6 pb-28">
       <h1 className="text-2xl font-black">{t('profile.title')}</h1>
 
-      <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1" role="tablist">
+      <div className="grid grid-cols-2 border-b border-line" role="tablist">
         {(['overview', 'settings'] as const).map((v) => (
           <button
             key={v}
@@ -240,11 +240,12 @@ export const Profile: React.FC<ProfileProps> = ({
             role="tab"
             aria-selected={view === v}
             onClick={() => setView(v)}
-            className={`min-h-10 rounded-xl text-xs font-extrabold capitalize ${
-              view === v ? 'bg-accent text-accent-ink' : 'text-muted'
+            className={`relative min-h-11 text-sm font-bold capitalize transition-colors ${
+              view === v ? 'text-ink' : 'text-muted'
             }`}
           >
             {v}
+            {view === v && <span className="absolute inset-x-6 -bottom-px h-0.5 rounded-full bg-accent" />}
           </button>
         ))}
       </div>
@@ -270,7 +271,7 @@ export const Profile: React.FC<ProfileProps> = ({
               <span
                 key={a.id}
                 title={a.title}
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-accent-ink"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-elevated text-ink"
               >
                 <AchievementIcon name={a.icon} />
               </span>

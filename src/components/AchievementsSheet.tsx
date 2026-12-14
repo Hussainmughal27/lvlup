@@ -122,7 +122,7 @@ export const AchievementsSheet: React.FC<AchievementsSheetProps> = ({ unlocked, 
                       >
                         <span
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                            on ? 'bg-accent text-accent-ink' : 'bg-elevated text-muted'
+                            on ? 'bg-elevated text-accent' : 'bg-elevated text-muted opacity-60'
                           }`}
                         >
                           {on ? <AchievementIcon name={a.icon} /> : <Lock className="h-4 w-4" />}

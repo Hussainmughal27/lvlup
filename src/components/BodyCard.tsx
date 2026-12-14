@@ -168,29 +168,29 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
         <button
           type="button"
           onClick={openForm}
-          className="flex min-h-10 items-center gap-1.5 rounded-xl bg-accent px-3 text-xs font-extrabold text-accent-ink"
+          className="flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-elevated px-3 text-xs font-bold text-ink active:scale-[0.98]"
         >
           <Plus className="h-4 w-4" />
           Log weight
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-2xl bg-bg p-3">
-          <p className="font-mono text-lg font-black">
+      <div className="grid grid-cols-3 divide-x divide-line text-center">
+        <div className="px-2">
+          <p className="num-lg">
             {currentKg ? toDisplayWeight(currentKg, unit) : '-'}
           </p>
-          <p className="text-[11px] text-muted">Weight ({unit})</p>
+          <p className="caption mt-1">Weight ({unit})</p>
         </div>
-        <div className="rounded-2xl bg-bg p-3">
-          <p className="font-mono text-lg font-black">
+        <div className="px-2">
+          <p className="num-lg">
             {change === null ? '-' : `${change > 0 ? '+' : ''}${toDisplayWeight(Math.abs(change), unit) * (change < 0 ? -1 : 1)}`}
           </p>
-          <p className="text-[11px] text-muted">Change</p>
+          <p className="caption mt-1">Change</p>
         </div>
-        <div className="rounded-2xl bg-bg p-3">
-          <p className="font-mono text-lg font-black">{bmiValue ?? '-'}</p>
-          <p className="text-[11px] text-muted">BMI</p>
+        <div className="px-2">
+          <p className="num-lg">{bmiValue ?? '-'}</p>
+          <p className="caption mt-1">BMI</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
                 aria-selected={range === r.id}
                 onClick={() => setRange(r.id)}
                 className={`min-h-9 rounded-lg text-[11px] font-extrabold ${
-                  range === r.id ? 'bg-accent text-accent-ink' : 'text-muted'
+                  range === r.id ? 'bg-elevated text-ink' : 'text-muted'
                 }`}
               >
                 {r.label}
@@ -215,7 +215,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
           <WeightChart entries={shown} goalKg={goalKg} unit={unit} />
         </>
       ) : (
-        <p className="rounded-2xl bg-bg p-4 text-center text-sm text-muted">
+        <p className="py-2 text-center text-sm text-muted">
           {log.length === 0
             ? 'Log your weight once a week to see your trend here.'
             : 'No entries in this period. Pick a longer range.'}

@@ -30,7 +30,7 @@ export const LevelCard: React.FC<LevelCardProps> = ({ info, compact = false }) =
     return (
       <Card compact className="flex h-full flex-col justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-xl bg-accent text-accent-ink">
+          <span className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-elevated text-ink">
             <span className="text-[7px] leading-none font-black tracking-wider uppercase">Lvl</span>
             <span className="font-mono text-base leading-none font-black">{info.level}</span>
           </span>
@@ -52,8 +52,8 @@ export const LevelCard: React.FC<LevelCardProps> = ({ info, compact = false }) =
   return (
     <Card className="space-y-3">
       <div className="flex items-center gap-4">
-        <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-accent text-accent-ink">
-          <span className="text-[9px] leading-none font-black tracking-wider uppercase">Lvl</span>
+        <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-elevated text-ink">
+          <span className="text-[9px] text-muted leading-none font-black tracking-wider uppercase">Lvl</span>
           <span className="font-mono text-3xl leading-none font-extrabold">{info.level}</span>
         </span>
         <div className="min-w-0 flex-1">

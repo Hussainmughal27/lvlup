@@ -20,10 +20,10 @@ interface ProgressProps {
 }
 
 const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <Card compact className="text-center">
-    <p className="font-mono text-lg leading-none font-black">{value}</p>
-    <p className="mt-1.5 text-[10px] font-bold tracking-wider text-muted uppercase">{label}</p>
-  </Card>
+  <div className="px-2 text-center">
+    <p className="num-lg truncate">{value}</p>
+    <p className="caption mt-1">{label}</p>
+  </div>
 );
 
 /** Totals and recent workouts. Lives inside the Profile tab. */
@@ -49,7 +49,7 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStor
 
   return (
     <div className="space-y-5">
-      <section className="grid grid-cols-3 gap-2.5">
+      <section className="grid grid-cols-3 divide-x divide-line py-1">
         <Stat label="Workouts" value={String(done.length)} />
         <Stat label="Sets" value={String(totalSets)} />
         <Stat label="Volume" value={formatVolume(totalVolume, weightUnit)} />
