@@ -46,12 +46,6 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current }) => {
               onClick={() => navigate(path)}
               className="relative z-10 flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[22px]"
             >
-              <span
-                aria-hidden="true"
-                className={`absolute top-1 h-[3px] w-6 rounded-full bg-accent transition-opacity duration-300 ${
-                  active ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
               <Icon
                 strokeWidth={active ? 2.25 : 1.75}
                 className={`h-6 w-6 transition-colors duration-300 ease-out ${active ? 'text-accent' : 'text-muted'}`}

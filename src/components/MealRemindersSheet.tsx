@@ -115,10 +115,10 @@ export const MealRemindersSheet: React.FC<MealRemindersSheetProps> = ({ reminder
                   aria-checked={r.on}
                   aria-label={`${r.label} on or off`}
                   onClick={() => update(r.id, { on: !r.on })}
-                  className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${r.on ? 'bg-accent' : 'bg-line'}`}
+                  className="water-switch relative h-8 w-14 shrink-0 rounded-full"
                 >
                   <span
-                    className={`absolute top-1 left-1 h-6 w-6 rounded-full bg-white shadow transition-transform ${
+                    className={`water-knob absolute top-[3px] left-[3px] h-6 w-6 rounded-full ${
                       r.on ? 'translate-x-6' : ''
                     }`}
                   />
