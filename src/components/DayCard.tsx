@@ -28,8 +28,8 @@ export const DayCard: React.FC<DayCardProps> = ({
             type="button"
             onClick={onSelect}
             className={`flex min-h-14 w-full items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition-colors ${isSelected
-                    ? 'border-line bg-elevated'
-                    : 'border-line bg-surface active:bg-elevated'
+                    ? 'soft-glass'
+                    : 'soft-glass'
                 }`}
         >
             <div className="flex items-center gap-3">

@@ -1,5 +1,6 @@
 export type ThemeMode = 'dark' | 'light';
 export type ThemeAccent = 'lime' | 'green' | 'blue' | 'red' | 'mono';
+export type ThemeSurface = 'matte' | 'liquid';
 export type WallpaperPreset = 'aurora' | 'ember' | 'ocean' | 'forest' | 'dusk' | 'graphite';
 export type WallpaperChoice = 'none' | 'custom' | WallpaperPreset;
 
@@ -7,6 +8,7 @@ export interface ThemeChoice {
   mode: ThemeMode;
   accent: ThemeAccent;
   wallpaper: WallpaperChoice;
+  surface: ThemeSurface;
 }
 
 const KEY = 'lvlup-theme';
@@ -14,6 +16,7 @@ export const DEFAULT_THEME: ThemeChoice = {
   mode: 'dark',
   accent: 'lime',
   wallpaper: 'none',
+  surface: 'matte',
 };
 
 export const ACCENT_IDS: ThemeAccent[] = ['lime', 'green', 'blue', 'red', 'mono'];
@@ -29,6 +32,7 @@ export function getTheme(): ThemeChoice {
         raw.wallpaper === 'custom' || PRESET_IDS.includes(raw.wallpaper as WallpaperPreset)
           ? (raw.wallpaper as WallpaperChoice)
           : 'none',
+      surface: raw.surface === 'liquid' ? 'liquid' : 'matte',
     };
   } catch {
     return DEFAULT_THEME;
@@ -41,6 +45,7 @@ export function applyTheme(theme: ThemeChoice): void {
   root.setAttribute('data-theme', theme.mode);
   root.setAttribute('data-accent', theme.accent);
   root.setAttribute('data-wallpaper', theme.wallpaper);
+  root.setAttribute('data-surface', theme.surface);
   const dark = theme.accent === 'mono' ? '#000000' : '#0A0A0B';
   const light = theme.accent === 'mono' ? '#F3F3F3' : '#F4F5F8';
   document

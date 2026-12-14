@@ -3,14 +3,11 @@ import { ExploreRoutines } from '../components/ExploreRoutines';
 import { Exercises } from './Exercises';
 import { Plan } from './Plan';
 import { Exercise, Routine, UserSettings } from '../types/fitness';
+import { navigate } from '../router';
 
 export type Segment = 'program' | 'explore' | 'exercises';
 
-const SEGMENTS: { id: Segment; label: string }[] = [
-  { id: 'program', label: 'Program' },
-  { id: 'explore', label: 'Explore' },
-  { id: 'exercises', label: 'Exercises' },
-];
+const LABELS: Record<Segment, string> = { program: 'Program', explore: 'Routines', exercises: 'Exercises' };
 
 // Remembered while the app is open, so coming back lands where you left.
 let lastSegment: Segment = 'program';
@@ -26,6 +23,8 @@ interface TrainProps {
   onStartRoutine: (routine: Routine, dayIndex: number) => void;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
   onUseAsProgram: (routine: Routine) => void;
+  /** 'train' shows only the program; 'explore' shows ready routines and the exercise library. */
+  mode?: 'train' | 'explore';
 }
 
 /** The Workout tab: your program, ready made routines, and the exercise library. */
@@ -35,8 +34,12 @@ export const Train: React.FC<TrainProps> = ({
   onStartRoutine,
   onUpdateSettings,
   onUseAsProgram,
+  mode = 'train',
 }) => {
-  const [segment, setSegment] = useState<Segment>(lastSegment);
+  const segments: Segment[] = mode === 'train' ? ['program'] : ['explore', 'exercises'];
+  const [segment, setSegment] = useState<Segment>(
+    segments.includes(lastSegment) ? lastSegment : segments[0],
+  );
   const pick = (s: Segment) => {
     lastSegment = s;
     setSegment(s);
@@ -44,25 +47,27 @@ export const Train: React.FC<TrainProps> = ({
 
   return (
     <div className="space-y-4 px-4 pt-5 pb-28">
-      <h1 className="title">Workout</h1>
+      <h1 className="title">{mode === 'train' ? 'Workout' : 'Explore'}</h1>
 
-      <div className="grid grid-cols-3 border-b border-line" role="tablist">
-        {SEGMENTS.map((s) => (
+      {segments.length > 1 && (
+      <div className="grid grid-cols-2 border-b border-line" role="tablist">
+        {segments.map((id) => (
           <button
-            key={s.id}
+            key={id}
             type="button"
             role="tab"
-            aria-selected={segment === s.id}
-            onClick={() => pick(s.id)}
+            aria-selected={segment === id}
+            onClick={() => pick(id)}
             className={`relative min-h-11 text-sm font-bold transition-colors ${
-              segment === s.id ? 'text-ink' : 'text-muted'
+              segment === id ? 'text-ink' : 'text-muted'
             }`}
           >
-            {s.label}
-            {segment === s.id && <span className="absolute inset-x-4 -bottom-px h-0.5 rounded-full bg-accent" />}
+            {LABELS[id]}
+            {segment === id && <span className="absolute inset-x-6 -bottom-px h-0.5 rounded-full bg-accent" />}
           </button>
         ))}
       </div>
+      )}
 
       <div key={segment} className="anim-page">
         {segment === 'program' && (
@@ -70,7 +75,10 @@ export const Train: React.FC<TrainProps> = ({
             settings={settings}
             onSelectExercise={onSelectExercise}
             onUpdateProgram={(program) => onUpdateSettings({ program })}
-            onChangeProgram={() => pick('explore')}
+            onChangeProgram={() => {
+              setTrainSegment('explore');
+              navigate('/explore');
+            }}
             embedded
           />
         )}

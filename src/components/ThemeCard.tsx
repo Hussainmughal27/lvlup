@@ -160,6 +160,30 @@ export const ThemeCard: React.FC = () => {
       </div>
 
       <div>
+        <p className="mb-2 text-sm font-bold">Style</p>
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Style">
+          {([
+            { id: 'matte', label: 'Matte', hint: 'Soft dark glass cards' },
+            { id: 'liquid', label: 'Liquid', hint: 'Glass buttons and bar' },
+          ] as const).map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={theme.surface === o.id}
+              onClick={() => update({ surface: o.id })}
+              className={`min-h-16 rounded-2xl border px-3 text-left ${
+                theme.surface === o.id ? 'border-accent text-ink' : 'border-line text-muted'
+              }`}
+            >
+              <span className="block text-sm font-bold">{o.label}</span>
+              <span className="block text-[11px]">{o.hint}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
         <p className="mb-2 text-sm font-bold">Wallpaper</p>
         <div className="grid grid-cols-4 gap-2">
           <button

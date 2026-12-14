@@ -306,56 +306,202 @@
   }
 }
 
-/* ---------- Controls: flat, solid, quiet ----------
-   Classes: .glass-bar (tab bar), .tab-pill (active tab), .btn-glass (secondary
-   button), .liquid-ctl (round icon buttons, chips), .soft-glass (cards, tiles,
-   selection chips), .water-switch / .water-knob (toggle).
-   Names are historical; everything here is a plain solid style. */
-.glass-bar {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 28px;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+/* Matte backdrop: a soft top light, like the reference UI */
+:root[data-theme='dark'][data-surface='matte']:not([data-accent='mono']):not([data-wallpaper]:not([data-wallpaper='none'])) body {
+  background: radial-gradient(circle at 50% 0%, #1c2026 0%, #0b0c0f 55%, #07080a 100%) fixed;
 }
-:root[data-theme='light'] .glass-bar { box-shadow: 0 6px 20px rgb(20 21 26 / 0.1); }
-.tab-pill {
-  background: var(--color-elevated);
-  border: 1px solid var(--color-line);
-  transition: transform 420ms cubic-bezier(0.34, 1.3, 0.4, 1);
-}
-.btn-glass,
-.liquid-ctl {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  transition: transform 120ms ease, background-color 200ms ease;
-}
-.liquid-ctl { border-radius: 9999px; }
-.btn-glass:not(:disabled):active,
-.liquid-ctl:not(:disabled):active {
-  background: var(--color-elevated);
-  transform: scale(0.97);
-}
+:root[data-theme='dark'][data-surface='matte']:not([data-accent='mono']):not([data-wallpaper]:not([data-wallpaper='none'])) .app-shell { background: transparent; }
+
+/* ---------- Matte (default) ----------
+   Soft dark glass cards, quiet glass pills, flat bottom bar with a lime active tab.
+   Classes: .soft-glass (cards, tiles, selection chips), .btn-glass (secondary
+   button), .liquid-ctl (round icon buttons), .glass-bar / .tab-pill / .tab-ind
+   (bottom bar), .water-switch / .water-knob (toggle). */
 .soft-glass {
-  background: var(--color-surface);
-  border-color: var(--color-line);
-  box-shadow: var(--card-shadow);
+  background: linear-gradient(145deg, rgb(32 35 41 / 0.78) 0%, rgb(20 22 26 / 0.88) 100%);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+:root[data-theme='light'] .soft-glass {
+  background: #fff;
+  border-color: rgb(20 21 26 / 0.08);
+  box-shadow: 0 6px 20px rgb(20 21 26 / 0.07), inset 0 1px 0 #fff;
 }
 .soft-glass[aria-checked='true'],
 .soft-glass[aria-pressed='true'],
 .soft-glass.is-selected {
-  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
-  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, rgb(24 26 31));
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
   color: var(--color-accent);
 }
-.water-switch {
-  background: var(--color-line);
-  transition: background-color 250ms ease;
+:root[data-theme='light'] .soft-glass[aria-checked='true'],
+:root[data-theme='light'] .soft-glass.is-selected {
+  background: color-mix(in srgb, var(--color-accent) 10%, #fff);
 }
+.btn-glass,
+.liquid-ctl {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  transition: transform 120ms ease, background-color 200ms ease;
+}
+:root[data-theme='light'] .btn-glass,
+:root[data-theme='light'] .liquid-ctl {
+  background: #fff;
+  border-color: rgb(20 21 26 / 0.1);
+}
+.liquid-ctl { border-radius: 9999px; }
+.btn-glass:not(:disabled):active,
+.liquid-ctl:not(:disabled):active {
+  background: rgb(255 255 255 / 0.12);
+  transform: scale(0.97);
+}
+/* Bottom bar: opaque, no blur, content scrolls cleanly behind it */
+.glass-bar {
+  background: #0a0b0d;
+  border-top: 1px solid var(--color-line);
+}
+:root[data-theme='light'] .glass-bar { background: #fff; }
+.tab-pill { display: none; }
+.tab-ind { transition: opacity 200ms ease; }
+.tab-active-icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-accent) 45%, transparent)); }
+.water-switch { background: var(--color-line); transition: background-color 250ms ease; }
 .water-switch[aria-checked='true'] { background: var(--color-accent); }
 .water-knob {
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
   transition: transform 300ms cubic-bezier(0.34, 1.4, 0.4, 1);
+}
+
+/* ---------- Liquid ----------
+   Colour backdrop, frosted glass cards and controls, and a floating pill bar with
+   a sliding glass lens. The bar itself never blurs the content under it. */
+:root[data-surface='liquid'] {
+  --color-surface: rgb(22 20 30 / 0.5);
+  --color-elevated: rgb(255 255 255 / 0.1);
+  --color-bg: rgb(10 9 16 / 0.35);
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-muted: #b9b7c6;
+}
+:root[data-surface='liquid'][data-theme='light'] {
+  --color-surface: rgb(255 255 255 / 0.58);
+  --color-elevated: rgb(255 255 255 / 0.45);
+  --color-bg: rgb(255 255 255 / 0.34);
+  --color-line: rgb(255 255 255 / 0.8);
+  --color-muted: #3c4150;
+}
+:root[data-surface='liquid'][data-wallpaper='none'] #wallpaper {
+  display: block;
+  background-color: #0b0912;
+  background-image:
+    radial-gradient(70% 45% at 8% 6%, #2f8f83 0%, transparent 62%),
+    radial-gradient(75% 50% at 95% 12%, #7c3aed 0%, transparent 64%),
+    radial-gradient(80% 50% at 50% 112%, #4c2a85 0%, transparent 68%);
+}
+:root[data-surface='liquid'][data-wallpaper='none'] #wallpaper::after { background: rgb(0 0 0 / 0.18); }
+:root[data-surface='liquid'][data-wallpaper='none'][data-theme='light'] #wallpaper {
+  background-color: #f1eef8;
+  background-image:
+    radial-gradient(70% 45% at 8% 6%, #bfe9e2 0%, transparent 62%),
+    radial-gradient(75% 50% at 95% 12%, #d9c8ff 0%, transparent 64%);
+}
+:root[data-surface='liquid'][data-wallpaper='none'][data-theme='light'] #wallpaper::after { background: transparent; }
+:root[data-surface='liquid'] .app-shell { background: transparent; }
+:root[data-surface='liquid'] .bg-surface,
+:root[data-surface='liquid'] .soft-glass {
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 55%), var(--color-surface);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 8px 24px rgb(0 0 0 / 0.2);
+}
+:root[data-surface='liquid'] .btn-glass,
+:root[data-surface='liquid'] .liquid-ctl {
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0.1));
+  border: 1.5px solid rgb(255 255 255 / 0.26);
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.4),
+    inset 0 -1px 2px rgb(255 255 255 / 0.12),
+    0 6px 16px rgb(0 0 0 / 0.25);
+}
+:root[data-surface='liquid'][data-theme='light'] .btn-glass,
+:root[data-surface='liquid'][data-theme='light'] .liquid-ctl { border-color: rgb(255 255 255 / 0.9); }
+:root[data-surface='liquid'] .soft-glass[aria-checked='true'],
+:root[data-surface='liquid'] .soft-glass[aria-pressed='true'],
+:root[data-surface='liquid'] .soft-glass.is-selected {
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+/* Floating pill bar */
+:root[data-surface='liquid'] .tabbar { padding: 0 16px calc(env(safe-area-inset-bottom) + 12px); }
+:root[data-surface='liquid'] .tabbar::before {
+  content: '';
+  position: absolute;
+  inset: -34px 0 0 0;
+  background: linear-gradient(to top, rgb(8 8 12 / 0.85), transparent);
+  pointer-events: none;
+}
+:root[data-surface='liquid'][data-theme='light'] .tabbar::before { background: linear-gradient(to top, rgb(241 238 248 / 0.9), transparent); }
+:root[data-surface='liquid'] .glass-bar {
+  position: relative;
+  height: 72px;
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 9999px;
+  background: #15141c;
+  box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.18), 0 16px 36px rgb(0 0 0 / 0.4);
+}
+:root[data-surface='liquid'][data-theme='light'] .glass-bar {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: inset 0 1.5px 1px #fff, 0 16px 36px rgb(20 21 26 / 0.14);
+}
+:root[data-surface='liquid'] .tab-ind { display: none; }
+:root[data-surface='liquid'] .tab-active-icon { filter: none; }
+:root[data-surface='liquid'] .tab-pill {
+  display: block;
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(125% 105% at 28% 22%, rgb(255 255 255 / 0.26) 0%, rgb(255 255 255 / 0.05) 52%, rgb(255 255 255 / 0.12) 100%);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  box-shadow:
+    0 10px 22px -6px rgb(0 0 0 / 0.45),
+    inset 0 2px 3px rgb(255 255 255 / 0.55),
+    inset -2px 0 3px rgb(255 255 255 / 0.3),
+    inset 4px 0 5px -1px rgb(0 195 255 / 0.5),
+    inset 6px 1px 7px -1px rgb(255 65 115 / 0.4),
+    inset 0 -2px 4px rgb(255 255 255 / 0.25);
+  transition: transform 560ms cubic-bezier(0.34, 1.45, 0.4, 1);
+}
+:root[data-surface='liquid'][data-theme='light'] .tab-pill {
+  background: radial-gradient(125% 105% at 28% 22%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.2) 55%, rgb(244 244 248 / 0.7));
+  box-shadow:
+    0 10px 22px -6px rgb(20 21 26 / 0.2),
+    inset 0 2px 3px #fff,
+    inset 4px 0 5px -1px rgb(0 195 255 / 0.5),
+    inset 6px 1px 7px -1px rgb(255 65 115 / 0.4),
+    inset 0 -2px 4px rgb(210 215 235 / 0.7);
+}
+:root[data-surface='liquid'] .water-switch {
+  background: rgb(255 255 255 / 0.1);
+  border: 1.5px solid rgb(255 255 255 / 0.22);
+}
+:root[data-surface='liquid'] .water-switch[aria-checked='true'] {
+  background: color-mix(in srgb, var(--color-accent) 78%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+:root[data-surface='liquid'] .water-knob {
+  background: rgb(255 255 255 / 0.3);
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 -2px 4px rgb(255 255 255 / 0.4), 0 3px 8px rgb(0 0 0 / 0.4);
 }
 
 /* ---------- Launch splash (removed by main.tsx once the app is on screen) ---------- */

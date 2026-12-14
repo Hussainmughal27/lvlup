@@ -386,6 +386,16 @@ export function App() {
                 onUseAsProgram={handleUseAsProgram}
               />
             )}
+            {path === '/explore' && (
+              <Train
+                mode="explore"
+                settings={settings}
+                onSelectExercise={setSelectedExercise}
+                onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
+                onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
+                onUseAsProgram={handleUseAsProgram}
+              />
+            )}
             {path === '/nutrition' && (
               <Nutrition
                 settings={settings}

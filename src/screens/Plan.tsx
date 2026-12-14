@@ -81,8 +81,7 @@ export const Plan: React.FC<PlanProps> = ({
       {/* Which program this is */}
       <Card className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold tracking-wider text-muted uppercase">My program</p>
-          <p className="truncate text-base font-black">
+          <p className="truncate heading">
             {settings.program ? settings.program.name : 'Built-in program'}
           </p>
         </div>
@@ -90,7 +89,7 @@ export const Plan: React.FC<PlanProps> = ({
           <button
             type="button"
             onClick={onChangeProgram}
-            className="min-h-10 shrink-0 rounded-xl border border-line bg-bg px-3 text-xs font-extrabold active:bg-elevated"
+            className="btn-glass min-h-10 shrink-0 rounded-xl px-4 text-xs font-bold"
           >
             Change
           </button>
@@ -111,7 +110,7 @@ export const Plan: React.FC<PlanProps> = ({
                 aria-pressed={selected}
                 onClick={() => setBlockId(b.id)}
                 className={`relative min-h-[60px] rounded-2xl border px-3 py-2.5 text-left ${
-                  selected ? 'border-accent bg-elevated' : 'border-line bg-surface active:bg-elevated'
+                  selected ? 'soft-glass is-selected' : 'soft-glass text-ink'
                 }`}
               >
                 <span className={`block text-[13px] font-extrabold ${selected ? 'text-accent' : ''}`}>{b.name}</span>
@@ -129,10 +128,8 @@ export const Plan: React.FC<PlanProps> = ({
             );
           })}
         </div>
-        <p className="px-1 text-sm leading-snug">{block.focus ?? t(`plan.focus.${block.id}`)}</p>
-        <p className="px-1 text-xs text-muted">{t('plan.deloadNote', { week: block.weeks[1] })}</p>
 
-        <div className="rounded-3xl border border-line bg-surface">
+        <div className="soft-glass rounded-3xl border">
           <button
             type="button"
             onClick={() => setShowSets((v) => !v)}
@@ -170,7 +167,6 @@ export const Plan: React.FC<PlanProps> = ({
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
           <SectionTitle>{t('plan.weeklySplitTitle')}</SectionTitle>
-          <span className="text-[11px] text-muted">{t('plan.tapDayHint')}</span>
         </div>
         <div className="space-y-1.5">
           {WEEKDAY_ORDER.map((dayKey) => {
@@ -191,12 +187,12 @@ export const Plan: React.FC<PlanProps> = ({
                   }}
                 />
                 {open && (
-                  <div className="anim-page mt-1.5 space-y-2 rounded-2xl border border-line bg-surface p-2.5">
+                  <div className="anim-page mt-1.5 space-y-2 rounded-2xl p-0.5">
                     {settings.program && onUpdateProgram && (
                       <button
                         type="button"
                         onClick={() => setEditing(true)}
-                        className="min-h-10 w-full rounded-xl border border-line bg-bg text-xs font-extrabold active:bg-elevated"
+                        className="btn-glass min-h-10 w-full rounded-xl text-xs font-bold"
                       >
                         Edit this workout
                       </button>

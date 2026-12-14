@@ -253,7 +253,7 @@ export const Home: React.FC<HomeProps> = ({
   const eatenToday = dayTotals(settings.mealLog[getLocalDateISO(now)] ?? []).kcal;
   const go = (segment: Segment) => {
     setTrainSegment(segment);
-    navigate('/train');
+    navigate(segment === 'program' ? '/train' : '/explore');
   };
 
   return (

@@ -18,7 +18,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
         <button
             type="button"
             onClick={() => onSelect?.(exercise)}
-            className="flex min-h-[72px] w-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-3.5 text-left transition-colors active:bg-elevated"
+            className="flex min-h-[72px] w-full items-center justify-between gap-3 soft-glass rounded-2xl border p-3.5 text-left transition-transform active:scale-[0.99]"
         >
             {exercise.media?.frames?.[0] && (
                 <img
@@ -43,7 +43,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
 
             {prescription ? (
                 <div className="flex shrink-0 items-center gap-2">
-                    <span className="rounded-xl bg-bg px-3 py-1.5 font-mono text-xs font-bold text-ink">
+                    <span className="rounded-xl bg-elevated px-3 py-1.5 font-mono text-xs font-bold text-ink">
                         {prescription.sets} × {prescription.reps}
                     </span>
                     {onSelect && <ChevronRight className="h-4 w-4 text-muted" />}

@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { ExerciseCard } from '../components/ExerciseCard';
 import { t } from '../i18n';
 import { Exercise, MuscleGroup } from '../types/fitness';
 import { EXERCISES } from '../utils/planHelpers';
@@ -63,7 +62,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={t('exercises.searchPlaceholder')}
-                    className="min-h-[48px] w-full rounded-2xl border border-line bg-surface pr-11 pl-10 text-sm text-ink placeholder-muted focus:border-accent focus:outline-none"
+                    className="soft-glass min-h-[48px] w-full rounded-2xl border pr-11 pl-10 text-sm text-ink placeholder-muted focus:border-accent focus:outline-none"
                 />
                 {query && (
                     <button
@@ -85,11 +84,9 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                         <button
                             key={muscle}
                             type="button"
+                            aria-pressed={isActive}
                             onClick={() => setSelectedMuscle(muscle)}
-                            className={`min-h-[48px] shrink-0 rounded-xl border px-3.5 text-xs font-bold transition-colors ${isActive
-                                    ? 'border-accent bg-accent text-accent-ink'
-                                    : 'soft-glass text-ink'
-                                }`}
+                            className="soft-glass min-h-10 shrink-0 rounded-full border px-4 text-xs font-bold text-ink"
                         >
                             {muscle === 'all'
                                 ? t('exercises.allFilter')
@@ -117,13 +114,26 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                     {t('exercises.noResults')}
                 </div>
             ) : (
-                <div className="space-y-2.5">
+                <div className="grid grid-cols-2 gap-3">
                     {filteredExercises.map((ex) => (
-                        <ExerciseCard
+                        <button
                             key={ex.id}
-                            exercise={ex}
-                            onSelect={onSelectExercise}
-                        />
+                            type="button"
+                            onClick={() => onSelectExercise(ex)}
+                            className="soft-glass overflow-hidden rounded-2xl border text-left active:scale-[0.98]"
+                        >
+                            <div className="aspect-[4/3] w-full bg-elevated">
+                                {ex.media?.frames?.[0] && (
+                                    <img src={ex.media.frames[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
+                                )}
+                            </div>
+                            <div className="p-3">
+                                <p className="line-clamp-2 min-h-[2.4em] text-[14px] leading-tight font-bold">{ex.name}</p>
+                                <p className="caption mt-1.5 truncate">
+                                    {t(`muscles.${ex.muscle}`)} · {t(`equipment.${ex.equipment}`)}
+                                </p>
+                            </div>
+                        </button>
                     ))}
                 </div>
             )}
