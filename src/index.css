@@ -307,21 +307,11 @@
 }
 
 /* ---------- Controls: flat, solid, quiet ----------
-   Classes: .glass-bar (tab bar), .tab-pill (active tab), .btn-glass (secondary
-   button), .liquid-ctl (round icon buttons, chips), .soft-glass (cards, tiles,
-   selection chips), .water-switch / .water-knob (toggle).
-   Names are historical; everything here is a plain solid style. */
-.glass-bar {
+   .nav-bar is the compact bottom navigation. Older component class names remain
+   as compatibility aliases; their visual treatment is plain and solid. */
+.nav-bar {
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 28px;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
-}
-:root[data-theme='light'] .glass-bar { box-shadow: 0 6px 20px rgb(20 21 26 / 0.1); }
-.tab-pill {
-  background: var(--color-elevated);
-  border: 1px solid var(--color-line);
-  transition: transform 420ms cubic-bezier(0.34, 1.3, 0.4, 1);
+  border-top: 1px solid var(--color-line);
 }
 .btn-glass,
 .liquid-ctl {
@@ -444,8 +434,7 @@
     radial-gradient(65% 50% at 90% 45%, #8b5cf6 0%, transparent 64%),
     radial-gradient(70% 45% at 50% 105%, #fb923c 0%, transparent 68%);
 }
-:root[data-wallpaper='graphite'] #wallpaper,
- {
+:root[data-wallpaper='graphite'] #wallpaper {
   background-color: #09090b;
   background-image:
     radial-gradient(60% 45% at 20% 8%, #52525b 0%, transparent 62%),
