@@ -7,7 +7,6 @@ import { SickSheet } from '../components/SickSheet';
 import { StreakSheet, DayState } from '../components/StreakSheet';
 import { Flame } from '../components/Flame';
 import { sessionName } from '../utils/sessionName';
-import { LevelCard } from '../components/LevelCard';
 import { LevelInfo } from '../utils/level';
 import { Card, SectionTitle } from '../components/ui/Card';
 import {
@@ -472,7 +471,7 @@ export const Home: React.FC<HomeProps> = ({
       </section>
 
       {/* Week strip */}
-      <Card compact>
+      <section aria-label="Training week" className="px-1">
         <div className="grid grid-cols-7 gap-1">
           {week.map((d) => {
             const isRest = PLAN.week_template[d.key] === 'rest';
@@ -510,9 +509,7 @@ export const Home: React.FC<HomeProps> = ({
             );
           })}
         </div>
-      </Card>
-
-      <LevelCard info={levelInfo} />
+      </section>
 
       {/* This week: three numbers, no heavy card */}
       <section className="space-y-2 px-1">
@@ -535,6 +532,30 @@ export const Home: React.FC<HomeProps> = ({
               {t('home.statVolume')} ({settings.weightUnit})
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="space-y-2 px-1" aria-label="Level progress">
+        <div className="flex items-baseline justify-between gap-3">
+          <div className="min-w-0 truncate text-sm font-semibold">
+            Level {levelInfo.level} <span className="text-muted">· {levelInfo.title}</span>
+          </div>
+          <span className="shrink-0 font-mono text-xs text-muted">
+            {levelInfo.xpIntoLevel}/{levelInfo.xpForNextLevel} XP
+          </span>
+        </div>
+        <div
+          className="h-1.5 w-full overflow-hidden rounded-full bg-elevated"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={levelInfo.xpForNextLevel}
+          aria-valuenow={levelInfo.xpIntoLevel}
+          aria-label="Progress to next level"
+        >
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-500"
+            style={{ width: `${Math.round(levelInfo.progress * 100)}%` }}
+          />
         </div>
       </section>
 
