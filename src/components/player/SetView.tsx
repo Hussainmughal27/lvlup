@@ -141,11 +141,11 @@ export const SetView: React.FC<SetViewProps> = ({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border text-[11px] font-bold ${
-        active ? 'border-accent bg-accent/10 text-accent' : 'border-line bg-bg text-ink active:bg-elevated'
+      className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] font-semibold transition-colors ${
+        active ? 'text-accent' : 'text-muted hover:bg-elevated hover:text-ink'
       }`}
     >
-      <span className="text-accent">{children}</span>
+      <span className={active ? 'text-accent' : 'text-muted'}>{children}</span>
       {label}
     </button>
   );
@@ -227,7 +227,7 @@ export const SetView: React.FC<SetViewProps> = ({
             )}
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-1 border-t border-line pt-3">
             <ActionButton label="Form" onClick={onOpenDetail}>
               <Info className="h-5 w-5" />
             </ActionButton>
