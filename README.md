@@ -109,7 +109,6 @@ GitHub Pages serves the app under `/lvlup/`; the workflow sets `GITHUB_PAGES=tru
 
 ## Appearance (Profile, Settings)
 - Dark or light, five colors (Lime, Green, Blue, Red, Black and White).
-- Style: Normal (clean solid cards, the default) or Liquid (frosted glass cards, buttons and tab bar over a soft colour backdrop).
 - Wallpaper: none, six built-in gradients, or the person's own photo. The photo is shrunk and stored in its own IndexedDB (`atrova-wallpaper`), so it stays out of the JSON backup.
 - The streak pill on Home opens a half-height sheet with the layered flame (blue, orange or red by streak length), a counting number and this week.
 
@@ -136,5 +135,5 @@ All in `src/index.css`.
 - Buttons: `src/components/ui/Button.tsx` (primary lime, secondary outlined, ghost text, danger text and border).
 - Lime is for primary actions, active states and progress only.
 
-## Normal vs Liquid
-Both looks live in `src/index.css`. Normal = flat solid controls (top section of the controls block). Liquid = the `data-surface='liquid'` section: change the backdrop colours in `#wallpaper` and card glass in the `.bg-surface` rule there.
+## Look
+Solid, flat surfaces only (no glass). Tokens and control styles are at the top of `src/index.css`.

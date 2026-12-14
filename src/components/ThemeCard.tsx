@@ -6,7 +6,6 @@ import {
   ThemeAccent,
   ThemeChoice,
   ThemeMode,
-  ThemeSurface,
   WallpaperChoice,
   WallpaperPreset,
   applyTheme,
@@ -28,11 +27,6 @@ const ACCENTS: { id: ThemeAccent; label: string; dark: string; light: string; in
   { id: 'mono', label: 'B & W', dark: '#f5f5f5', light: '#111111', ink: '#808080' },
 ];
 
-const SURFACES: { id: ThemeSurface; label: string; hint: string }[] = [
-  { id: 'solid', label: 'Normal', hint: 'Clean solid cards' },
-  { id: 'liquid', label: 'Liquid', hint: 'Frosted glass over colour' },
-];
-
 const PRESETS: Record<WallpaperPreset, { label: string; css: string }> = {
   aurora: { label: 'Aurora', css: 'linear-gradient(135deg,#2ee59d,#4da3ff 55%,#7c3aed)' },
   ember: { label: 'Ember', css: 'linear-gradient(135deg,#ff7a1a,#d11f2f 55%,#7a0f2a)' },
@@ -47,7 +41,7 @@ const tile = (on: boolean) =>
     on ? 'border-accent bg-accent/10 text-ink' : 'border-line bg-bg text-muted'
   }`;
 
-/** Profile card: dark or light, accent color, surface style and wallpaper. Applies instantly. */
+/** Profile card: dark or light, accent color and wallpaper. Applies instantly. */
 export const ThemeCard: React.FC = () => {
   const [theme, setTheme] = useState<ThemeChoice>(getTheme);
   const [thumb, setThumb] = useState<string | null>(null);
@@ -163,27 +157,6 @@ export const ThemeCard: React.FC = () => {
             );
           })}
         </div>
-      </div>
-
-      <div>
-        <p className="mb-2 text-sm font-bold">Style</p>
-        <div className="grid grid-cols-2 gap-2">
-          {SURFACES.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => update({ surface: s.id })}
-              aria-pressed={theme.surface === s.id}
-              className={`${tile(theme.surface === s.id)} px-1 text-center`}
-            >
-              <span className="text-sm font-extrabold text-ink">{s.label}</span>
-              <span className="font-medium text-muted">{s.hint}</span>
-            </button>
-          ))}
-        </div>
-        {theme.surface === 'liquid' && (
-          <p className="mt-2 text-[11px] text-muted">Slow on an old phone? Use Glass.</p>
-        )}
       </div>
 
       <div>

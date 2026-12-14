@@ -330,7 +330,7 @@ export const Profile: React.FC<ProfileProps> = ({
             {(() => {
               const th = getTheme();
               const colors = { lime: 'Lime', green: 'Green', blue: 'Blue', red: 'Red', mono: 'Black and white' };
-              return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${colors[th.accent]} · ${th.surface[0].toUpperCase()}${th.surface.slice(1)}`;
+              return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${colors[th.accent]}`;
             })()}
           </span>
         </span>
