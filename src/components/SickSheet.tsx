@@ -25,7 +25,7 @@ export const SickSheet: React.FC<SickSheetProps> = ({ open, daysInRow, onConfirm
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-elevated text-ink">
               <HeartPulse className="h-6 w-6" />
             </span>
             <h2 className="text-xl font-extrabold">{t('sick.title')}</h2>

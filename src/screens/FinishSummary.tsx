@@ -61,7 +61,7 @@ export const FinishSummary: React.FC<FinishSummaryProps> = ({
   return (
     <div className="min-h-dvh space-y-5 bg-bg px-4 pt-6 pb-10 text-ink">
       <div className="rounded-3xl border border-line bg-surface p-5 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-elevated text-ink">
           <CheckCircle2 className="h-7 w-7" />
         </div>
 
@@ -76,7 +76,7 @@ export const FinishSummary: React.FC<FinishSummaryProps> = ({
         {message && (
           <SpokenText
             text={message}
-            className="mt-4 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-left text-sm leading-relaxed font-bold text-accent"
+            className="mt-4 rounded-2xl border border-line bg-surface px-4 py-3 text-left text-sm leading-relaxed font-bold text-accent"
           />
         )}
 

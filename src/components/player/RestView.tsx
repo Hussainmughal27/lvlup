@@ -181,7 +181,7 @@ export const RestView: React.FC<RestViewProps> = ({
         {message && (
           <SpokenText
             text={message}
-            className="mt-5 w-full rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-left text-sm leading-relaxed font-bold text-accent"
+            className="mt-5 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-left text-sm leading-relaxed font-bold text-accent"
           />
         )}
 

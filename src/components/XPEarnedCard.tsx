@@ -42,7 +42,7 @@ export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
       </div>
 
       {leveledUp && (
-        <p className="rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-black text-accent">
+        <p className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-black text-accent">
           Level up! You are now level {award.after.level}, {award.after.title}.
         </p>
       )}

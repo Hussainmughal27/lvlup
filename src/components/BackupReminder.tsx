@@ -25,7 +25,7 @@ export const BackupReminder: React.FC<BackupReminderProps> = ({
   return (
     <Card className="space-y-3">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-ink">
           <Download className="h-5 w-5" />
         </span>
         <div>

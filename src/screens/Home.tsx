@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, CheckCircle2, HeartPulse, Moon, Play } from 'lucide-react';
+import { Check, CheckCircle2, ChevronRight, HeartPulse, Moon, Play } from 'lucide-react';
 import { WorkoutPickerSheet } from '../components/WorkoutPickerSheet';
 import { Button } from '../components/ui/Button';
 import { BackupReminder } from '../components/BackupReminder';
@@ -17,7 +17,6 @@ import {
   FoodIcon,
   GymIcon,
   AtrovaMark,
-  HeroArt,
   RoutinesIcon,
 } from '../components/ui/Icons';
 import { APP_CONFIG } from '../config/app';
@@ -79,7 +78,7 @@ const PHOTO_TOKENS = {
   '--color-accent-ink': '#0a0a0b',
 } as React.CSSProperties;
 
-/** The big card at the top of Home: the original rings and barbell artwork behind today's workout. */
+/** The big card at the top of Home: the photo (if any) behind today's workout. */
 const Hero: React.FC<{ children: React.ReactNode; photo?: string; focus?: string }> = ({ children, photo, focus = '70% 30%' }) => (
   <section className="relative overflow-hidden rounded-3xl border border-line bg-surface p-5">
     {photo ? (
@@ -93,9 +92,7 @@ const Hero: React.FC<{ children: React.ReactNode; photo?: string; focus?: string
         {/* keeps the text readable over the photo, in both themes */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/20" />
       </>
-    ) : (
-      <HeroArt className="pointer-events-none absolute -top-8 -right-14 h-52 w-52 text-accent opacity-30 [mask-image:linear-gradient(to_left,black_30%,transparent_85%)]" />
-    )}
+    ) : null}
     <div className="relative z-10 space-y-4" style={photo ? PHOTO_TOKENS : undefined}>
       {children}
     </div>
@@ -111,15 +108,12 @@ const Shortcut: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="flex min-h-[84px] flex-col items-start justify-between rounded-2xl border soft-glass p-3 text-left [box-shadow:var(--card-shadow)] transition-transform active:scale-[0.98] active:bg-elevated"
+    className="flex min-h-14 w-full items-center gap-3 px-4 text-left transition-colors active:bg-elevated"
   >
-    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-elevated text-ink">
-      <Icon className="h-5 w-5" />
-    </span>
-    <span className="min-w-0 max-w-full">
-      <span className="block truncate text-sm font-bold">{label}</span>
-      {sub && <span className="block truncate text-[11px] font-medium text-muted">{sub}</span>}
-    </span>
+    <Icon className="h-5 w-5 shrink-0 text-muted" />
+    <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{label}</span>
+    {sub && <span className="shrink-0 font-mono text-xs text-muted">{sub}</span>}
+    <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
   </button>
 );
 
@@ -344,7 +338,7 @@ export const Home: React.FC<HomeProps> = ({
       ) : isRestDay && !completedToday ? (
         <Hero photo={heroPhoto} focus={heroFocus}>
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-elevated text-ink">
               <Moon className="h-5 w-5" />
             </span>
             <div>
@@ -444,7 +438,7 @@ export const Home: React.FC<HomeProps> = ({
       )}
 
       {/* Shortcuts */}
-      <section className="grid grid-cols-3 gap-2.5" aria-label="Shortcuts">
+      <section className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" aria-label="Shortcuts">
         <Shortcut
           label="Program"
           Icon={CalendarIcon}

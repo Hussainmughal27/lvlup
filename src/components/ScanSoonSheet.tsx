@@ -14,7 +14,7 @@ export const ScanSoonSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-elevated text-ink">
             <ScanLine className="h-6 w-6" />
           </span>
           <div>

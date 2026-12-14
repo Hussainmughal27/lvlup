@@ -119,9 +119,11 @@ export const Plan: React.FC<PlanProps> = ({
                   {t('plan.weeksRange', { start: b.weeks[0], end: b.weeks[1] })}
                 </span>
                 {isCurrent && (
-                  <span className="absolute top-2 right-2 rounded-md bg-accent px-1.5 py-0.5 text-[9px] font-black text-accent-ink">
-                    {t('plan.currentBadge')}
-                  </span>
+                  <span
+                    className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-accent"
+                    role="img"
+                    aria-label={t('plan.currentBadge')}
+                  />
                 )}
               </button>
             );

@@ -117,7 +117,7 @@ export const AchievementsSheet: React.FC<AchievementsSheetProps> = ({ unlocked, 
                       <div
                         key={a.id}
                         className={`anim-rise flex items-center gap-3 rounded-2xl border p-3 ${
-                          on ? 'border-accent/40 bg-accent/10' : 'border-line bg-bg'
+                          on ? 'border-line bg-surface' : 'border-line bg-bg'
                         }`}
                       >
                         <span
