@@ -28,14 +28,14 @@ export const DayCard: React.FC<DayCardProps> = ({
             type="button"
             onClick={onSelect}
             className={`flex min-h-14 w-full items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition-colors ${isSelected
-                    ? 'border-accent bg-elevated'
+                    ? 'border-line bg-elevated'
                     : 'border-line bg-surface active:bg-elevated'
                 }`}
         >
             <div className="flex items-center gap-3">
                 <div
                     className={`flex h-10 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold uppercase ${isToday
-                            ? 'bg-accent text-accent-ink'
+                            ? 'border border-accent text-accent'
                             : 'bg-bg text-muted'
                         }`}
                 >
@@ -48,7 +48,7 @@ export const DayCard: React.FC<DayCardProps> = ({
                             {sessionKey === 'rest' ? t('sessions.rest') : sessionLabel(sessionKey)}
                         </span>
                         {isToday && (
-                            <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
                                 {t('nav.today')}
                             </span>
                         )}

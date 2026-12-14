@@ -29,11 +29,11 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                 />
             )}
             <div className="min-w-0 flex-1">
-                <p className="truncate text-[15px] font-bold text-ink">
+                <p className="line-clamp-2 text-[15px] leading-tight font-bold text-ink">
                     {exercise.name}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
-                    <span className="rounded-md bg-bg px-2 py-0.5 font-medium text-accent">
+                    <span className="font-semibold text-ink">
                         {t(`muscles.${exercise.muscle}`)}
                     </span>
                     <span>•</span>

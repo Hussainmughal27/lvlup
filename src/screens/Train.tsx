@@ -44,9 +44,9 @@ export const Train: React.FC<TrainProps> = ({
 
   return (
     <div className="space-y-4 px-4 pt-5 pb-28">
-      <h1 className="text-2xl font-black">Workout</h1>
+      <h1 className="title">Workout</h1>
 
-      <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1" role="tablist">
+      <div className="grid grid-cols-3 border-b border-line" role="tablist">
         {SEGMENTS.map((s) => (
           <button
             key={s.id}
@@ -54,11 +54,12 @@ export const Train: React.FC<TrainProps> = ({
             role="tab"
             aria-selected={segment === s.id}
             onClick={() => pick(s.id)}
-            className={`min-h-10 rounded-xl text-xs font-extrabold ${
-              segment === s.id ? 'bg-accent text-accent-ink' : 'text-muted'
+            className={`relative min-h-11 text-sm font-bold transition-colors ${
+              segment === s.id ? 'text-ink' : 'text-muted'
             }`}
           >
             {s.label}
+            {segment === s.id && <span className="absolute inset-x-4 -bottom-px h-0.5 rounded-full bg-accent" />}
           </button>
         ))}
       </div>
