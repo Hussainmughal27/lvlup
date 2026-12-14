@@ -1,7 +1,7 @@
 export type ThemeMode = 'dark' | 'light';
 export type ThemeAccent = 'lime' | 'green' | 'blue' | 'red' | 'mono';
 /** solid = plain cards, glass = frosted bar and buttons, liquid = everything is frosted glass. */
-export type ThemeSurface = 'solid' | 'glass' | 'liquid';
+export type ThemeSurface = 'solid' | 'liquid';
 export type WallpaperPreset = 'aurora' | 'ember' | 'ocean' | 'forest' | 'dusk' | 'graphite';
 export type WallpaperChoice = 'none' | 'custom' | WallpaperPreset;
 
@@ -21,7 +21,7 @@ export const DEFAULT_THEME: ThemeChoice = {
 };
 
 export const ACCENT_IDS: ThemeAccent[] = ['lime', 'green', 'blue', 'red', 'mono'];
-export const SURFACE_IDS: ThemeSurface[] = ['solid', 'glass', 'liquid'];
+export const SURFACE_IDS: ThemeSurface[] = ['solid', 'liquid'];
 export const PRESET_IDS: WallpaperPreset[] = ['aurora', 'ember', 'ocean', 'forest', 'dusk', 'graphite'];
 
 export function getTheme(): ThemeChoice {
@@ -32,7 +32,7 @@ export function getTheme(): ThemeChoice {
       accent: ACCENT_IDS.includes(raw.accent as ThemeAccent) ? (raw.accent as ThemeAccent) : 'lime',
       surface: SURFACE_IDS.includes(raw.surface as ThemeSurface)
         ? (raw.surface as ThemeSurface)
-        : 'glass',
+        : 'solid',
       wallpaper:
         raw.wallpaper === 'custom' || PRESET_IDS.includes(raw.wallpaper as WallpaperPreset)
           ? (raw.wallpaper as WallpaperChoice)

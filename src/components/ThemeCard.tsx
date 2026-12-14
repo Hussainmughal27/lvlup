@@ -29,9 +29,8 @@ const ACCENTS: { id: ThemeAccent; label: string; dark: string; light: string; in
 ];
 
 const SURFACES: { id: ThemeSurface; label: string; hint: string }[] = [
-  { id: 'solid', label: 'Solid', hint: 'Plain cards' },
-  { id: 'glass', label: 'Glass', hint: 'Frosted bar and buttons' },
-  { id: 'liquid', label: 'Liquid', hint: 'Everything is glass' },
+  { id: 'solid', label: 'Normal', hint: 'Clean solid cards' },
+  { id: 'liquid', label: 'Liquid', hint: 'Frosted glass over colour' },
 ];
 
 const PRESETS: Record<WallpaperPreset, { label: string; css: string }> = {
@@ -168,7 +167,7 @@ export const ThemeCard: React.FC = () => {
 
       <div>
         <p className="mb-2 text-sm font-bold">Style</p>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {SURFACES.map((s) => (
             <button
               key={s.id}

@@ -306,147 +306,57 @@
   }
 }
 
-/* ---------- Liquid-glass controls (tab bar, buttons, icon buttons) ----------
-   Only controls are glass. Cards and sheets stay solid unless the user picks
-   the Glass / Liquid surface in Settings. */
-.glass-bar,
+/* ---------- Controls: flat and solid by default ("Normal") ----------
+   Classes: .glass-bar (tab bar), .tab-pill (active tab), .btn-glass (secondary
+   button), .liquid-ctl (round icon buttons, chips), .soft-glass (cards, tiles,
+   selection chips), .water-switch / .water-knob (toggle).
+   The glass versions of all of these live in the "Liquid" section below and only
+   apply when Settings -> Surface = Liquid. */
+.glass-bar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+}
+:root[data-theme='light'] .glass-bar { box-shadow: 0 6px 20px rgb(20 21 26 / 0.1); }
+.tab-pill {
+  background: var(--color-elevated);
+  border: 1px solid var(--color-line);
+  transition: transform 420ms cubic-bezier(0.34, 1.3, 0.4, 1);
+}
 .btn-glass,
 .liquid-ctl {
-  --lg-tint: color-mix(in srgb, var(--color-ink) 9%, transparent);
-  background-color: var(--lg-tint);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, #fff 20%, transparent) 0%,
-    color-mix(in srgb, #fff 3%, transparent) 46%,
-    color-mix(in srgb, #fff 9%, transparent) 100%
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
-  backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
-  border: 1.5px solid color-mix(in srgb, #fff 26%, transparent);
-  box-shadow:
-    inset 0 2px 3px color-mix(in srgb, #fff 50%, transparent),
-    inset 0 -1px 1px color-mix(in srgb, #fff 10%, transparent),
-    inset 0 0 14px color-mix(in srgb, #fff 6%, transparent),
-    0 6px 18px rgb(0 0 0 / 0.28);
-  transition: transform var(--dur-fast, 120ms) ease, background-color var(--dur-base, 200ms) ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  transition: transform 120ms ease, background-color 200ms ease;
 }
-.glass-bar { border-radius: 28px; --lg-tint: color-mix(in srgb, var(--color-surface) 55%, transparent); }
 .liquid-ctl { border-radius: 9999px; }
-.liquid-ctl:not(:disabled):active,
-.btn-glass:not(:disabled):active {
-  transform: scale(0.95);
-  background-color: color-mix(in srgb, var(--color-ink) 16%, transparent);
+.btn-glass:not(:disabled):active,
+.liquid-ctl:not(:disabled):active {
+  background: var(--color-elevated);
+  transform: scale(0.97);
 }
-:root[data-theme='light'] .glass-bar,
-:root[data-theme='light'] .btn-glass,
-:root[data-theme='light'] .liquid-ctl {
-  --lg-tint: color-mix(in srgb, #fff 42%, transparent);
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1) 55%, rgb(255 255 255 / 0.35));
-  border-color: rgb(255 255 255 / 0.85);
-  box-shadow:
-    inset 0 1.5px 0 rgb(255 255 255 / 0.95),
-    inset 0 -1px 1px rgb(20 21 26 / 0.06),
-    0 6px 18px rgb(20 21 26 / 0.14);
-}
-:root[data-theme='light'] .glass-bar { --lg-tint: color-mix(in srgb, #fff 62%, transparent); }
-.tab-pill {
-  background-color: color-mix(in srgb, var(--color-ink) 14%, transparent);
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.04));
-  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
-  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.4), 0 2px 10px rgb(0 0 0 / 0.2);
-  transition: transform 420ms cubic-bezier(0.34, 1.3, 0.4, 1), background-color var(--dur-base) ease;
-}
-
-/* ---------- Soft glass: quiet sheen for cards, tiles and selection chips ----------
-   Light blur only, hairline edge, faint top highlight. Never on primary buttons,
-   the app background, big numbers or the timer. */
 .soft-glass {
-  background-color: color-mix(in srgb, var(--color-surface) 82%, transparent);
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 60%);
-  -webkit-backdrop-filter: blur(8px) saturate(130%);
-  backdrop-filter: blur(8px) saturate(130%);
-  border-color: color-mix(in srgb, var(--color-ink) 11%, transparent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.18);
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  box-shadow: var(--card-shadow);
 }
-:root[data-theme='light'] .soft-glass {
-  background-color: rgb(255 255 255 / 0.78);
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%);
-  border-color: rgb(20 21 26 / 0.08);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 1), 0 1px 3px rgb(20 21 26 / 0.07);
-}
-/* Selected chip: accent tint on top of the same glass, not a solid CTA */
 .soft-glass[aria-checked='true'],
 .soft-glass[aria-pressed='true'],
 .soft-glass.is-selected {
-  background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
-  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  border-color: var(--color-accent);
   color: var(--color-accent);
 }
-/* ---------- Water glass: nav track + sliding lens, switch ---------- */
-.glass-bar {
-  --lg-tint: color-mix(in srgb, var(--color-surface) 90%, transparent);
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0));
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow:
-    inset 0 2px 6px rgb(0 0 0 / 0.45),
-    inset 0 -1px 0 rgb(255 255 255 / 0.08),
-    0 8px 24px rgb(0 0 0 / 0.35);
-}
-:root[data-theme='light'] .glass-bar {
-  --lg-tint: rgb(255 255 255 / 0.92);
-  background-image: none;
-  box-shadow:
-    inset 0 2px 6px rgb(20 21 26 / 0.08),
-    inset 0 -1px 0 rgb(255 255 255 / 1),
-    0 8px 24px rgb(20 21 26 / 0.12);
-}
-/* The lens: thick clear glass with a bright rim, specular arcs top and bottom */
-.tab-pill {
-  background-color: rgb(255 255 255 / 0.08);
-  background-image:
-    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.42), transparent 55%),
-    radial-gradient(120% 70% at 50% 112%, rgb(255 255 255 / 0.3), transparent 55%);
-  -webkit-backdrop-filter: blur(3px) brightness(1.35) saturate(150%);
-  backdrop-filter: blur(3px) brightness(1.35) saturate(150%);
-  border: 1.5px solid rgb(255 255 255 / 0.38);
-  box-shadow:
-    inset 0 3px 5px rgb(255 255 255 / 0.55),
-    inset 0 -3px 5px rgb(255 255 255 / 0.28),
-    inset 0 0 18px rgb(255 255 255 / 0.12),
-    0 8px 22px rgb(0 0 0 / 0.45);
-  transition: transform 520ms cubic-bezier(0.34, 1.4, 0.4, 1);
-}
-:root[data-theme='light'] .tab-pill {
-  background-color: rgb(20 21 26 / 0.04);
-  border-color: rgb(255 255 255 / 0.95);
-  box-shadow:
-    inset 0 3px 5px rgb(255 255 255 / 1),
-    inset 0 -3px 6px rgb(20 21 26 / 0.1),
-    0 8px 20px rgb(20 21 26 / 0.18);
-}
-/* Water switch: glass track, glowing accent liquid, glass knob */
 .water-switch {
-  background-color: rgb(255 255 255 / 0.07);
-  border: 1.5px solid rgb(255 255 255 / 0.22);
-  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.08);
-  transition: background-color 300ms ease, box-shadow 300ms ease;
+  background: var(--color-line);
+  transition: background-color 250ms ease;
 }
-.water-switch[aria-checked='true'] {
-  background-color: color-mix(in srgb, var(--color-accent) 78%, transparent);
-  box-shadow:
-    inset 0 2px 5px rgb(255 255 255 / 0.35),
-    inset 0 -2px 5px rgb(0 0 0 / 0.18),
-    0 0 14px color-mix(in srgb, var(--color-accent) 40%, transparent);
-}
+.water-switch[aria-checked='true'] { background: var(--color-accent); }
 .water-knob {
-  background-color: rgb(255 255 255 / 0.22);
-  background-image: radial-gradient(90% 70% at 50% 0%, rgb(255 255 255 / 0.7), transparent 60%);
-  -webkit-backdrop-filter: blur(2px) brightness(1.2);
-  backdrop-filter: blur(2px) brightness(1.2);
-  border: 1.5px solid rgb(255 255 255 / 0.75);
-  box-shadow: inset 0 -2px 4px rgb(255 255 255 / 0.4), 0 3px 8px rgb(0 0 0 / 0.4);
-  transition: transform 380ms cubic-bezier(0.34, 1.4, 0.4, 1);
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: transform 300ms cubic-bezier(0.34, 1.4, 0.4, 1);
 }
 
 /* ---------- Launch splash (removed by main.tsx once the app is on screen) ---------- */
@@ -469,7 +379,7 @@
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 
-/* ---------- Surface styles: solid / glass (default) / liquid ---------- */
+/* ---------- Surface styles: Normal (solid) / Liquid ---------- */
 #root { position: relative; z-index: 1; }
 
 /* Wallpaper layer behind the app. A scrim keeps text readable on any picture. */
@@ -502,8 +412,14 @@
 }
 
 /* Built-in wallpapers (drawn with gradients, no image files) */
-:root[data-wallpaper='aurora'] #wallpaper,
 :root[data-surface='liquid'][data-wallpaper='none'] #wallpaper {
+  background-color: #0b0912;
+  background-image:
+    radial-gradient(70% 45% at 8% 6%, #2f8f83 0%, transparent 62%),
+    radial-gradient(75% 50% at 95% 12%, #7c3aed 0%, transparent 64%),
+    radial-gradient(80% 50% at 50% 112%, #4c2a85 0%, transparent 68%);
+}
+:root[data-wallpaper='aurora'] #wallpaper {
   background-image:
     radial-gradient(60% 45% at 15% 8%, #2ee59d 0%, transparent 62%),
     radial-gradient(55% 45% at 88% 22%, #4da3ff 0%, transparent 62%),
@@ -547,34 +463,81 @@
 }
 
 
-/* Liquid: every card, sheet and bar is frosted glass over the wallpaper */
+/* ---------- Liquid: frosted glass over a soft colour backdrop ----------
+   Dark translucent cards with a hairline white edge, glass controls, a clear
+   glass lens on the active tab. */
 :root[data-surface='liquid'] {
-  --color-surface: rgb(26 26 34 / 0.46);
-  --color-elevated: rgb(70 70 86 / 0.4);
-  --color-bg: rgb(8 8 12 / 0.34);
-  --color-line: rgb(255 255 255 / 0.18);
-  --color-muted: #b8b8c2;
+  --color-surface: rgb(22 20 30 / 0.5);
+  --color-elevated: rgb(255 255 255 / 0.1);
+  --color-bg: rgb(10 9 16 / 0.35);
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-muted: #b9b7c6;
 }
 :root[data-surface='liquid'][data-theme='light'] {
-  --color-surface: rgb(255 255 255 / 0.56);
-  --color-elevated: rgb(255 255 255 / 0.42);
+  --color-surface: rgb(255 255 255 / 0.58);
+  --color-elevated: rgb(255 255 255 / 0.45);
   --color-bg: rgb(255 255 255 / 0.34);
-  --color-line: rgb(255 255 255 / 0.75);
+  --color-line: rgb(255 255 255 / 0.8);
   --color-muted: #3c4150;
 }
-:root[data-surface='liquid'] .bg-surface {
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 42%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    inset 0 -1px 0 rgb(255 255 255 / 0.06),
-    0 10px 30px rgb(0 0 0 / 0.18);
+:root[data-surface='liquid'] .bg-surface,
+:root[data-surface='liquid'] .soft-glass,
+:root[data-surface='liquid'] .glass-bar,
+:root[data-surface='liquid'] .btn-glass,
+:root[data-surface='liquid'] .liquid-ctl {
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 45%);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 8px 24px rgb(0 0 0 / 0.2);
 }
-:root[data-surface='liquid'][data-theme='light'] .bg-surface {
+:root[data-surface='liquid'] .glass-bar { border-radius: 28px; }
+:root[data-surface='liquid'] .btn-glass,
+:root[data-surface='liquid'] .liquid-ctl {
+  border: 1.5px solid rgb(255 255 255 / 0.24);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 10px 28px rgb(20 21 26 / 0.12);
+    inset 0 2px 3px rgb(255 255 255 / 0.4),
+    inset 0 -1px 2px rgb(255 255 255 / 0.12),
+    0 6px 16px rgb(0 0 0 / 0.25);
+}
+:root[data-surface='liquid'] .tab-pill {
+  background-color: rgb(255 255 255 / 0.1);
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.4), transparent 55%),
+    radial-gradient(120% 70% at 50% 112%, rgb(255 255 255 / 0.28), transparent 55%);
+  -webkit-backdrop-filter: blur(3px) brightness(1.3) saturate(150%);
+  backdrop-filter: blur(3px) brightness(1.3) saturate(150%);
+  border: 1.5px solid rgb(255 255 255 / 0.4);
+  box-shadow:
+    inset 0 3px 5px rgb(255 255 255 / 0.5),
+    inset 0 -3px 5px rgb(255 255 255 / 0.25),
+    0 8px 22px rgb(0 0 0 / 0.4);
+  transition: transform 520ms cubic-bezier(0.34, 1.4, 0.4, 1);
+}
+/* Lighter scrim so the colour backdrop shows through */
+:root[data-surface='liquid'][data-wallpaper='none'] #wallpaper::after { background: rgb(0 0 0 / 0.18); }
+/* Label on the lens stays readable */
+:root[data-surface='liquid'] nav [aria-current='page'] * { color: var(--color-ink); }
+:root[data-surface='liquid'] .water-switch {
+  background: rgb(255 255 255 / 0.1);
+  border: 1.5px solid rgb(255 255 255 / 0.22);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.4);
+}
+:root[data-surface='liquid'] .water-switch[aria-checked='true'] {
+  background: color-mix(in srgb, var(--color-accent) 78%, transparent);
+  box-shadow: inset 0 2px 5px rgb(255 255 255 / 0.35), 0 0 14px color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+:root[data-surface='liquid'] .water-knob {
+  background: rgb(255 255 255 / 0.25);
+  background-image: radial-gradient(90% 70% at 50% 0%, rgb(255 255 255 / 0.7), transparent 60%);
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 -2px 4px rgb(255 255 255 / 0.4), 0 3px 8px rgb(0 0 0 / 0.4);
+}
+:root[data-surface='liquid'] .soft-glass[aria-checked='true'],
+:root[data-surface='liquid'] .soft-glass[aria-pressed='true'],
+:root[data-surface='liquid'] .soft-glass.is-selected {
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
 }
 
 
