@@ -13,7 +13,6 @@ import { LegalPage } from '../components/LegalPage';
 import { getTheme } from '../utils/theme';
 import { Progress } from './Progress';
 import { ACHIEVEMENTS, getAchievement } from '../utils/achievements';
-import { LevelCard } from '../components/LevelCard';
 import { ClipStorageCard } from '../components/creator/ClipStorageCard';
 import { goalLabel } from '../utils/planGenerator';
 import { defaultWeekdays, rescheduleProgram } from '../utils/program';
@@ -230,7 +229,37 @@ export const Profile: React.FC<ProfileProps> = ({
 
   return (
     <div className="space-y-5 px-4 pt-6 pb-28">
-      <h1 className="text-2xl font-black">{t('profile.title')}</h1>
+      <header className="space-y-4">
+        <div className="flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-surface font-display text-3xl font-bold text-ink"
+          >
+            {(settings.displayName.trim()[0] ?? 'A').toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h1 className="title truncate">{settings.displayName.trim() || t('profile.title')}</h1>
+            <p className="caption mt-1">
+              Level {levelInfo.level} · {levelInfo.title}
+            </p>
+          </div>
+        </div>
+        <div>
+          <div
+            className="h-1.5 w-full overflow-hidden rounded-full bg-elevated"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={levelInfo.xpForNextLevel}
+            aria-valuenow={levelInfo.xpIntoLevel}
+            aria-label="Progress to next level"
+          >
+            <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
+          </div>
+          <p className="caption mt-1.5 font-mono">
+            {levelInfo.xpIntoLevel} / {levelInfo.xpForNextLevel} XP to level {levelInfo.level + 1}
+          </p>
+        </div>
+      </header>
 
       <div className="grid grid-cols-2 border-b border-line" role="tablist">
         {(['overview', 'settings'] as const).map((v) => (
@@ -252,8 +281,12 @@ export const Profile: React.FC<ProfileProps> = ({
 
       {view === 'overview' && (
         <div className="anim-page space-y-5">
-      <LevelCard info={levelInfo} />
-
+      <Progress
+        weightUnit={settings.weightUnit}
+        sickDays={settings.sickDays}
+        onStorageError={onStorageError}
+        middle={
+          <>
       <BodyCard settings={settings} onUpdate={onUpdateProfile} />
 
       <Card className="space-y-3">
@@ -283,9 +316,11 @@ export const Profile: React.FC<ProfileProps> = ({
         </Button>
       </Card>
 
-      {achOpen && <AchievementsSheet unlocked={achievements} onClose={() => setAchOpen(false)} />}
+          </>
+        }
+      />
 
-      <Progress weightUnit={settings.weightUnit} sickDays={settings.sickDays} onStorageError={onStorageError} />
+      {achOpen && <AchievementsSheet unlocked={achievements} onClose={() => setAchOpen(false)} />}
         </div>
       )}
 

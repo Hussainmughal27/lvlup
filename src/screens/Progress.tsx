@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { t } from '../i18n';
 import { storage } from '../storage';
@@ -13,11 +13,24 @@ import { sessionName } from '../utils/sessionName';
 import { PersonalRecordsCard } from '../components/PersonalRecordsCard';
 import { HistoryCalendar } from '../components/HistoryCalendar';
 
+import { RadarChart } from '../components/charts/RadarChart';
+import { LineChart } from '../components/charts/LineChart';
+import { Heatmap } from '../components/charts/Heatmap';
+import { RANGES, RangeId, heatmap, inRange, muscleShare, weeklyVolume } from '../utils/analytics';
+
 interface ProgressProps {
   weightUnit: WeightUnit;
   sickDays: string[];
   onStorageError: () => void;
+  /** Rendered between the charts and the records, so the page keeps one scroll. */
+  middle?: React.ReactNode;
 }
+
+/** 834,500 kg -> 834.5k kg, so it fits one column. */
+const compact = (kg: number, unit: WeightUnit) => {
+  const v = unit === 'lbs' ? kg * 2.20462 : kg;
+  return v >= 10000 ? `${(v / 1000).toFixed(1).replace(/\.0$/, '')}k` : formatVolume(kg, unit).replace(` ${unit}`, '');
+};
 
 const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="px-2 text-center">
@@ -27,8 +40,9 @@ const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
 );
 
 /** Totals and recent workouts. Lives inside the Profile tab. */
-export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStorageError }) => {
+export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStorageError, middle }) => {
   const [done, setDone] = useState<WorkoutSession[]>([]);
+  const [range, setRange] = useState<RangeId>('month');
 
   useEffect(() => {
     let active = true;
@@ -43,17 +57,92 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStor
     };
   }, [onStorageError]);
 
-  const totalVolume = done.reduce((n, s) => n + computeSessionVolumeKg(s), 0);
-  const totalSets = done.reduce((n, s) => n + countDoneSets(s).done, 0);
+  const scoped = useMemo(() => inRange(done, range), [done, range]);
+  const totalVolume = scoped.reduce((n, s) => n + computeSessionVolumeKg(s), 0);
+  const totalSets = scoped.reduce((n, s) => n + countDoneSets(s).done, 0);
+  const share = useMemo(() => muscleShare(scoped), [scoped]);
+  const weeks = useMemo(() => weeklyVolume(done, 8), [done]);
+  const cells = useMemo(() => heatmap(done, 16), [done]);
+  const thisW = weeks[weeks.length - 1]?.kg ?? 0;
+  const lastW = weeks[weeks.length - 2]?.kg ?? 0;
+  const delta = lastW > 0 && thisW > 0 ? Math.round(((thisW - lastW) / lastW) * 100) : null;
   const recent = done.slice(0, 10);
 
   return (
     <div className="space-y-5">
+      <div className="grid grid-cols-4 gap-1 rounded-xl bg-surface p-1" role="tablist" aria-label="Range">
+        {RANGES.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            role="tab"
+            aria-selected={range === r.id}
+            onClick={() => setRange(r.id)}
+            className={`min-h-9 rounded-lg text-xs font-bold transition-colors ${
+              range === r.id ? 'bg-elevated text-ink' : 'text-muted'
+            }`}
+          >
+            {r.label}
+          </button>
+        ))}
+      </div>
+
       <section className="grid grid-cols-3 divide-x divide-line py-1">
-        <Stat label="Workouts" value={String(done.length)} />
+        <Stat label="Workouts" value={String(scoped.length)} />
         <Stat label="Sets" value={String(totalSets)} />
-        <Stat label="Volume" value={formatVolume(totalVolume, weightUnit)} />
+        <Stat label={`Volume (${weightUnit})`} value={compact(totalVolume, weightUnit)} />
       </section>
+
+      <Card className="space-y-2">
+        <SectionTitle>Muscle distribution</SectionTitle>
+        <RadarChart data={share} />
+        {share.every((m) => m.sets === 0) && (
+          <p className="text-center text-xs text-muted">Your split shows up after your first workout.</p>
+        )}
+      </Card>
+
+      <Card className="space-y-3">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <SectionTitle>Weekly volume</SectionTitle>
+            <p className="num-lg mt-1">{formatVolume(thisW, weightUnit)}</p>
+          </div>
+          {delta !== null && (
+            <span className={`pb-1 font-mono text-xs font-bold ${delta >= 0 ? 'text-accent' : 'text-muted'}`}>
+              {delta >= 0 ? '+' : ''}
+              {delta}% vs last week
+            </span>
+          )}
+        </div>
+        <LineChart points={weeks.map((w) => ({ label: w.label, value: w.kg }))} />
+      </Card>
+
+      <Card className="space-y-3">
+        <div className="flex items-center justify-between">
+          <SectionTitle>Last 16 weeks</SectionTitle>
+          <span className="caption flex items-center gap-1.5">
+            Less
+            {[0, 1, 2, 3, 4].map((l) => (
+              <span
+                key={l}
+                className="h-2.5 w-2.5 rounded-[3px]"
+                style={{
+                  background:
+                    l === 0
+                      ? 'var(--color-elevated)'
+                      : l === 4
+                        ? 'var(--color-accent)'
+                        : `color-mix(in srgb, var(--color-accent) ${[0, 28, 50, 75][l]}%, var(--color-elevated))`,
+                }}
+              />
+            ))}
+            More
+          </span>
+        </div>
+        <Heatmap cols={cells} />
+      </Card>
+
+      {middle}
 
       <PersonalRecordsCard sessions={done} unit={weightUnit} />
 

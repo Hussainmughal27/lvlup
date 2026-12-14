@@ -7,6 +7,8 @@ import { SickSheet } from '../components/SickSheet';
 import { StreakSheet, DayState } from '../components/StreakSheet';
 import { Flame } from '../components/Flame';
 import { sessionName } from '../utils/sessionName';
+import { LineChart } from '../components/charts/LineChart';
+import { weeklyVolume } from '../utils/analytics';
 import { LevelCard } from '../components/LevelCard';
 import { LevelInfo } from '../utils/level';
 import { Card, SectionTitle } from '../components/ui/Card';
@@ -437,39 +439,6 @@ export const Home: React.FC<HomeProps> = ({
         </Hero>
       )}
 
-      {/* Shortcuts */}
-      <section className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" aria-label="Shortcuts">
-        <Shortcut
-          label="Program"
-          Icon={CalendarIcon}
-          onClick={() => go('program')}
-        />
-        <Shortcut label="Routines" Icon={RoutinesIcon} onClick={() => go('explore')} />
-        <Shortcut
-          label="Calories"
-          sub={targets ? `${eatenToday} / ${targets.kcal} kcal` : 'Log food'}
-          Icon={FoodIcon}
-          onClick={() => navigate('/nutrition')}
-        />
-        <Shortcut label="Exercises" Icon={BarbellIcon} onClick={() => go('exercises')} />
-        <Shortcut
-          label="Progress"
-          sub={`${completed.length} workouts`}
-          Icon={ChartIcon}
-          onClick={() => {
-            setProfileView('overview');
-            navigate('/profile');
-          }}
-        />
-        <Shortcut
-          label="My gym"
-          Icon={GymIcon}
-          onClick={() => {
-            setProfileView('settings');
-            navigate('/profile');
-          }}
-        />
-      </section>
 
       {/* Week strip */}
       <Card compact>
@@ -538,11 +507,52 @@ export const Home: React.FC<HomeProps> = ({
         </div>
       </section>
 
+      <Card className="space-y-2">
+        <div className="flex items-center justify-between">
+          <SectionTitle>Volume · 8 weeks</SectionTitle>
+          <span className="font-mono text-xs font-bold text-muted">{weekVolume} {settings.weightUnit} this week</span>
+        </div>
+        <LineChart points={weeklyVolume(sessions, 8).map((w) => ({ label: w.label, value: w.kg }))} height={110} />
+      </Card>
+
       <BackupReminder
         lastBackupAt={settings.lastBackupAt}
         completedCount={completed.length}
         onBackup={() => void backupNow()}
       />
+
+      <section className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" aria-label="Shortcuts">
+        <Shortcut
+          label="Program"
+          Icon={CalendarIcon}
+          onClick={() => go('program')}
+        />
+        <Shortcut label="Routines" Icon={RoutinesIcon} onClick={() => go('explore')} />
+        <Shortcut
+          label="Calories"
+          sub={targets ? `${eatenToday} / ${targets.kcal} kcal` : 'Log food'}
+          Icon={FoodIcon}
+          onClick={() => navigate('/nutrition')}
+        />
+        <Shortcut label="Exercises" Icon={BarbellIcon} onClick={() => go('exercises')} />
+        <Shortcut
+          label="Progress"
+          sub={`${completed.length} workouts`}
+          Icon={ChartIcon}
+          onClick={() => {
+            setProfileView('overview');
+            navigate('/profile');
+          }}
+        />
+        <Shortcut
+          label="My gym"
+          Icon={GymIcon}
+          onClick={() => {
+            setProfileView('settings');
+            navigate('/profile');
+          }}
+        />
+      </section>
 
       <StreakSheet
         open={streakOpen}
