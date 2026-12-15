@@ -7,7 +7,7 @@ import { navigate } from '../router';
 
 export type Segment = 'program' | 'explore' | 'exercises';
 
-const LABELS: Record<Segment, string> = { program: 'Program', explore: 'Routines', exercises: 'Exercises' };
+const LABELS: Record<Segment, string> = { program: 'Workout', explore: 'Routines', exercises: 'Exercises' };
 
 // Remembered while the app is open, so coming back lands where you left.
 let lastSegment: Segment = 'program';
@@ -23,20 +23,17 @@ interface TrainProps {
   onStartRoutine: (routine: Routine, dayIndex: number) => void;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
   onUseAsProgram: (routine: Routine) => void;
-  /** 'train' shows only the program; 'explore' shows ready routines and the exercise library. */
-  mode?: 'train' | 'explore';
 }
 
-/** The Workout tab: your program, ready made routines, and the exercise library. */
+/** The Explore tab: your workout program, ready made routines, and the exercise library by muscle. */
 export const Train: React.FC<TrainProps> = ({
   settings,
   onSelectExercise,
   onStartRoutine,
   onUpdateSettings,
   onUseAsProgram,
-  mode = 'train',
 }) => {
-  const segments: Segment[] = mode === 'train' ? ['program'] : ['explore', 'exercises'];
+  const segments: Segment[] = ['program', 'explore', 'exercises'];
   const [segment, setSegment] = useState<Segment>(
     segments.includes(lastSegment) ? lastSegment : segments[0],
   );
@@ -47,10 +44,10 @@ export const Train: React.FC<TrainProps> = ({
 
   return (
     <div className="space-y-4 px-4 pt-5 pb-28">
-      <h1 className="title">{mode === 'train' ? 'Workout' : 'Explore'}</h1>
+      <h1 className="title">Explore</h1>
 
       {segments.length > 1 && (
-      <div className="grid grid-cols-2 border-b border-line" role="tablist">
+      <div className="grid grid-cols-3 border-b border-line" role="tablist">
         {segments.map((id) => (
           <button
             key={id}

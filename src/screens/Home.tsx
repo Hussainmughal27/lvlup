@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Check, CheckCircle2, ChevronRight, HeartPulse, Moon, Play } from 'lucide-react';
+import { Check, CheckCircle2, ChevronRight, HeartPulse, Moon } from 'lucide-react';
 import { WorkoutPickerSheet } from '../components/WorkoutPickerSheet';
 import { Button } from '../components/ui/Button';
+import { PillButton } from '../components/ui/PillButton';
+import { BrandHeader } from '../components/BrandHeader';
 import { BackupReminder } from '../components/BackupReminder';
 import { SickSheet } from '../components/SickSheet';
 import { StreakSheet, DayState } from '../components/StreakSheet';
@@ -21,7 +23,6 @@ import {
   AtrovaMark,
   RoutinesIcon,
 } from '../components/ui/Icons';
-import { APP_CONFIG } from '../config/app';
 import { assetUrl } from '../utils/assetUrl';
 import { navigate } from '../router';
 import { setProfileView } from './Profile';
@@ -39,7 +40,6 @@ import {
   formatDurationMinutes,
   formatShortDate,
   formatVolume,
-  getExerciseById,
   getProgramProgress,
   getSessionPlan,
   isDeloadWeek,
@@ -58,8 +58,6 @@ interface HomeProps {
   onStartWorkout: (sessionKey?: string) => void;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
 }
-
-const PREVIEW_COUNT = 3;
 
 function greetingKey(hour: number): string {
   if (hour < 12) return 'home.greetingMorning';
@@ -80,9 +78,9 @@ const PHOTO_TOKENS = {
   '--color-accent-ink': '#0a0a0b',
 } as React.CSSProperties;
 
-/** The big card at the top of Home: the photo (if any) behind today's workout. */
+/** The big card at the top of Home: the photo, with today's workout on a frosted panel. */
 const Hero: React.FC<{ children: React.ReactNode; photo?: string; focus?: string }> = ({ children, photo, focus = '70% 30%' }) => (
-  <section className="relative overflow-hidden rounded-3xl border border-line bg-surface p-5">
+  <section className="glass-photo flex min-h-[380px] flex-col justify-end">
     {photo ? (
       <>
         <img
@@ -91,11 +89,19 @@ const Hero: React.FC<{ children: React.ReactNode; photo?: string; focus?: string
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: focus }}
         />
-        {/* keeps the text readable over the photo, in both themes */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/20" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       </>
-    ) : null}
-    <div className="relative z-10 space-y-4" style={photo ? PHOTO_TOKENS : undefined}>
+    ) : (
+      <>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(80% 60% at 70% 20%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 70%)' }}
+        />
+        <AtrovaMark className="pointer-events-none absolute top-8 left-1/2 h-40 w-44 -translate-x-1/2 text-white/10" />
+      </>
+    )}
+    <div className="glass-photo__panel relative z-10 m-2.5 space-y-4 rounded-2xl p-4" style={PHOTO_TOKENS}>
       {children}
     </div>
   </section>
@@ -253,40 +259,39 @@ export const Home: React.FC<HomeProps> = ({
   const eatenToday = dayTotals(settings.mealLog[getLocalDateISO(now)] ?? []).kcal;
   const go = (segment: Segment) => {
     setTrainSegment(segment);
-    navigate(segment === 'program' ? '/train' : '/explore');
+    navigate('/explore');
   };
 
   return (
-    <div className="space-y-4 px-4 pt-5 pb-28">
-      {/* Brand, greeting and where you are in the program */}
-      <header className="space-y-1.5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 text-sm font-black tracking-[0.2em]">
-            <AtrovaMark className="h-5 w-5 text-ink" />
-            {APP_CONFIG.name}
-          </span>
-          <button
-            type="button"
-            onClick={() => setStreakOpen(true)}
-            aria-label={`Streak: ${streak.current} days`}
-            className="btn-glass flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pr-4 pl-2.5"
-          >
-            <Flame tier={flameTier(streak.current, streakLit)} className="h-9 w-8" />
-            <span className="font-mono text-2xl leading-none font-extrabold">{streak.current}</span>
-          </button>
+    <div className="space-y-4 px-4 pt-4 pb-28">
+      {/* Brand: Discover and Music (coming soon) on the left, big ATROVA on the right */}
+      <BrandHeader />
+
+      {/* Greeting, program week and the streak */}
+      <header className="flex items-center justify-between gap-3 pt-1">
+        <div className="min-w-0">
+          <h1 className="truncate text-2xl font-bold">
+            {settings.displayName.trim()
+              ? t(`${greetingKey(now.getHours())}Named`, {
+                  name: settings.displayName.trim(),
+                })
+              : t(greetingKey(now.getHours()))}
+          </h1>
+          <p className="mt-0.5 text-sm font-semibold text-muted">
+            {isPreStart
+              ? t('home.preStart', { date: formatShortDate(settings.startDate) })
+              : `Week ${weekNumber} of 24${deload ? ' · Easy week' : ''}`}
+          </p>
         </div>
-        <h1 className="text-2xl font-bold">
-          {settings.displayName.trim()
-            ? t(`${greetingKey(now.getHours())}Named`, {
-                name: settings.displayName.trim(),
-              })
-            : t(greetingKey(now.getHours()))}
-        </h1>
-        <p className="text-sm font-semibold text-muted">
-          {isPreStart
-            ? t('home.preStart', { date: formatShortDate(settings.startDate) })
-            : `Week ${weekNumber} of 24${deload ? ' · Easy week' : ''}`}
-        </p>
+        <button
+          type="button"
+          onClick={() => setStreakOpen(true)}
+          aria-label={`Streak: ${streak.current} days`}
+          className="btn-glass flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pr-4 pl-2.5"
+        >
+          <Flame tier={flameTier(streak.current, streakLit)} className="h-9 w-8" />
+          <span className="font-mono text-2xl leading-none font-extrabold">{streak.current}</span>
+        </button>
       </header>
 
       {showSickPrompt && !inProgressSession && (
@@ -332,10 +337,7 @@ export const Home: React.FC<HomeProps> = ({
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <Button size="lg" full onClick={() => onStartWorkout()}>
-            <Play className="h-4 w-4 fill-current" />
-            {t('home.resume')}
-          </Button>
+          <PillButton onClick={() => onStartWorkout()}>Resume workout</PillButton>
         </Hero>
       ) : isRestDay && !completedToday ? (
         <Hero photo={heroPhoto} focus={heroFocus}>
@@ -406,32 +408,8 @@ export const Home: React.FC<HomeProps> = ({
             )}
           </div>
 
-          <ul className="space-y-1.5">
-            {planned.slice(0, PREVIEW_COUNT).map((item, idx) => (
-              <li
-                key={`${item.exerciseId}-${idx}`}
-                className="flex items-center justify-between gap-3 text-sm"
-              >
-                <span className="truncate">
-                  {getExerciseById(item.exerciseId)?.name ?? item.exerciseId}
-                </span>
-                <span className="shrink-0 font-mono text-xs text-muted">
-                  {item.sets} × {item.reps}
-                </span>
-              </li>
-            ))}
-            {planned.length > PREVIEW_COUNT && (
-              <li className="text-xs font-semibold text-muted">
-                {t('home.moreExercises', { count: planned.length - PREVIEW_COUNT })}
-              </li>
-            )}
-          </ul>
-
           <div className="space-y-2">
-            <Button size="lg" full onClick={() => onStartWorkout()}>
-              <Play className="h-4 w-4 fill-current" />
-              {t('home.start')}
-            </Button>
+            <PillButton onClick={() => onStartWorkout()}>Start Today</PillButton>
             <Button variant="ghost" full onClick={() => setPickerOpen(true)}>
               {t('home.chooseAnother')}
             </Button>
@@ -483,29 +461,50 @@ export const Home: React.FC<HomeProps> = ({
 
       <LevelCard info={levelInfo} />
 
-      {/* This week: three numbers, no heavy card */}
-      <section className="space-y-2 px-1">
+      {/* This week */}
+      <section className="space-y-2.5">
         <SectionTitle>{t('home.thisWeek')}</SectionTitle>
-        <div className="grid grid-cols-3 divide-x divide-line text-center">
-          <div className="px-2">
-            <p className="num-lg">
-              {doneThisWeek.length}
-              <span className="text-muted">/{plannedThisWeek}</span>
-            </p>
-            <p className="caption mt-1">{t('home.statSessions')}</p>
-          </div>
-          <div className="px-2">
-            <p className="num-lg">{weekSets}</p>
-            <p className="caption mt-1">{t('home.statSets')}</p>
-          </div>
-          <div className="px-2">
-            <p className="num-lg">{weekVolume}</p>
-            <p className="caption mt-1">
-              {t('home.statVolume')} ({settings.weightUnit})
-            </p>
-          </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          {[
+            { v: <>{doneThisWeek.length}<span className="text-muted">/{plannedThisWeek}</span></>, l: t('home.statSessions') },
+            { v: weekSets, l: t('home.statSets') },
+            { v: weekVolume, l: `${t('home.statVolume')} (${settings.weightUnit})` },
+          ].map((x, i) => (
+            <div key={i} className="soft-glass anim-rise rounded-2xl border px-2 py-3.5 text-center">
+              <p className="num-lg truncate">{x.v}</p>
+              <p className="caption mt-1.5 truncate">{x.l}</p>
+            </div>
+          ))}
         </div>
       </section>
+
+      {/* Calories today: opens Nutrition */}
+      <button
+        type="button"
+        onClick={() => navigate('/nutrition')}
+        className="soft-glass w-full rounded-2xl border p-4 text-left"
+      >
+        <span className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-[15px] font-semibold">
+            <FoodIcon className="h-5 w-5 text-accent" />
+            Nutrition
+          </span>
+          <ChevronRight className="h-4 w-4 text-muted" />
+        </span>
+        <span className="mt-3 flex items-baseline justify-between">
+          <span className="font-mono text-2xl leading-none font-extrabold">
+            {eatenToday}
+            <span className="text-sm font-semibold text-muted"> / {targets ? targets.kcal : '—'} kcal</span>
+          </span>
+          {!targets && <span className="text-xs font-semibold text-accent">Set up</span>}
+        </span>
+        <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-elevated">
+          <span
+            className="block h-full rounded-full bg-accent transition-[width] duration-700"
+            style={{ width: `${targets ? Math.min(100, Math.round((eatenToday / targets.kcal) * 100)) : 0}%` }}
+          />
+        </span>
+      </button>
 
       <Card className="space-y-2">
         <div className="flex items-center justify-between">
@@ -521,28 +520,15 @@ export const Home: React.FC<HomeProps> = ({
         onBackup={() => void backupNow()}
       />
 
-      <section className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" aria-label="Shortcuts">
-        <Shortcut
-          label="Program"
-          Icon={CalendarIcon}
-          onClick={() => go('program')}
-        />
+      <section className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border" aria-label="Shortcuts">
+        <Shortcut label="Workout program" Icon={CalendarIcon} onClick={() => go('program')} />
         <Shortcut label="Routines" Icon={RoutinesIcon} onClick={() => go('explore')} />
-        <Shortcut
-          label="Calories"
-          sub={targets ? `${eatenToday} / ${targets.kcal} kcal` : 'Log food'}
-          Icon={FoodIcon}
-          onClick={() => navigate('/nutrition')}
-        />
         <Shortcut label="Exercises" Icon={BarbellIcon} onClick={() => go('exercises')} />
         <Shortcut
-          label="Progress"
+          label="Analytics"
           sub={`${completed.length} workouts`}
           Icon={ChartIcon}
-          onClick={() => {
-            setProfileView('overview');
-            navigate('/profile');
-          }}
+          onClick={() => navigate('/analytics')}
         />
         <Shortcut
           label="My gym"

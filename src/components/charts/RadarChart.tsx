@@ -22,6 +22,7 @@ export const RadarChart: React.FC<{ data: { label: string; pct: number }[] }> = 
         return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--color-line)" strokeWidth="1" />;
       })}
       {has && (
+        <g className="radar-in" style={{ transformOrigin: `${c}px ${c}px` }}>
         <polygon
           points={shape}
           fill="var(--color-accent)"
@@ -30,12 +31,12 @@ export const RadarChart: React.FC<{ data: { label: string; pct: number }[] }> = 
           strokeWidth="2"
           strokeLinejoin="round"
         />
-      )}
-      {has &&
-        data.map((d, i) => {
+        {data.map((d, i) => {
           const [x, y] = pt(i, (d.pct / max) * R);
           return <circle key={i} cx={x} cy={y} r="3" fill="var(--color-accent)" />;
         })}
+        </g>
+      )}
       {data.map((d, i) => {
         const [x, y] = pt(i, R + 22);
         return (

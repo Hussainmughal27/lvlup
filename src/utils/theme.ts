@@ -1,6 +1,6 @@
 export type ThemeMode = 'dark' | 'light';
 export type ThemeAccent = 'lime' | 'green' | 'blue' | 'red' | 'mono';
-export type ThemeSurface = 'matte' | 'liquid';
+export type ThemeSurface = 'matte' | 'liquid' | 'solid';
 export type WallpaperPreset = 'aurora' | 'ember' | 'ocean' | 'forest' | 'dusk' | 'graphite';
 export type WallpaperChoice = 'none' | 'custom' | WallpaperPreset;
 
@@ -32,7 +32,7 @@ export function getTheme(): ThemeChoice {
         raw.wallpaper === 'custom' || PRESET_IDS.includes(raw.wallpaper as WallpaperPreset)
           ? (raw.wallpaper as WallpaperChoice)
           : 'none',
-      surface: raw.surface === 'liquid' ? 'liquid' : 'matte',
+      surface: raw.surface === 'liquid' || raw.surface === 'solid' ? raw.surface : 'matte',
     };
   } catch {
     return DEFAULT_THEME;

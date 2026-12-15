@@ -136,4 +136,13 @@ All in `src/index.css`.
 - Lime is for primary actions, active states and progress only.
 
 ## Look
-Solid, flat surfaces only (no glass). Tokens and control styles are at the top of `src/index.css`.
+Three styles, picked in Profile > Appearance > Style (default is Matte). All of them live in `src/index.css`, in the "Surfaces" block:
+- **Matte**: frosted glass cards over a soft colour backdrop (`#wallpaper`, tinted by the accent).
+- **Liquid**: brighter glass, glass buttons and a floating tab bar. Uses one light blur to stay smooth on budget phones.
+- **Solid**: flat cards, no blur, the original colours.
+
+Cards use the `.soft-glass` class and secondary buttons `.btn-glass`, so a screen looks right in every style without extra code.
+Protein / carbs / fat colours follow the accent (`--macro-*` in `src/index.css`).
+
+Tabs: Home, Explore (workout program, routines, exercises by muscle), Analytics (streak, charts, weight log), Profile.
+Discover and Music (top of Home) are "coming soon" pages: `src/screens/ComingSoon.tsx`.

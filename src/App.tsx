@@ -4,6 +4,8 @@ import { TAB_PATHS, TabBar } from './components/TabBar';
 import { t } from './i18n';
 import { navigate, useRoute } from './router';
 import { FinishSummary } from './screens/FinishSummary';
+import { Analytics } from './screens/Analytics';
+import { ComingSoon } from './screens/ComingSoon';
 import { Home } from './screens/Home';
 import { Nutrition } from './screens/Nutrition';
 import { ProfileInput, Welcome } from './screens/Welcome';
@@ -194,7 +196,7 @@ export function App() {
       startDate: thisMondayISO(),
     });
     setTrainSegment('program');
-    navigate('/train');
+    navigate('/explore');
   };
 
   const handleResetAll = async () => {
@@ -311,7 +313,7 @@ export function App() {
     }
   };
 
-  const isTab = TAB_PATHS.includes(path);
+  const isTab = TAB_PATHS.includes(path) || path === '/discover' || path === '/music';
 
   if (!ready) {
     return <div className="min-h-dvh bg-bg" />;
@@ -377,18 +379,8 @@ export function App() {
                 onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
               />
             )}
-            {path === '/train' && (
-              <Train
-                settings={settings}
-                onSelectExercise={setSelectedExercise}
-                onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
-                onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
-                onUseAsProgram={handleUseAsProgram}
-              />
-            )}
             {path === '/explore' && (
               <Train
-                mode="explore"
                 settings={settings}
                 onSelectExercise={setSelectedExercise}
                 onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
@@ -396,6 +388,17 @@ export function App() {
                 onUseAsProgram={handleUseAsProgram}
               />
             )}
+            {path === '/analytics' && (
+              <Analytics
+                settings={settings}
+                sessions={sessions}
+                achievements={achievements}
+                onUpdateProfile={(patch) => saveSettings({ ...settings, ...patch })}
+                onStorageError={handleStorageError}
+              />
+            )}
+            {path === '/discover' && <ComingSoon tab="discover" />}
+            {path === '/music' && <ComingSoon tab="music" />}
             {path === '/nutrition' && (
               <Nutrition
                 settings={settings}
@@ -407,6 +410,7 @@ export function App() {
                 settings={settings}
                 levelInfo={levelFromXP(totalXP(xpEvents))}
                 achievements={achievements}
+                sessions={sessions}
                 onUpdateStartDate={(d) => saveSettings({ ...settings, startDate: d })}
                 onUpdateRestSeconds={(s) =>
                   saveSettings({ ...settings, restSeconds: s })

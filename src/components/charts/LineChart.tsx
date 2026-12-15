@@ -42,13 +42,13 @@ export const LineChart: React.FC<{ points: { label: string; value: number }[]; h
       {[0, 0.5, 1].map((k) => (
         <line key={k} x1={padX} x2={W - padX} y1={y(max * k)} y2={y(max * k)} stroke="var(--color-line)" strokeWidth="1" strokeDasharray={k === 0 ? undefined : '2 4'} />
       ))}
-      <path d={area} fill={`url(#${id})`} />
-      <path d={path} fill="none" stroke="var(--color-accent)" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={area} fill={`url(#${id})`} className="fade-area" />
+      <path d={path} pathLength={1} fill="none" stroke="var(--color-accent)" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="draw-line" />
       {points.some((p) => p.value > 0) && (
-        <>
+        <g className="dot-in">
           <circle cx={last[0]} cy={last[1]} r="6" fill="var(--color-accent)" fillOpacity="0.25" />
           <circle cx={last[0]} cy={last[1]} r="3.5" fill="var(--color-accent)" />
-        </>
+        </g>
       )}
       {points.map((p, i) =>
         i % labelEvery === 0 || i === n - 1 ? (

@@ -1,18 +1,15 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ChevronRight, Download, RefreshCw, Upload } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload } from 'lucide-react';
 import { SpeakButton } from '../components/SpeakButton';
 import { SpokenText } from '../components/SpokenText';
 import { Button } from '../components/ui/Button';
 import { Card, SectionTitle } from '../components/ui/Card';
-import { AchievementIcon } from '../components/AchievementIcon';
 import { AchievementsSheet } from '../components/AchievementsSheet';
 import { ThemeCard } from '../components/ThemeCard';
-import { BodyCard } from '../components/BodyCard';
 import { ReminderCard } from '../components/ReminderCard';
 import { LegalPage } from '../components/LegalPage';
 import { getTheme } from '../utils/theme';
-import { Progress } from './Progress';
-import { ACHIEVEMENTS, getAchievement } from '../utils/achievements';
+import { ACHIEVEMENTS } from '../utils/achievements';
 import { ClipStorageCard } from '../components/creator/ClipStorageCard';
 import { goalLabel } from '../utils/planGenerator';
 import { defaultWeekdays, rescheduleProgram } from '../utils/program';
@@ -29,6 +26,7 @@ import {
   Tone,
   UserSettings,
   WeightUnit,
+  WorkoutSession,
 } from '../types/fitness';
 import { messageClip } from '../utils/audio';
 import { MessageKind, pickMessage } from '../utils/messages';
@@ -38,6 +36,7 @@ interface ProfileProps {
   settings: UserSettings;
   levelInfo: LevelInfo;
   achievements: AchievementState[];
+  sessions: WorkoutSession[];
   onUpdateStartDate: (date: string) => void;
   onUpdateRestSeconds: (seconds: number) => void;
   onUpdateProfile: (
@@ -78,6 +77,20 @@ const WEIGHT_UNITS: WeightUnit[] = ['kg', 'lbs'];
 const fieldClass =
   'mt-1.5 min-h-12 w-full rounded-2xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none';
 
+const MenuRow: React.FC<{
+  Icon: React.FC<{ className?: string }>;
+  label: string;
+  sub?: string;
+  onClick: () => void;
+}> = ({ Icon, label, sub, onClick }) => (
+  <button type="button" onClick={onClick} className="flex min-h-14 w-full items-center gap-3.5 px-4 text-left transition-colors active:bg-elevated">
+    <Icon className="h-5 w-5 shrink-0 text-accent" />
+    <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{label}</span>
+    {sub && <span className="shrink-0 font-mono text-xs text-muted">{sub}</span>}
+    <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
+  </button>
+);
+
 export type ProfileView = 'overview' | 'settings';
 let lastProfileView: ProfileView = 'overview';
 
@@ -90,6 +103,7 @@ export const Profile: React.FC<ProfileProps> = ({
   settings,
   levelInfo,
   achievements,
+  sessions,
   onUpdateStartDate,
   onUpdateRestSeconds,
   onUpdateProfile,
@@ -132,11 +146,14 @@ export const Profile: React.FC<ProfileProps> = ({
     setAppearanceOpen(false);
     setLegalOpen(false);
   };
-  const recentAchievements = [...achievements]
-    .sort((a, b) => b.unlockedAt - a.unlockedAt)
-    .map((a) => getAchievement(a.id))
-    .filter((a): a is NonNullable<typeof a> => !!a)
-    .slice(0, 5);
+  const doneSessions = useMemo(() => sessions.filter((x) => x.status === 'completed'), [sessions]);
+  const activeTime = useMemo(() => {
+    const mins = doneSessions.reduce(
+      (n, x) => n + (x.finishedAt ? Math.max(0, Math.round((x.finishedAt - x.startedAt) / 60000)) : 0),
+      0,
+    );
+    return mins >= 60 ? `${Math.floor(mins / 60)}h` : `${mins}m`;
+  }, [doneSessions]);
   const [name, setName] = useState(settings.displayName);
   const [age, setAge] = useState(settings.ageYears?.toString() ?? '');
   const [height, setHeight] = useState(settings.heightCm?.toString() ?? '');
@@ -229,98 +246,89 @@ export const Profile: React.FC<ProfileProps> = ({
 
   return (
     <div className="space-y-5 px-4 pt-6 pb-28">
-      <header className="space-y-4">
-        <div className="flex items-center gap-4">
-          <span
-            aria-hidden="true"
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-surface font-display text-3xl font-bold text-ink"
-          >
-            {(settings.displayName.trim()[0] ?? 'A').toUpperCase()}
-          </span>
-          <div className="min-w-0 flex-1">
-            <h1 className="title truncate">{settings.displayName.trim() || t('profile.title')}</h1>
-            <p className="caption mt-1">
-              Level {levelInfo.level} · {levelInfo.title}
-            </p>
-          </div>
-        </div>
-        <div>
-          <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-elevated"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={levelInfo.xpForNextLevel}
-            aria-valuenow={levelInfo.xpIntoLevel}
-            aria-label="Progress to next level"
-          >
-            <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
-          </div>
-          <p className="caption mt-1.5 font-mono">
-            {levelInfo.xpIntoLevel} / {levelInfo.xpForNextLevel} XP to level {levelInfo.level + 1}
-          </p>
-        </div>
-      </header>
-
-      <div className="grid grid-cols-2 border-b border-line" role="tablist">
-        {(['overview', 'settings'] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            role="tab"
-            aria-selected={view === v}
-            onClick={() => setView(v)}
-            className={`relative min-h-11 text-sm font-bold capitalize transition-colors ${
-              view === v ? 'text-ink' : 'text-muted'
-            }`}
-          >
-            {v}
-            {view === v && <span className="absolute inset-x-6 -bottom-px h-0.5 rounded-full bg-accent" />}
-          </button>
-        ))}
-      </div>
-
       {view === 'overview' && (
         <div className="anim-page space-y-5">
-      <Progress
-        weightUnit={settings.weightUnit}
-        sickDays={settings.sickDays}
-        onStorageError={onStorageError}
-        middle={
-          <>
-      <BodyCard settings={settings} onUpdate={onUpdateProfile} />
+          <header className="flex flex-col items-center text-center">
+            <span
+              aria-hidden="true"
+              className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-accent bg-surface font-display text-5xl font-bold text-ink shadow-[0_0_28px_color-mix(in_srgb,var(--color-accent)_28%,transparent)]"
+            >
+              {(settings.displayName.trim()[0] ?? 'A').toUpperCase()}
+            </span>
+            <h1 className="title mt-3 max-w-full truncate">{settings.displayName.trim() || t('profile.title')}</h1>
+            <p className="caption mt-1 font-mono">
+              Level {levelInfo.level} · {levelInfo.totalXP.toLocaleString()} XP
+            </p>
+            <div
+              className="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-elevated"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={levelInfo.xpForNextLevel}
+              aria-valuenow={levelInfo.xpIntoLevel}
+              aria-label="Progress to next level"
+            >
+              <div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
+            </div>
+          </header>
 
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between">
-          <SectionTitle>Achievements</SectionTitle>
-          <span className="font-mono text-xs font-bold text-muted">
-            {achievements.length}/{ACHIEVEMENTS.length}
-          </span>
+          <section className="soft-glass grid grid-cols-3 divide-x divide-line rounded-2xl border py-4">
+            {[
+              { label: 'Workouts', value: String(doneSessions.length) },
+              { label: 'Active time', value: activeTime },
+              { label: 'XP', value: levelInfo.totalXP >= 10000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP) },
+            ].map((x) => (
+              <div key={x.label} className="px-2 text-center">
+                <p className="num-lg truncate">{x.value}</p>
+                <p className="caption mt-1">{x.label}</p>
+              </div>
+            ))}
+          </section>
+
+          <section className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border" aria-label="Profile menu">
+            <MenuRow
+              Icon={Trophy}
+              label="My achievements"
+              sub={`${achievements.length}/${ACHIEVEMENTS.length}`}
+              onClick={() => setAchOpen(true)}
+            />
+            <MenuRow
+              Icon={Palette}
+              label="Appearance"
+              sub={(() => {
+                const th = getTheme();
+                return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${th.surface[0].toUpperCase()}${th.surface.slice(1)}`;
+              })()}
+              onClick={() => {
+                setView('settings');
+                setAppearanceOpen(true);
+              }}
+            />
+            <MenuRow Icon={SettingsIcon} label="Settings" onClick={() => setView('settings')} />
+            <MenuRow
+              Icon={ShieldCheck}
+              label="Privacy, terms and health"
+              onClick={() => {
+                setView('settings');
+                setLegalOpen(true);
+              }}
+            />
+          </section>
+
+          {achOpen && <AchievementsSheet unlocked={achievements} onClose={() => setAchOpen(false)} />}
         </div>
-        <div className="flex items-center gap-2">
-          {recentAchievements.length === 0 ? (
-            <p className="text-sm text-muted">Finish a workout to unlock your first one.</p>
-          ) : (
-            recentAchievements.map((a) => (
-              <span
-                key={a.id}
-                title={a.title}
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-elevated text-ink"
-              >
-                <AchievementIcon name={a.icon} />
-              </span>
-            ))
-          )}
-        </div>
-        <Button variant="secondary" full onClick={() => setAchOpen(true)}>
-          View all achievements
-        </Button>
-      </Card>
+      )}
 
-          </>
-        }
-      />
-
-      {achOpen && <AchievementsSheet unlocked={achievements} onClose={() => setAchOpen(false)} />}
+      {view === 'settings' && !appearanceOpen && !legalOpen && (
+        <div className="anim-page">
+          <button
+            type="button"
+            onClick={() => setView('overview')}
+            className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
+          >
+            <ArrowLeft className="h-5 w-5" />
+            Profile
+          </button>
+          <h1 className="title mt-1">Settings</h1>
         </div>
       )}
 
@@ -328,11 +336,11 @@ export const Profile: React.FC<ProfileProps> = ({
         <div className="anim-page space-y-4">
           <button
             type="button"
-            onClick={() => setAppearanceOpen(false)}
+            onClick={() => setView('overview')}
             className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
           >
             <ArrowLeft className="h-5 w-5" />
-            Settings
+            Profile
           </button>
           <ThemeCard />
         </div>
@@ -342,11 +350,11 @@ export const Profile: React.FC<ProfileProps> = ({
         <div className="anim-page space-y-4">
           <button
             type="button"
-            onClick={() => setLegalOpen(false)}
+            onClick={() => setView('overview')}
             className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
           >
             <ArrowLeft className="h-5 w-5" />
-            Settings
+            Profile
           </button>
           <h2 className="text-xl font-black">Privacy, terms and health</h2>
           <LegalPage />

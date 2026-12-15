@@ -3,6 +3,7 @@ import { Check, Moon, Plus, X } from 'lucide-react';
 import { Card, SectionTitle } from './ui/Card';
 import {
   PRESET_IDS,
+  ThemeSurface,
   ThemeAccent,
   ThemeChoice,
   ThemeMode,
@@ -35,6 +36,12 @@ const PRESETS: Record<WallpaperPreset, { label: string; css: string }> = {
   dusk: { label: 'Dusk', css: 'linear-gradient(135deg,#f472b6,#8b5cf6 55%,#fb923c)' },
   graphite: { label: 'Graphite', css: 'linear-gradient(135deg,#71717a,#3f3f46 55%,#18181b)' },
 };
+
+const STYLES: { id: ThemeSurface; label: string; hint: string; dots: string[] }[] = [
+  { id: 'matte', label: 'Matte', hint: 'Frosted glass cards', dots: ['#1c2026', '#5668dc', '#c6ff3d'] },
+  { id: 'liquid', label: 'Liquid', hint: 'Bright glass, floating bar', dots: ['#2f8f83', '#7c3aed', '#ffffff'] },
+  { id: 'solid', label: 'Solid', hint: 'Flat and simple', dots: ['#08080a', '#1a1a1f', '#c6ff3d'] },
+];
 
 const tile = (on: boolean) =>
   `flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-2xl border text-[11px] font-bold ${
@@ -161,25 +168,39 @@ export const ThemeCard: React.FC = () => {
 
       <div>
         <p className="mb-2 text-sm font-bold">Style</p>
-        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Style">
-          {([
-            { id: 'matte', label: 'Matte', hint: 'Soft dark glass cards' },
-            { id: 'liquid', label: 'Liquid', hint: 'Glass buttons and bar' },
-          ] as const).map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              role="radio"
-              aria-checked={theme.surface === o.id}
-              onClick={() => update({ surface: o.id })}
-              className={`min-h-16 rounded-2xl border px-3 text-left ${
-                theme.surface === o.id ? 'border-accent text-ink' : 'border-line text-muted'
-              }`}
-            >
-              <span className="block text-sm font-bold">{o.label}</span>
-              <span className="block text-[11px]">{o.hint}</span>
-            </button>
-          ))}
+        <div className="overflow-hidden rounded-2xl border border-line" role="radiogroup" aria-label="Style">
+          {STYLES.map((o, i) => {
+            const on = theme.surface === o.id;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => update({ surface: o.id })}
+                className={`relative flex min-h-14 w-full items-center gap-3 px-4 text-left transition-colors ${
+                  i > 0 ? 'border-t border-line' : ''
+                } ${on ? 'bg-accent/10' : ''}`}
+              >
+                <span className="flex shrink-0 -space-x-1.5" aria-hidden="true">
+                  {o.dots.map((c, k) => (
+                    <span key={k} className="h-5 w-5 rounded-full border border-black/30" style={{ background: c }} />
+                  ))}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className={`block text-sm font-bold ${on ? 'text-ink' : 'text-muted'}`}>{o.label}</span>
+                  <span className="block text-[11px] text-muted">{o.hint}</span>
+                </span>
+                {on && <Check className="h-4 w-4 shrink-0 text-accent" strokeWidth={3} />}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-4 bottom-0 h-0.5 origin-left rounded-full bg-accent transition-transform duration-300 ${
+                    on ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
 

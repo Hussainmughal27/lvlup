@@ -28,7 +28,7 @@
       var acc = ["lime", "green", "blue", "red", "mono"];
       r.setAttribute("data-accent", acc.indexOf(s.accent) >= 0 ? s.accent : "lime");
       var wp = ["aurora", "ember", "ocean", "forest", "dusk", "graphite", "custom"];
-      r.setAttribute("data-surface", s.surface === "liquid" ? "liquid" : "matte");
+      r.setAttribute("data-surface", s.surface === "liquid" || s.surface === "solid" ? s.surface : "matte");
       r.setAttribute("data-wallpaper", wp.indexOf(s.wallpaper) >= 0 ? s.wallpaper : "none");
       var m = document.querySelector('meta[name="theme-color"]');
       if (m && s.mode === "light") m.setAttribute("content", s.accent === "mono" ? "#F3F3F3" : "#F4F5F8");

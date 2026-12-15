@@ -11,7 +11,7 @@ export const Heatmap: React.FC<{ cols: { iso: string; sets: number; level: 0 | 1
     aria-label="Training heatmap"
   >
     {cols.map((col, ci) => (
-      <div key={ci} className="grid gap-[3px]">
+      <div key={ci} className="anim-fade grid gap-[3px]" style={{ animationDelay: `${ci * 30}ms`, animationFillMode: 'backwards' }}>
         {col.map((d) => (
           <span
             key={d.iso}

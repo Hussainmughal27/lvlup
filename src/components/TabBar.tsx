@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Dumbbell, House, UserRound } from 'lucide-react';
+import { ChartNoAxesCombined, Compass, House, UserRound } from 'lucide-react';
 import { t } from '../i18n';
 import { navigate, RoutePath } from '../router';
 
@@ -9,8 +9,8 @@ const TABS: {
   Icon: React.FC<{ className?: string; strokeWidth?: number }>;
 }[] = [
   { path: '/', labelKey: 'nav.home', Icon: House },
-  { path: '/train', labelKey: 'nav.train', Icon: Dumbbell },
   { path: '/explore', labelKey: 'nav.explore', Icon: Compass },
+  { path: '/analytics', labelKey: 'nav.analytics', Icon: ChartNoAxesCombined },
   { path: '/profile', labelKey: 'nav.profile', Icon: UserRound },
 ];
 
@@ -20,7 +20,8 @@ export const TAB_PATHS = TABS.map((tab) => tab.path);
  * Bottom bar. Matte: flat and opaque with a lime active tab. Liquid: a floating pill
  * with a glass lens that slides to the active tab. Styles live in index.css.
  */
-export const TabBar: React.FC<{ current: RoutePath }> = ({ current }) => {
+export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => {
+  const current: RoutePath = route === '/discover' || route === '/music' ? '/' : route;
   const index = Math.max(0, TAB_PATHS.indexOf(current));
   return (
     <nav
