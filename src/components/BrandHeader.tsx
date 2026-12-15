@@ -13,7 +13,7 @@ const SOON: { id: SoonTab; label: string; path: RoutePath; Icon: React.FC<{ clas
 
 /** Small dim Discover / Music tabs. The open one gets a thin line under it; tapping it again goes home. */
 export const SoonTabs: React.FC<{ active?: SoonTab | null }> = ({ active = null }) => (
-  <nav aria-label="More" className="flex items-center gap-4">
+  <nav aria-label="More" className="flex items-center gap-5">
     {SOON.map(({ id, label, path, Icon }) => {
       const on = active === id;
       return (
@@ -22,11 +22,11 @@ export const SoonTabs: React.FC<{ active?: SoonTab | null }> = ({ active = null 
           type="button"
           aria-current={on ? 'page' : undefined}
           onClick={() => navigate(on ? '/' : path)}
-          className={`relative flex min-h-8 items-center gap-1 text-[10px] font-medium transition-colors ${
-            on ? 'text-ink' : 'text-muted/50'
+          className={`relative flex min-h-10 items-center gap-1.5 font-display text-[15px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+            on ? 'text-ink' : 'text-muted'
           }`}
         >
-          <Icon className="h-3.5 w-3.5" />
+          <Icon className="h-4 w-4" />
           {label}
           <span
             aria-hidden="true"
@@ -40,15 +40,16 @@ export const SoonTabs: React.FC<{ active?: SoonTab | null }> = ({ active = null 
   </nav>
 );
 
-/** Top of Home: Discover and Music on the left, the big ATROVA mark and wordmark on the right. */
-export const BrandHeader: React.FC = () => (
-  <div className="flex items-center justify-between gap-3">
-    <SoonTabs />
-    <span className="flex items-center gap-2 text-ink">
-      <AtrovaMark className="h-7 w-8" />
-      <span className="font-display text-[26px] leading-none font-extrabold tracking-[0.12em]">
-        {APP_CONFIG.name}
-      </span>
-    </span>
+/** Top of Home: Discover and Music with the streak and level at the right, then the big ATROVA mark. */
+export const BrandHeader: React.FC<{ right?: React.ReactNode }> = ({ right }) => (
+  <div>
+    <div className="flex items-center justify-between gap-3">
+      <SoonTabs />
+      <div className="flex items-center gap-4">{right}</div>
+    </div>
+    <div className="mt-1 flex items-center gap-3 text-ink">
+      <AtrovaMark className="h-11 w-12" />
+      <span className="font-display text-[40px] leading-none font-extrabold tracking-[0.14em]">{APP_CONFIG.name}</span>
+    </div>
   </div>
 );

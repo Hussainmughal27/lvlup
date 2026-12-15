@@ -374,6 +374,7 @@ export function App() {
                 settings={settings}
                 sessions={sessions}
                 levelInfo={levelFromXP(totalXP(xpEvents))}
+                achievements={achievements}
                 inProgressSession={inProgressSession}
                 onStartWorkout={handleStartWorkout}
                 onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
