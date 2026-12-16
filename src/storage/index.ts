@@ -14,6 +14,7 @@ import {
   Program,
   SetLog,
   Sex,
+  StartPage,
   Tone,
   UserSettings,
   WeightUnit,
@@ -85,6 +86,7 @@ interface LvlupDB extends DBSchema {
 const LEGACY_SETTINGS_KEY = 'lvlup_user_settings_v1';
 const SETTINGS_RECORD_KEY = 'user_settings';
 const DEFAULT_REST_SECONDS = 90;
+const START_PAGES: StartPage[] = ['home', 'workout', 'analytics', 'profile'];
 const TONES: Tone[] = ['clean', 'spicy', 'hype', 'off'];
 const WEIGHT_UNITS: WeightUnit[] = ['kg', 'lbs'];
 const SEXES: Sex[] = ['female', 'male', 'other'];
@@ -142,6 +144,8 @@ export function normalizeSettings(raw?: Partial<UserSettings>): UserSettings {
     program: sanitizeProgram(raw?.program),
     mealLog: sanitizeMealLog(raw?.mealLog),
     mealReminders: sanitizeMealReminders(raw?.mealReminders),
+    isPro: raw?.isPro === true,
+    startPage: START_PAGES.includes(raw?.startPage as StartPage) ? (raw?.startPage as StartPage) : 'home',
   };
 }
 

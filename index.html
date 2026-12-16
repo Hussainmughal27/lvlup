@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark" data-theme="dark" data-accent="lime">
+<html lang="en" class="dark" data-theme="dark" data-accent="amber" data-surface="solid">
 
 <head>
   <meta charset="UTF-8" />
@@ -9,13 +9,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Atrova" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <!-- Fonts: Barlow Condensed for headings and numbers, Inter for text. Only the weights the app uses. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@500..800&display=swap"
-  />
   <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
   <link rel="icon" type="image/png" href="%BASE_URL%icon-192.png" />
   <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
@@ -25,14 +18,14 @@
       var s = JSON.parse(localStorage.getItem("lvlup-theme") || "{}");
       var r = document.documentElement;
       r.setAttribute("data-theme", s.mode === "light" ? "light" : "dark");
-      var acc = ["lime", "green", "blue", "red", "mono"];
-      r.setAttribute("data-accent", acc.indexOf(s.accent) >= 0 ? s.accent : "lime");
-      var wp = ["aurora", "ember", "ocean", "forest", "dusk", "graphite", "custom"];
-      r.setAttribute("data-surface", s.surface === "liquid" || s.surface === "solid" ? s.surface : "matte");
-      r.setAttribute("data-wallpaper", wp.indexOf(s.wallpaper) >= 0 ? s.wallpaper : "none");
+      var T = { solid: "solid,amber", matte: "matte,amber", liquid: "liquid,amber", pink: "matte,pink", blue: "matte,blue", star: "matte,gold", silver: "matte,silver" };
+      var t = (T[s.theme] || T.solid).split(",");
+      r.setAttribute("data-surface", t[0]);
+      r.setAttribute("data-accent", t[1]);
+      r.setAttribute("data-look", T[s.theme] ? s.theme : "solid");
+      r.setAttribute("data-font", ["modern", "friendly"].indexOf(s.font) >= 0 ? s.font : "athletic");
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m && s.mode === "light") m.setAttribute("content", s.accent === "mono" ? "#F3F3F3" : "#F4F5F8");
-      if (m && s.mode !== "light" && s.accent === "mono") m.setAttribute("content", "#000000");
+      if (m && s.mode === "light") m.setAttribute("content", "#F4F5F8");
     } catch (e) {}
   </script>
   <style>

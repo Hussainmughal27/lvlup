@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChartNoAxesCombined, Compass, House, UserRound } from 'lucide-react';
+import { ChartNoAxesCombined, Dumbbell, House, UserRound } from 'lucide-react';
 import { t } from '../i18n';
 import { navigate, RoutePath } from '../router';
 
@@ -9,7 +9,7 @@ const TABS: {
   Icon: React.FC<{ className?: string; strokeWidth?: number }>;
 }[] = [
   { path: '/', labelKey: 'nav.home', Icon: House },
-  { path: '/explore', labelKey: 'nav.explore', Icon: Compass },
+  { path: '/train', labelKey: 'nav.train', Icon: Dumbbell },
   { path: '/analytics', labelKey: 'nav.analytics', Icon: ChartNoAxesCombined },
   { path: '/profile', labelKey: 'nav.profile', Icon: UserRound },
 ];
@@ -21,7 +21,12 @@ export const TAB_PATHS = TABS.map((tab) => tab.path);
  * with a glass lens that slides to the active tab. Styles live in index.css.
  */
 export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => {
-  const current: RoutePath = route === '/discover' || route === '/music' ? '/' : route;
+  const current: RoutePath =
+    route === '/discover' || route === '/music'
+      ? '/'
+      : route === '/routines' || route === '/build' || route === '/plan' || route === '/exercises'
+        ? '/train'
+        : route;
   const index = Math.max(0, TAB_PATHS.indexOf(current));
   return (
     <nav

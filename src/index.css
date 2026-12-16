@@ -7,8 +7,8 @@
   --color-surface: #111114;
   --color-elevated: #1a1a1f;
   --color-line: #2a2a31;
-  --color-accent: #c6ff3d;
-  --color-accent-ink: #08080a;
+  --color-accent: #f2994a;
+  --color-accent-ink: #1a0f05;
   --color-ink: #f5f5f3;
   --color-muted: #9a9aa4;
   --color-danger: #ff5c5c;
@@ -34,17 +34,14 @@
 }
 
 
-/* ---------- Themes: dark (default) / light, with a lime, green or blue accent ---------- */
+/* ---------- Colours: dark / light, one accent per theme ----------
+   Default accent is a warm amber. Each theme in src/utils/theme.ts picks one of the accents below. */
 :root { color-scheme: dark; }
 
-:root[data-accent='green'] {
-  --color-accent: #2ee59d;
-  --color-accent-ink: #04130c;
-}
-:root[data-accent='blue'] {
-  --color-accent: #4da3ff;
-  --color-accent-ink: #04121f;
-}
+:root[data-accent='pink'] { --color-accent: #f472b6; --color-accent-ink: #1f0715; }
+:root[data-accent='blue'] { --color-accent: #5b9dff; --color-accent-ink: #04121f; }
+:root[data-accent='gold'] { --color-accent: #f5c451; --color-accent-ink: #1a1203; }
+:root[data-accent='silver'] { --color-accent: #c9ced8; --color-accent-ink: #11141a; }
 
 :root[data-theme='light'] {
   --card-shadow: 0 1px 2px rgb(20 20 30 / 0.05);
@@ -56,49 +53,28 @@
   --color-ink: #14151a;
   --color-muted: #646a7b;
   --color-danger: #d92f2f;
-  --color-accent: #4f7d00;
+  --color-accent: #c2570c;
   --color-accent-ink: #ffffff;
 }
-:root[data-theme='light'][data-accent='green'] {
-  --color-accent: #0a8f5e;
-  --color-accent-ink: #ffffff;
-}
-:root[data-theme='light'][data-accent='blue'] {
-  --color-accent: #1d6fe8;
-  --color-accent-ink: #ffffff;
-}
+:root[data-theme='light'][data-accent='pink'] { --color-accent: #c2185b; --color-accent-ink: #ffffff; }
+:root[data-theme='light'][data-accent='blue'] { --color-accent: #1d5fd6; --color-accent-ink: #ffffff; }
+:root[data-theme='light'][data-accent='gold'] { --color-accent: #a16207; --color-accent-ink: #ffffff; }
+:root[data-theme='light'][data-accent='silver'] { --color-accent: #4b5563; --color-accent-ink: #ffffff; }
 
-/* Red accent */
-:root[data-accent='red'] {
-  --color-accent: #ff4d4d;
-  --color-accent-ink: #1a0505;
+/* ---------- Font sets (Pro): Athletic is the default ---------- */
+:root[data-font='modern'] {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "Space Grotesk", system-ui, sans-serif;
 }
-:root[data-theme='light'][data-accent='red'] {
-  --color-accent: #d92f2f;
-  --color-accent-ink: #ffffff;
+:root[data-font='friendly'] {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-mono: "Poppins", system-ui, sans-serif;
 }
-
-/* Black and white: neutral greys, white (or black) accent */
-:root[data-accent='mono'] {
-  --color-bg: #000000;
-  --color-surface: #0d0d0d;
-  --color-elevated: #181818;
-  --color-line: #2a2a2a;
-  --color-ink: #f5f5f5;
-  --color-muted: #8c8c8c;
-  --color-accent: #f5f5f5;
-  --color-accent-ink: #000000;
-}
-:root[data-theme='light'][data-accent='mono'] {
-  --color-bg: #f3f3f3;
-  --color-surface: #ffffff;
-  --color-elevated: #ebebeb;
-  --color-line: #dcdcdc;
-  --color-ink: #111111;
-  --color-muted: #666666;
-  --color-accent: #111111;
-  --color-accent-ink: #ffffff;
-}
+/* These two are wider than the condensed default, so the big numbers step down to fit their tiles */
+:root[data-font='modern'] .num-lg { font-size: 34px; }
+:root[data-font='friendly'] .num-lg { font-size: 30px; }
+:root[data-font='modern'] .num-xl { font-size: 68px; }
+:root[data-font='friendly'] .num-xl { font-size: 60px; }
 
 @layer base {
   body {
@@ -361,48 +337,70 @@
   border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 
-/* Macro colours (protein / carbs / fat) follow the chosen accent */
+/* Macro colours (protein / carbs / fat) follow the theme */
 :root {
-  --macro-protein: #c6ff3d;
-  --macro-carbs: #4dd0e1;
-  --macro-fat: #ffb547;
+  --macro-protein: #f2994a;
+  --macro-carbs: #5bb0e8;
+  --macro-fat: #e8c46a;
 }
-:root[data-accent='green'] { --macro-protein: #2ee59d; --macro-carbs: #4da3ff; --macro-fat: #f5c451; }
-:root[data-accent='blue'] { --macro-protein: #4da3ff; --macro-carbs: #8b8cff; --macro-fat: #2ee5c9; }
-:root[data-accent='red'] { --macro-protein: #ff5c5c; --macro-carbs: #ffa94d; --macro-fat: #ff7ab0; }
-:root[data-accent='mono'] { --macro-protein: #f5f5f5; --macro-carbs: #a3a3a3; --macro-fat: #666666; }
-:root[data-theme='light'] { --macro-protein: #4f7d00; --macro-carbs: #0e8aa0; --macro-fat: #d97706; }
-:root[data-theme='light'][data-accent='green'] { --macro-protein: #0a8f5e; --macro-carbs: #1d6fe8; --macro-fat: #b7791f; }
-:root[data-theme='light'][data-accent='blue'] { --macro-protein: #1d6fe8; --macro-carbs: #5b5bd6; --macro-fat: #0a9f8a; }
-:root[data-theme='light'][data-accent='red'] { --macro-protein: #d92f2f; --macro-carbs: #d97706; --macro-fat: #c2417a; }
-:root[data-theme='light'][data-accent='mono'] { --macro-protein: #111111; --macro-carbs: #6b6b6b; --macro-fat: #aaaaaa; }
+:root[data-accent='pink'] { --macro-protein: #f472b6; --macro-carbs: #c084fc; --macro-fat: #fbbf8a; }
+:root[data-accent='blue'] { --macro-protein: #5b9dff; --macro-carbs: #22d3ee; --macro-fat: #a5b4fc; }
+:root[data-accent='gold'] { --macro-protein: #f5c451; --macro-carbs: #8fb4ff; --macro-fat: #f08fa0; }
+:root[data-accent='silver'] { --macro-protein: #e5e8ee; --macro-carbs: #94a3b8; --macro-fat: #64748b; }
+:root[data-theme='light'] { --macro-protein: #c2570c; --macro-carbs: #0e7bb5; --macro-fat: #a16207; }
+:root[data-theme='light'][data-accent='pink'] { --macro-protein: #c2185b; --macro-carbs: #7e3fc4; --macro-fat: #c2610c; }
+:root[data-theme='light'][data-accent='blue'] { --macro-protein: #1d5fd6; --macro-carbs: #0e8aa0; --macro-fat: #5b5bd6; }
+:root[data-theme='light'][data-accent='gold'] { --macro-protein: #a16207; --macro-carbs: #2b5fc4; --macro-fat: #c23a52; }
+:root[data-theme='light'][data-accent='silver'] { --macro-protein: #374151; --macro-carbs: #64748b; --macro-fat: #94a3b8; }
 
 /* ----- Matte: frosted glass over a soft colour backdrop ----- */
-:root[data-surface='matte'][data-wallpaper='none'] #wallpaper {
+/* Backdrop colours for the glass styles. --blob-1 / --blob-2 are the two cool glows next to the accent one. */
+:root { --blob-1: rgb(92 110 220 / 0.34); --blob-2: rgb(40 170 160 / 0.24); --base: #090a0d; }
+:root[data-accent='pink'] { --blob-1: rgb(150 90 230 / 0.36); --blob-2: rgb(230 90 150 / 0.26); --base: #0d070c; }
+:root[data-accent='blue'] { --blob-1: rgb(60 90 240 / 0.4); --blob-2: rgb(30 190 220 / 0.26); --base: #050913; }
+:root[data-accent='gold'] { --blob-1: rgb(70 80 200 / 0.36); --blob-2: rgb(120 70 200 / 0.28); --base: #060817; }
+:root[data-accent='silver'] { --blob-1: rgb(140 150 175 / 0.3); --blob-2: rgb(90 100 125 / 0.3); --base: #0a0b0e; }
+:root[data-theme='light'] { --blob-1: rgb(110 140 255 / 0.3); --blob-2: rgb(70 200 190 / 0.24); --base: #eceff6; }
+:root[data-theme='light'][data-accent='pink'] { --blob-1: rgb(190 150 255 / 0.34); --blob-2: rgb(255 150 190 / 0.3); --base: #f7eef3; }
+:root[data-theme='light'][data-accent='blue'] { --blob-1: rgb(120 160 255 / 0.36); --blob-2: rgb(90 210 230 / 0.28); --base: #eaf0fa; }
+:root[data-theme='light'][data-accent='gold'] { --blob-1: rgb(150 170 255 / 0.3); --blob-2: rgb(255 200 120 / 0.3); --base: #f5f1e8; }
+:root[data-theme='light'][data-accent='silver'] { --blob-1: rgb(160 170 190 / 0.34); --blob-2: rgb(200 205 215 / 0.4); --base: #eef0f3; }
+
+:root[data-surface='matte'] #wallpaper {
   display: block;
-  background-color: #090a0d;
+  background-color: var(--base);
   background-image:
     radial-gradient(65% 38% at 8% 2%, color-mix(in srgb, var(--color-accent) 34%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 36% at 104% 24%, rgb(92 110 220 / 0.34) 0%, transparent 70%),
-    radial-gradient(70% 38% at -6% 62%, rgb(40 170 160 / 0.24) 0%, transparent 70%),
+    radial-gradient(60% 36% at 104% 24%, var(--blob-1) 0%, transparent 70%),
+    radial-gradient(70% 38% at -6% 62%, var(--blob-2) 0%, transparent 70%),
     radial-gradient(70% 40% at 96% 100%, color-mix(in srgb, var(--color-accent) 22%, transparent) 0%, transparent 70%);
 }
-:root[data-surface='matte'][data-wallpaper='none'][data-accent='mono'] #wallpaper {
-  background-color: #050505;
+:root[data-theme='light'][data-surface='matte'] #wallpaper {
   background-image:
-    radial-gradient(65% 38% at 8% 2%, rgb(255 255 255 / 0.14) 0%, transparent 70%),
-    radial-gradient(60% 36% at 104% 24%, rgb(255 255 255 / 0.1) 0%, transparent 70%),
-    radial-gradient(70% 40% at 96% 100%, rgb(255 255 255 / 0.1) 0%, transparent 70%);
+    radial-gradient(65% 38% at 8% 2%, color-mix(in srgb, var(--color-accent) 24%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 36% at 104% 24%, var(--blob-1) 0%, transparent 70%),
+    radial-gradient(70% 38% at -6% 62%, var(--blob-2) 0%, transparent 70%),
+    radial-gradient(70% 40% at 96% 100%, color-mix(in srgb, var(--color-accent) 16%, transparent) 0%, transparent 70%);
 }
-:root[data-surface='matte'][data-wallpaper='none'][data-theme='light'] #wallpaper {
-  background-color: #eceff6;
+/* Star: a night sky with a few stars that twinkle */
+:root[data-look='star'][data-theme='dark'] #wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background-image:
-    radial-gradient(65% 38% at 8% 2%, color-mix(in srgb, var(--color-accent) 26%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 36% at 104% 24%, rgb(110 140 255 / 0.3) 0%, transparent 70%),
-    radial-gradient(70% 38% at -6% 62%, rgb(70 200 190 / 0.24) 0%, transparent 70%),
-    radial-gradient(70% 40% at 96% 100%, rgb(255 170 120 / 0.2) 0%, transparent 70%);
+    radial-gradient(1.5px 1.5px at 12% 8%, #fff, transparent), radial-gradient(1px 1px at 28% 14%, #fff, transparent),
+    radial-gradient(2px 2px at 46% 6%, #f5c451, transparent), radial-gradient(1px 1px at 63% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 82% 9%, #fff, transparent), radial-gradient(1px 1px at 92% 19%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 8% 30%, #fff, transparent), radial-gradient(1px 1px at 36% 36%, #fff, transparent),
+    radial-gradient(2px 2px at 71% 33%, #fff, transparent), radial-gradient(1px 1px at 55% 47%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 19% 58%, #f5c451, transparent), radial-gradient(1px 1px at 88% 52%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 71%, #fff, transparent), radial-gradient(1px 1px at 76% 74%, #fff, transparent),
+    radial-gradient(2px 2px at 10% 86%, #fff, transparent), radial-gradient(1px 1px at 58% 91%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 93% 88%, #f5c451, transparent);
+  animation: twinkle 5s ease-in-out infinite alternate;
 }
-:root[data-surface='matte'][data-wallpaper='none'] #wallpaper::after { background: transparent; }
+@keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+:root[data-surface='matte'] #wallpaper::after { background: transparent; }
 :root[data-surface='matte'] .app-shell { background: transparent; box-shadow: none; }
 
 :root[data-surface='matte'] .soft-glass,
@@ -466,7 +464,7 @@
   --color-line: rgb(255 255 255 / 0.8);
   --color-muted: #3c4150;
 }
-:root[data-surface='liquid'][data-wallpaper='none'] #wallpaper {
+:root[data-surface='liquid'] #wallpaper {
   display: block;
   background-color: #0b0912;
   background-image:
@@ -474,14 +472,14 @@
     radial-gradient(75% 50% at 95% 12%, #7c3aed 0%, transparent 64%),
     radial-gradient(80% 50% at 50% 112%, #4c2a85 0%, transparent 68%);
 }
-:root[data-surface='liquid'][data-wallpaper='none'] #wallpaper::after { background: rgb(0 0 0 / 0.18); }
-:root[data-surface='liquid'][data-wallpaper='none'][data-theme='light'] #wallpaper {
+:root[data-surface='liquid'] #wallpaper::after { background: rgb(0 0 0 / 0.18); }
+:root[data-surface='liquid'][data-theme='light'] #wallpaper {
   background-color: #f1eef8;
   background-image:
     radial-gradient(70% 45% at 8% 6%, #bfe9e2 0%, transparent 62%),
     radial-gradient(75% 50% at 95% 12%, #d9c8ff 0%, transparent 64%);
 }
-:root[data-surface='liquid'][data-wallpaper='none'][data-theme='light'] #wallpaper::after { background: transparent; }
+:root[data-surface='liquid'][data-theme='light'] #wallpaper::after { background: transparent; }
 :root[data-surface='liquid'] .app-shell { background: transparent; }
 /* One light blur (14px, no saturate boost) keeps scrolling smooth on a budget phone */
 :root[data-surface='liquid'] .bg-surface:not(.anim-sheet):not(footer):not(.glass-photo),
@@ -625,7 +623,7 @@
 /* ---------- Wallpaper layer ---------- */
 #root { position: relative; z-index: 1; }
 
-/* Wallpaper layer behind the app. A scrim keeps text readable on any picture. */
+/* Backdrop layer behind the app: used by the glass themes (Matte, Liquid, Pink, Blue, Star, Silver). */
 #wallpaper {
   position: fixed;
   inset: 0;
@@ -644,59 +642,6 @@
 }
 :root[data-theme='light'] #wallpaper { background-color: #e9ebf1; }
 :root[data-theme='light'] #wallpaper::after { background: rgb(255 255 255 / 0.62); }
-:root[data-wallpaper]:not([data-wallpaper='none']) #wallpaper { display: block; }
-
-
-/* The app column lets the wallpaper show through */
-:root:not([data-wallpaper='none']) .app-shell {
-  background-color: transparent;
-  box-shadow: none;
-}
-
-/* Built-in wallpapers (drawn with gradients, no image files) */
-:root[data-wallpaper='aurora'] #wallpaper {
-  background-image:
-    radial-gradient(60% 45% at 15% 8%, #2ee59d 0%, transparent 62%),
-    radial-gradient(55% 45% at 88% 22%, #4da3ff 0%, transparent 62%),
-    radial-gradient(75% 55% at 50% 105%, #7c3aed 0%, transparent 68%);
-}
-:root[data-wallpaper='ember'] #wallpaper {
-  background-color: #12060a;
-  background-image:
-    radial-gradient(60% 45% at 85% 10%, #ff7a1a 0%, transparent 62%),
-    radial-gradient(65% 50% at 10% 55%, #d11f2f 0%, transparent 64%),
-    radial-gradient(70% 45% at 60% 105%, #7a0f2a 0%, transparent 68%);
-}
-:root[data-wallpaper='ocean'] #wallpaper {
-  background-color: #04101f;
-  background-image:
-    radial-gradient(60% 45% at 20% 10%, #22d3ee 0%, transparent 62%),
-    radial-gradient(65% 50% at 90% 50%, #2563eb 0%, transparent 64%),
-    radial-gradient(70% 45% at 40% 105%, #0e7490 0%, transparent 68%);
-}
-:root[data-wallpaper='forest'] #wallpaper {
-  background-color: #04100a;
-  background-image:
-    radial-gradient(60% 45% at 80% 8%, #a3e635 0%, transparent 62%),
-    radial-gradient(65% 50% at 10% 50%, #16a34a 0%, transparent 64%),
-    radial-gradient(70% 45% at 55% 105%, #14532d 0%, transparent 68%);
-}
-:root[data-wallpaper='dusk'] #wallpaper {
-  background-color: #120a1c;
-  background-image:
-    radial-gradient(60% 45% at 15% 10%, #f472b6 0%, transparent 62%),
-    radial-gradient(65% 50% at 90% 45%, #8b5cf6 0%, transparent 64%),
-    radial-gradient(70% 45% at 50% 105%, #fb923c 0%, transparent 68%);
-}
-:root[data-wallpaper='graphite'] #wallpaper {
-  background-color: #09090b;
-  background-image:
-    radial-gradient(60% 45% at 20% 8%, #52525b 0%, transparent 62%),
-    radial-gradient(65% 50% at 90% 55%, #3f3f46 0%, transparent 64%),
-    radial-gradient(70% 45% at 40% 105%, #27272a 0%, transparent 68%);
-}
-
-
 /* ---------- Finishing touches ---------- */
 h1, h2 { letter-spacing: -0.02em; }
 

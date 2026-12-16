@@ -8,7 +8,9 @@ import { AchievementsSheet } from '../components/AchievementsSheet';
 import { ThemeCard } from '../components/ThemeCard';
 import { ReminderCard } from '../components/ReminderCard';
 import { LegalPage } from '../components/LegalPage';
-import { getTheme } from '../utils/theme';
+import { getTheme, themeInfo } from '../utils/theme';
+import { openPaywall, PRO_PREVIEW } from '../utils/paywall';
+import { ProBadge } from '../components/PaywallSheet';
 import { ACHIEVEMENTS } from '../utils/achievements';
 import { ClipStorageCard } from '../components/creator/ClipStorageCard';
 import { goalLabel } from '../utils/planGenerator';
@@ -23,6 +25,7 @@ import {
   AchievementState,
   BackupPayload,
   Goal,
+  StartPage,
   Tone,
   UserSettings,
   WeightUnit,
@@ -61,6 +64,8 @@ interface ProfileProps {
         | 'reminderTime'
         | 'goalWeightKg'
         | 'waistCm'
+        | 'isPro'
+        | 'startPage'
       >
     >
   ) => void;
@@ -69,6 +74,12 @@ interface ProfileProps {
   onStorageError: () => void;
 }
 
+const START_PAGES: { id: StartPage; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'workout', label: 'Workout' },
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'profile', label: 'Profile' },
+];
 const REST_OPTIONS = [30, 45, 60, 90, 120, 180];
 const GOALS: Goal[] = ['shape', 'fat_loss', 'muscle_gain', 'strength', 'general'];
 const TONES: Tone[] = ['clean', 'spicy', 'hype', 'off'];
@@ -296,7 +307,7 @@ export const Profile: React.FC<ProfileProps> = ({
               label="Appearance"
               sub={(() => {
                 const th = getTheme();
-                return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${th.surface[0].toUpperCase()}${th.surface.slice(1)}`;
+                return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${themeInfo(th.theme).label}`;
               })()}
               onClick={() => {
                 setView('settings');
@@ -342,7 +353,7 @@ export const Profile: React.FC<ProfileProps> = ({
             <ArrowLeft className="h-5 w-5" />
             Profile
           </button>
-          <ThemeCard />
+          <ThemeCard isPro={settings.isPro} />
         </div>
       )}
 
@@ -363,35 +374,200 @@ export const Profile: React.FC<ProfileProps> = ({
 
       {view === 'settings' && !appearanceOpen && !legalOpen && (
         <div className="anim-page space-y-5">
-      <button
-        type="button"
-        onClick={() => setAppearanceOpen(true)}
-        className="flex w-full items-center justify-between gap-3 rounded-3xl border border-line bg-surface p-4 text-left"
-      >
-        <span className="min-w-0">
-          <span className="block text-base font-extrabold">Appearance</span>
-          <span className="block truncate text-xs font-medium text-muted">
-            {(() => {
-              const th = getTheme();
-              const colors = { lime: 'Lime', green: 'Green', blue: 'Blue', red: 'Red', mono: 'Black and white' };
-              return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${colors[th.accent]}`;
-            })()}
-          </span>
-        </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-muted" />
-      </button>
-      <button
-        type="button"
-        onClick={() => setLegalOpen(true)}
-        className="flex w-full items-center justify-between gap-3 rounded-3xl border border-line bg-surface p-4 text-left"
-      >
-        <span className="min-w-0">
-          <span className="block text-base font-extrabold">Privacy, terms and health</span>
-          <span className="block truncate text-xs font-medium text-muted">Your data stays on this phone</span>
-        </span>
-        <ChevronRight className="h-5 w-5 shrink-0 text-muted" />
-      </button>
+      <section className="soft-glass space-y-4 rounded-3xl border p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-base font-extrabold">ATROVA Pro</p>
+            <p className="mt-0.5 text-xs text-muted">
+              {settings.isPro ? (PRO_PREVIEW ? 'Preview on. Billing is not connected yet.' : 'Active') : 'Themes, fonts, startup page and more'}
+            </p>
+          </div>
+          {settings.isPro ? (
+            PRO_PREVIEW && (
+              <button
+                type="button"
+                onClick={() => onUpdateProfile({ isPro: false })}
+                className="btn-glass min-h-10 shrink-0 rounded-full px-4 text-sm font-bold"
+              >
+                Turn off
+              </button>
+            )
+          ) : (
+            <button
+              type="button"
+              onClick={() => openPaywall()}
+              className="min-h-10 shrink-0 rounded-full bg-accent px-4 text-sm font-bold text-accent-ink"
+            >
+              Get Pro
+            </button>
+          )}
+        </div>
 
+        <div>
+          <p className="flex items-center gap-2 text-sm font-bold">
+            Open the app on {!settings.isPro && <ProBadge />}
+          </p>
+          <div className="mt-2 grid grid-cols-4 gap-2">
+            {START_PAGES.map((p) => {
+              const on = (settings.isPro ? settings.startPage : 'home') === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => (settings.isPro ? onUpdateProfile({ startPage: p.id }) : openPaywall('Startup page'))}
+                  className={`min-h-11 rounded-xl border text-xs font-extrabold ${
+                    on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-bg text-ink active:bg-elevated'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <p className="flex items-center gap-2 text-sm font-bold">
+            App icon <ProBadge />
+          </p>
+          <span className="text-xs font-semibold text-muted">Soon</span>
+        </div>
+      </section>
+
+      <div className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border">
+        <MenuRow
+          Icon={Palette}
+          label="Appearance"
+          sub={(() => {
+            const th = getTheme();
+            return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${themeInfo(th.theme).label}`;
+          })()}
+          onClick={() => setAppearanceOpen(true)}
+        />
+        <MenuRow Icon={ShieldCheck} label="Privacy, terms and health" onClick={() => setLegalOpen(true)} />
+      </div>
+
+      <h2 className="section-label pt-1">Workout</h2>
+      <Card className="space-y-3">
+        <SectionTitle>Units and rest</SectionTitle>
+        <p className="text-sm font-bold">{t('profile.unitTitle')}</p>
+        <div className="grid grid-cols-2 gap-2">
+          {WEIGHT_UNITS.map((unit) => (
+            <button
+              key={unit}
+              type="button"
+              onClick={() => onUpdateProfile({ weightUnit: unit })}
+              className={`min-h-12 rounded-2xl border text-sm font-extrabold uppercase ${settings.weightUnit === unit
+                ? 'border-accent bg-accent text-accent-ink'
+                : 'border-line bg-bg text-ink active:bg-elevated'
+                }`}
+            >
+              {unit}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-muted">{t('profile.unitHint')}</p>
+        <p className="pt-1 text-sm font-bold">{t('progress.restTimerTitle')}</p>
+        <div className="grid grid-cols-3 gap-2">
+          {REST_OPTIONS.map((sec) => {
+            const active = settings.restSeconds === sec;
+            return (
+              <button
+                key={sec}
+                type="button"
+                onClick={() => onUpdateRestSeconds(sec)}
+                className={`min-h-12 rounded-2xl border text-sm font-extrabold ${active
+                  ? 'border-accent bg-accent text-accent-ink'
+                  : 'border-line bg-bg text-ink active:bg-elevated'
+                  }`}
+              >
+                {t('progress.secondsOption', { sec })}
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-xs text-muted">{t('profile.restHint')}</p>
+      </Card>
+
+      <Card className="space-y-3">
+        <SectionTitle>Hype messages</SectionTitle>
+        <p className="text-xs text-muted">{t('profile.toneHint')}</p>
+        <div className="grid grid-cols-2 gap-2">
+          {TONES.map((tone) => (
+            <button
+              key={tone}
+              type="button"
+              onClick={() => onUpdateProfile({ tone })}
+              className={`min-h-12 rounded-2xl border text-sm font-extrabold ${settings.tone === tone
+                ? 'border-accent bg-accent text-accent-ink'
+                : 'border-line bg-bg text-ink active:bg-elevated'
+                }`}
+            >
+              {tone === 'hype'
+                ? 'Hype'
+                : t(`profile.tone${tone.charAt(0).toUpperCase()}${tone.slice(1)}`)}
+            </button>
+          ))}
+        </div>
+        {settings.tone === 'spicy' && (
+          <p className="text-xs text-muted">{t('profile.toneSpicyNote')}</p>
+        )}
+        <div className="rounded-2xl border border-line bg-bg p-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold tracking-wider text-muted uppercase">
+              {t('profile.tonePreviewLabel')}
+            </span>
+            {settings.tone !== 'off' && (
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setPreviewSeed((n) => n + 1)}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-accent active:bg-elevated"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  {t('profile.tonePreviewRefresh')}
+                </button>
+                <SpeakButton clips={[messageClip(previewMessage)]} />
+              </div>
+            )}
+          </div>
+          {previewMessage ? (
+            <SpokenText
+              text={previewMessage}
+              autoPlay={previewSeed > 0}
+              force
+              className="mt-1.5 text-sm leading-relaxed font-bold text-accent"
+            />
+          ) : (
+            <p className="mt-1.5 text-sm leading-relaxed font-bold text-muted">
+              {t('profile.toneOffPreview')}
+            </p>
+          )}
+        </div>
+      </Card>
+
+      {settings.program && (
+      <Card className="space-y-3">
+        <SectionTitle>{t('profile.programTitle')}</SectionTitle>
+        <label className="block">
+          <span className="text-sm font-bold">{t('profile.startDate')}</span>
+          <input
+            type="date"
+            value={settings.startDate}
+            onChange={(e) => {
+              if (e.target.value) onUpdateStartDate(e.target.value);
+            }}
+            className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none"
+          />
+          <span className="mt-1.5 block text-xs text-muted">
+            {t('profile.startDateHint')}
+          </span>
+        </label>
+      </Card>
+      )}
+
+      <h2 className="section-label pt-1">Reminders and gym</h2>
       <ReminderCard settings={settings} onUpdate={onUpdateProfile} />
 
       <Card className="space-y-3">
@@ -412,6 +588,7 @@ export const Profile: React.FC<ProfileProps> = ({
         onClose={() => setGymOpen(false)}
       />
 
+      <h2 className="section-label pt-1">You</h2>
       <Card className="space-y-4">
         <SectionTitle>{t('profile.youTitle')}</SectionTitle>
         <label className="block">
@@ -532,127 +709,12 @@ export const Profile: React.FC<ProfileProps> = ({
             </p>
           )}
           <p className="mt-2 text-[11px] leading-snug text-muted">
-            Tap a day to switch it between training and rest. To change how many workouts you have, open Workout, Explore, Build my plan.
+            Tap a day to switch it between training and rest. To change how many workouts you have, open Workout, Build your plan.
           </p>
         </div>
       </Card>
 
-      <Card className="space-y-3">
-        <SectionTitle>{t('profile.programTitle')}</SectionTitle>
-        <label className="block">
-          <span className="text-sm font-bold">{t('profile.startDate')}</span>
-          <input
-            type="date"
-            value={settings.startDate}
-            onChange={(e) => {
-              if (e.target.value) onUpdateStartDate(e.target.value);
-            }}
-            className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none"
-          />
-          <span className="mt-1.5 block text-xs text-muted">
-            {t('profile.startDateHint')}
-          </span>
-        </label>
-      </Card>
-
-      <Card className="space-y-3">
-        <SectionTitle>{t('profile.toneTitle')}</SectionTitle>
-        <p className="text-xs text-muted">{t('profile.toneHint')}</p>
-        <div className="grid grid-cols-2 gap-2">
-          {TONES.map((tone) => (
-            <button
-              key={tone}
-              type="button"
-              onClick={() => onUpdateProfile({ tone })}
-              className={`min-h-12 rounded-2xl border text-sm font-extrabold ${settings.tone === tone
-                ? 'border-accent bg-accent text-accent-ink'
-                : 'border-line bg-bg text-ink active:bg-elevated'
-                }`}
-            >
-              {tone === 'hype'
-                ? 'Hype'
-                : t(`profile.tone${tone.charAt(0).toUpperCase()}${tone.slice(1)}`)}
-            </button>
-          ))}
-        </div>
-        {settings.tone === 'spicy' && (
-          <p className="text-xs text-muted">{t('profile.toneSpicyNote')}</p>
-        )}
-        <div className="rounded-2xl border border-line bg-bg p-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold tracking-wider text-muted uppercase">
-              {t('profile.tonePreviewLabel')}
-            </span>
-            {settings.tone !== 'off' && (
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setPreviewSeed((n) => n + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-accent active:bg-elevated"
-                >
-                  <RefreshCw className="h-3 w-3" />
-                  {t('profile.tonePreviewRefresh')}
-                </button>
-                <SpeakButton clips={[messageClip(previewMessage)]} />
-              </div>
-            )}
-          </div>
-          {previewMessage ? (
-            <SpokenText
-              text={previewMessage}
-              autoPlay={previewSeed > 0}
-              force
-              className="mt-1.5 text-sm leading-relaxed font-bold text-accent"
-            />
-          ) : (
-            <p className="mt-1.5 text-sm leading-relaxed font-bold text-muted">
-              {t('profile.toneOffPreview')}
-            </p>
-          )}
-        </div>
-      </Card>
-
-      <Card className="space-y-3">
-        <SectionTitle>{t('profile.workoutTitle')}</SectionTitle>
-        <p className="text-sm font-bold">{t('profile.unitTitle')}</p>
-        <div className="grid grid-cols-2 gap-2">
-          {WEIGHT_UNITS.map((unit) => (
-            <button
-              key={unit}
-              type="button"
-              onClick={() => onUpdateProfile({ weightUnit: unit })}
-              className={`min-h-12 rounded-2xl border text-sm font-extrabold uppercase ${settings.weightUnit === unit
-                ? 'border-accent bg-accent text-accent-ink'
-                : 'border-line bg-bg text-ink active:bg-elevated'
-                }`}
-            >
-              {unit}
-            </button>
-          ))}
-        </div>
-        <p className="text-xs text-muted">{t('profile.unitHint')}</p>
-        <p className="pt-1 text-sm font-bold">{t('progress.restTimerTitle')}</p>
-        <div className="grid grid-cols-3 gap-2">
-          {REST_OPTIONS.map((sec) => {
-            const active = settings.restSeconds === sec;
-            return (
-              <button
-                key={sec}
-                type="button"
-                onClick={() => onUpdateRestSeconds(sec)}
-                className={`min-h-12 rounded-2xl border text-sm font-extrabold ${active
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-line bg-bg text-ink active:bg-elevated'
-                  }`}
-              >
-                {t('progress.secondsOption', { sec })}
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-xs text-muted">{t('profile.restHint')}</p>
-      </Card>
-
+      <h2 className="section-label pt-1">Data</h2>
       <ClipStorageCard />
 
       <Card className="space-y-3">

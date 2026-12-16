@@ -5,12 +5,20 @@ import { t } from './i18n';
 import { navigate, useRoute } from './router';
 import { FinishSummary } from './screens/FinishSummary';
 import { Analytics } from './screens/Analytics';
+import { getTheme, saveTheme, themeInfo } from './utils/theme';
+import { PaywallHost } from './components/PaywallSheet';
 import { ComingSoon } from './screens/ComingSoon';
 import { Home } from './screens/Home';
 import { Nutrition } from './screens/Nutrition';
 import { ProfileInput, Welcome } from './screens/Welcome';
 import { Profile } from './screens/Profile';
-import { Train, setTrainSegment } from './screens/Train';
+import { Train } from './screens/Train';
+import { RoutinesPage } from './screens/RoutinesPage';
+import { BuildPlan } from './screens/BuildPlan';
+import { Plan } from './screens/Plan';
+import { Exercises } from './screens/Exercises';
+import { PageHeader } from './components/ui/PageHeader';
+import { ExercisePickerModal } from './components/player/ExercisePickerModal';
 import { WorkoutPlayer } from './screens/WorkoutPlayer';
 import {
   generateId,
@@ -30,7 +38,6 @@ import {
   XPEvent,
 } from './types/fitness';
 import { levelFromXP } from './utils/level';
-import { generatePlan } from './utils/planGenerator';
 import { programFromRoutine, programToPlan } from './utils/program';
 import { AwardResult, awardForSession, backfillProgression } from './utils/progression';
 import { totalXP } from './utils/xp';
@@ -118,6 +125,18 @@ export function App() {
     }
   }, []);
 
+  // Without Pro, only the free theme and font are used (covers switching Pro off, or an old backup)
+  useEffect(() => {
+    if (!ready || settings.isPro) return;
+    const cur = getTheme();
+    const fixed = {
+      ...cur,
+      theme: themeInfo(cur.theme).pro ? ('solid' as const) : cur.theme,
+      font: cur.font === 'athletic' ? cur.font : ('athletic' as const),
+    };
+    if (fixed.theme !== cur.theme || fixed.font !== cur.font) saveTheme(fixed);
+  }, [ready, settings.isPro]);
+
   useEffect(() => {
     navigator.storage?.persist?.().catch(() => {});
     void runBackfill().then(refreshState);
@@ -156,6 +175,18 @@ export function App() {
     }
   }, [ready, settings.onboarded, path]);
 
+  // Pro: open on the page the person picked. Only on launch, and only from the plain Home address.
+  const startRedirected = useRef(false);
+  useEffect(() => {
+    if (!ready || startRedirected.current) return;
+    startRedirected.current = true;
+    if (settings.isPro && settings.onboarded && path === '/' && settings.startPage !== 'home') {
+      const target = { workout: '/train', analytics: '/analytics', profile: '/profile' } as const;
+      navigate(target[settings.startPage], { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
   const saveSettings = async (updated: UserSettings) => {
     setSettings(updated);
     try {
@@ -169,19 +200,11 @@ export function App() {
   const thisMondayISO = () => getWeekDates(new Date())[0].iso;
 
   const handleOnboardingComplete = async (profile: ProfileInput) => {
-    const routine = generatePlan({
-      goal: profile.goal,
-      daysPerWeek: profile.trainingDays,
-      unavailable: profile.unavailableExercises,
-      sex: profile.sex,
-      experience: profile.experience,
-    });
-    const program =
-      routine.days.length > 0 ? programFromRoutine(routine, profile.goal, profile.trainWeekdays) : null;
     await saveSettings({
       ...settings,
       ...profile,
-      program,
+      // No plan is made for you: you start a workout, build a routine or pick one
+      program: null,
       startDate: thisMondayISO(),
       onboarded: true,
     });
@@ -189,14 +212,34 @@ export function App() {
   };
 
   // "Use as my program" on a routine or a generated plan
-  const handleUseAsProgram = (routine: Routine) => {
+  const handleUseAsProgram = (routine: Routine, weekdays?: number[]) => {
+    const days = weekdays && weekdays.length === routine.days.length ? weekdays : settings.trainWeekdays;
     void saveSettings({
       ...settings,
-      program: programFromRoutine(routine, settings.goal, settings.trainWeekdays),
+      program: programFromRoutine(routine, settings.goal, days),
+      ...(days ? { trainWeekdays: days } : {}),
       startDate: thisMondayISO(),
     });
-    setTrainSegment('program');
-    navigate('/explore');
+    navigate('/plan');
+  };
+
+  const saveCustomRoutine = (routine: Routine) => {
+    const list = settings.customRoutines;
+    const exists = list.some((r) => r.id === routine.id);
+    void saveSettings({
+      ...settings,
+      customRoutines: exists ? list.map((r) => (r.id === routine.id ? routine : r)) : [routine, ...list],
+    });
+  };
+
+  // "Start empty workout": pick a first exercise, more can be added inside the player.
+  const [emptyPicker, setEmptyPicker] = useState(false);
+  const startEmpty = () => {
+    if (inProgressSession) {
+      openPlayer(inProgressSession);
+      return;
+    }
+    setEmptyPicker(true);
   };
 
   const handleResetAll = async () => {
@@ -313,7 +356,9 @@ export function App() {
     }
   };
 
-  const isTab = TAB_PATHS.includes(path) || path === '/discover' || path === '/music';
+  const isTab =
+    TAB_PATHS.includes(path) ||
+    ['/discover', '/music', '/routines', '/build', '/plan', '/exercises'].includes(path);
 
   if (!ready) {
     return <div className="min-h-dvh bg-bg" />;
@@ -377,17 +422,57 @@ export function App() {
                 achievements={achievements}
                 inProgressSession={inProgressSession}
                 onStartWorkout={handleStartWorkout}
+                onStartEmpty={startEmpty}
                 onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
               />
             )}
-            {path === '/explore' && (
+            {path === '/train' && (
               <Train
                 settings={settings}
-                onSelectExercise={setSelectedExercise}
+                sessions={sessions}
+                achievements={achievements}
+                onStartToday={() => void handleStartWorkout()}
+                onStartEmpty={startEmpty}
                 onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
                 onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
+              />
+            )}
+            {path === '/routines' && (
+              <RoutinesPage
+                settings={settings}
+                onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
                 onUseAsProgram={handleUseAsProgram}
               />
+            )}
+            {path === '/build' && (
+              <BuildPlan
+                settings={settings}
+                onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
+                onUseAsProgram={handleUseAsProgram}
+                onSaveRoutine={saveCustomRoutine}
+              />
+            )}
+            {path === '/plan' && (
+              <div className="space-y-4 px-4 pt-4 pb-10">
+                <PageHeader title="My plan" back="/train" />
+                <Plan
+                  settings={settings}
+                  onSelectExercise={setSelectedExercise}
+                  onUpdateProgram={(program) => void saveSettings({ ...settings, program })}
+                  onChangeProgram={() => navigate('/routines')}
+                  embedded
+                />
+              </div>
+            )}
+            {path === '/exercises' && (
+              <div className="space-y-4 px-4 pt-4 pb-10">
+                <PageHeader title="Exercises" back="/train" />
+                <Exercises
+                  onSelectExercise={setSelectedExercise}
+                  unavailable={settings.unavailableExercises}
+                  embedded
+                />
+              </div>
             )}
             {path === '/analytics' && (
               <Analytics
@@ -430,9 +515,25 @@ export function App() {
         </>
       )}
 
+      <ExercisePickerModal
+        open={emptyPicker}
+        mode="add"
+        onClose={() => setEmptyPicker(false)}
+        onPick={(exercise) => {
+          setEmptyPicker(false);
+          void beginSession('empty', [{ exerciseId: exercise.id, sets: 3, reps: '8-12' }], {
+            title: 'Workout',
+            deload: false,
+          });
+        }}
+      />
       <ExerciseDetailSheet
         exercise={selectedExercise}
         onClose={() => setSelectedExercise(null)}
+      />
+      <PaywallHost
+        isPro={settings.isPro}
+        onSetPro={(isPro) => void saveSettings({ ...settings, isPro })}
       />
     </div>
   );

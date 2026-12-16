@@ -62,7 +62,7 @@ export function buildShareData(session: WorkoutSession, unit: WeightUnit): Share
     duration: formatDurationMinutes(session.startedAt, session.finishedAt),
     lines,
     more: skipped,
-    accent: readColor('--color-accent', '#c6ff3d'),
+    accent: readColor('--color-accent', '#f2994a'),
     accentInk: readColor('--color-accent-ink', '#0a0a0b'),
   };
 }

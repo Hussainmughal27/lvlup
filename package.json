@@ -12,6 +12,10 @@
     "audio": "node scripts/generate-audio.mjs"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "idb": "^8.0.4",
     "lucide-react": "^1.84.0",

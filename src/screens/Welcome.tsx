@@ -6,7 +6,8 @@ import { Button } from '../components/ui/Button';
 import { t } from '../i18n';
 import { Experience, Goal, Sex, UserSettings } from '../types/fitness';
 import { GYM_PRESETS, unavailableFor } from '../utils/gym';
-import { generatePlan, goalHint, goalLabel } from '../utils/planGenerator';
+import { goalHint, goalLabel } from '../utils/planGenerator';
+import { dailyTargets } from '../utils/nutrition';
 import { bmi, bmiLabel, cleanName, LIMITS, OPTIONAL_LIMITS, parseBounded } from '../utils/profile';
 import { defaultWeekdays } from '../utils/program';
 import { WeekdayPicker } from '../components/WeekdayPicker';
@@ -107,11 +108,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
   };
 
   const unavailable = unavailableFor(GYM_PRESETS.find((p) => p.id === gym)?.has ?? []);
-  // Shown on the last step so the person sees what they are getting before they start
-  const preview =
-    step === FINAL_STEP
-      ? generatePlan({ goal, daysPerWeek: days, unavailable, sex, experience })
-      : null;
+  // Shown on the last step: a starting calorie target from what they told us
+  const targets = dailyTargets({ sex, ageYears: ageNum, heightCm: heightNum, weightKg: weightNum, goal, trainingDays: days });
 
   const finish = () =>
     onComplete({
@@ -188,23 +186,27 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           <p className="mt-3 text-base leading-relaxed text-muted">
             {t('welcome.finalBody')}
           </p>
-          {preview && (
-            <div className="mt-5 space-y-2 rounded-2xl border border-line bg-surface p-4">
-              <p className="text-xs font-bold tracking-wider text-muted uppercase">Your plan</p>
-              <p className="text-lg font-black">{preview.name}</p>
-              <p className="text-xs font-semibold text-muted">
-                {goalLabel(goal, sex)} · {preview.days.length} workouts a week · {experience}
-              </p>
-              <ul className="space-y-1 pt-1">
-                {preview.days.map((d) => (
-                  <li key={d.name} className="flex justify-between gap-3 text-sm">
-                    <span className="truncate font-semibold">{d.name}</span>
-                    <span className="shrink-0 font-mono text-xs text-muted">{d.exercises.length} exercises</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div className="soft-glass mt-6 rounded-2xl border p-4">
+            <p className="text-xs font-bold tracking-wider text-muted uppercase">{goalLabel(goal, sex)}</p>
+            {targets ? (
+              <div className="mt-3 grid grid-cols-3 divide-x divide-line text-center">
+                <div>
+                  <p className="num-lg">{targets.kcal}</p>
+                  <p className="caption mt-1">kcal a day</p>
+                </div>
+                <div>
+                  <p className="num-lg">{targets.proteinG} g</p>
+                  <p className="caption mt-1">protein</p>
+                </div>
+                <div>
+                  <p className="num-lg">{days}</p>
+                  <p className="caption mt-1">days a week</p>
+                </div>
+              </div>
+            ) : (
+              <p className="mt-2 text-sm font-semibold">{days} days a week</p>
+            )}
+          </div>
         </div>
         <Button size="lg" full onClick={finish}>
           {t('welcome.letsGo')}
@@ -383,7 +385,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
         {step === 5 && (
           <>
             <h1 className="text-3xl font-black">Your training</h1>
-            <p className="mt-2 text-sm text-muted">This sets how hard the plan starts and how many days it has.</p>
+            <p className="mt-2 text-sm text-muted">This sets how many days a week you plan to train.</p>
             <div className="mt-6 space-y-2.5">
               {EXPERIENCE_OPTIONS.map((o) => (
                 <button
@@ -428,7 +430,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           <>
             <h1 className="text-3xl font-black">Where do you train?</h1>
             <p className="mt-2 text-sm text-muted">
-              Your plan only uses what you have. You can switch single machines on or off later in Profile.
+              Routines only use what you have. You can switch single machines on or off later in Profile.
             </p>
             <div className="mt-6 space-y-2.5">
               {GYM_PRESETS.map((p) => (

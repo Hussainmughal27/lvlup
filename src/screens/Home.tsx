@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle2, ChevronRight, Dumbbell, Flame as FlameIcon, HeartPulse, Moon, Star } from 'lucide-react';
+import { Award, CheckCircle2, ChevronRight, Dumbbell, Flame as FlameIcon, HeartPulse, Moon, Music2, Star } from 'lucide-react';
 import { WorkoutPickerSheet } from '../components/WorkoutPickerSheet';
 import { Button } from '../components/ui/Button';
 import { PillButton } from '../components/ui/PillButton';
@@ -18,6 +18,10 @@ import { dayTotals } from '../utils/nutrition';
 import { getLocalDateISO } from '../storage';
 import { computeStreak, flameTier } from '../utils/streak';
 import { t } from '../i18n';
+import { weekTemplate } from '../utils/schedule';
+import { ROUTINES, routineCover, routineIsFree } from '../utils/routines';
+import { openPaywall } from '../utils/paywall';
+import { ProBadge } from '../components/PaywallSheet';
 import { AchievementState, UserSettings, WorkoutSession } from '../types/fitness';
 import {
   computeSessionVolumeKg,
@@ -41,6 +45,7 @@ interface HomeProps {
   achievements: AchievementState[];
   inProgressSession?: WorkoutSession;
   onStartWorkout: (sessionKey?: string) => void;
+  onStartEmpty: () => void;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
 }
 
@@ -53,8 +58,6 @@ const PHOTO_TOKENS = {
   '--color-surface': '#131316',
   '--color-elevated': '#1b1b20',
   '--color-line': '#3a3a43',
-  '--color-accent': '#c6ff3d',
-  '--color-accent-ink': '#0a0a0b',
 } as React.CSSProperties;
 
 /** The big card at the top of Home: the photo with today's workout over a dark fade. No glass here. */
@@ -110,6 +113,7 @@ export const Home: React.FC<HomeProps> = ({
   achievements,
   inProgressSession,
   onStartWorkout,
+  onStartEmpty,
   onUpdateSettings,
 }) => {
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -125,11 +129,13 @@ export const Home: React.FC<HomeProps> = ({
   });
 
   const streakToday = getLocalDateISO();
+  const hasPlan = settings.program !== null;
+  const template = weekTemplate(settings);
   const streak = computeStreak({
     startDate: settings.startDate,
     sessions,
     sickDays: settings.sickDays,
-    template: PLAN.week_template,
+    template,
   });
   let sickInRow = 1; // today plus the sick days right before it
   for (let i = 1; i <= 30; i += 1) {
@@ -150,7 +156,7 @@ export const Home: React.FC<HomeProps> = ({
     now
   );
   const deload = isDeloadWeek(weekNumber);
-  const todaySessionKey = PLAN.week_template[getTodayWeekdayKey(now)];
+  const todaySessionKey = hasPlan ? PLAN.week_template[getTodayWeekdayKey(now)] : 'rest';
   const isRestDay = todaySessionKey === 'rest';
   const planned = isRestDay ? [] : getSessionPlan(todaySessionKey, weekNumber);
   const totalSets = planned.reduce((acc, item) => acc + item.sets, 0);
@@ -169,7 +175,8 @@ export const Home: React.FC<HomeProps> = ({
   const yesterdayISO = getLocalDateISO(yesterday);
   const missedYesterday =
     !isPreStart &&
-    PLAN.week_template[getTodayWeekdayKey(yesterday)] !== 'rest' &&
+    completed.length > 0 &&
+    template[getTodayWeekdayKey(yesterday)] !== 'rest' &&
     yesterdayISO >= settings.startDate &&
     !doneDates.has(yesterdayISO) &&
     !settings.sickDays.includes(yesterdayISO);
@@ -194,7 +201,7 @@ export const Home: React.FC<HomeProps> = ({
       ? 'done'
       : settings.sickDays.includes(d.iso)
         ? 'sick'
-        : PLAN.week_template[d.key] === 'rest'
+        : template[d.key] === 'rest'
           ? 'rest'
           : d.iso === todayISO
             ? 'today'
@@ -284,6 +291,23 @@ export const Home: React.FC<HomeProps> = ({
           </div>
           <PillButton onClick={() => onStartWorkout()}>Resume workout</PillButton>
         </Hero>
+      ) : !hasPlan && !completedToday ? (
+        <Hero photo={heroPhoto} focus={heroFocus}>
+          <div>
+            <SectionTitle>Today</SectionTitle>
+            <h2 className="title mt-1">Ready to train?</h2>
+          </div>
+          <div className="space-y-2">
+            <PillButton onClick={onStartEmpty}>Start workout</PillButton>
+            <button
+              type="button"
+              onClick={() => navigate('/routines')}
+              className="mx-auto block min-h-10 text-sm font-semibold text-white/70 underline-offset-4 active:text-white"
+            >
+              Pick a routine
+            </button>
+          </div>
+        </Hero>
       ) : isRestDay && !completedToday ? (
         <Hero photo={heroPhoto} focus={heroFocus}>
           <div className="flex items-center gap-3">
@@ -367,6 +391,40 @@ export const Home: React.FC<HomeProps> = ({
       )}
 
 
+      {/* Routines for you: the free ones, with their photos */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="heading">Routines for you</h2>
+          <button
+            type="button"
+            onClick={() => navigate('/routines')}
+            className="flex min-h-9 items-center gap-0.5 text-sm font-semibold text-accent"
+          >
+            See all
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+          {ROUTINES.filter((r) => routineIsFree(r.id)).map((r) => {
+            const cover = routineCover(r);
+            return (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => navigate('/routines')}
+                className="glass-photo relative h-36 w-[132px] shrink-0 overflow-hidden rounded-2xl text-left active:scale-[0.98]"
+              >
+                {cover && <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/25" />
+                <span className="absolute inset-x-0 bottom-0 block p-3 font-display text-base leading-[1.05] font-extrabold tracking-wide text-white uppercase">
+                  {r.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Your stats */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
@@ -392,6 +450,27 @@ export const Home: React.FC<HomeProps> = ({
           />
         </div>
       </section>
+
+      <button
+        type="button"
+        onClick={() => navigate('/music')}
+        className="soft-glass flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 text-left active:scale-[0.99]"
+      >
+        <Music2 className="h-5 w-5 shrink-0 text-accent" />
+        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">Workout music</span>
+        <span className="text-xs font-semibold text-muted">Soon</span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
+      </button>
+
+      {!settings.isPro && (
+        <button
+          type="button"
+          onClick={() => openPaywall('ATROVA Pro')}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line text-sm font-semibold text-muted active:bg-elevated"
+        >
+          <ProBadge /> Themes, fonts, plans and more
+        </button>
+      )}
 
       <StreakSheet
         open={streakOpen}

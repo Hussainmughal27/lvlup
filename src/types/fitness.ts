@@ -61,6 +61,7 @@ export interface TrainingPlan {
   days: Record<string, PlannedExercise[]>;
 }
 
+export type StartPage = 'home' | 'workout' | 'analytics' | 'profile';
 export type Tone = 'clean' | 'spicy' | 'hype' | 'off';
 export type WeightUnit = 'kg' | 'lbs';
 
@@ -151,6 +152,10 @@ export interface UserSettings {
   mealLog: Record<string, Meal[]>;
   // Times to be reminded to eat. They go to the calendar as a file, since a web app cannot ring when closed.
   mealReminders: MealReminder[];
+  // Pro. There is no billing yet: this flag is switched on from Settings for testing.
+  isPro: boolean;
+  // Page the app opens on (Pro). Free always opens on Home.
+  startPage: StartPage;
 }
 
 export interface SetLog {

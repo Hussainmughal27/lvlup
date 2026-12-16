@@ -1,38 +1,66 @@
 export type ThemeMode = 'dark' | 'light';
-export type ThemeAccent = 'lime' | 'green' | 'blue' | 'red' | 'mono';
-export type ThemeSurface = 'matte' | 'liquid' | 'solid';
-export type WallpaperPreset = 'aurora' | 'ember' | 'ocean' | 'forest' | 'dusk' | 'graphite';
-export type WallpaperChoice = 'none' | 'custom' | WallpaperPreset;
+export type ThemeId = 'solid' | 'matte' | 'liquid' | 'pink' | 'blue' | 'star' | 'silver';
+export type FontId = 'athletic' | 'modern' | 'friendly';
+type Surface = 'solid' | 'matte' | 'liquid';
+type Accent = 'amber' | 'pink' | 'blue' | 'gold' | 'silver';
 
 export interface ThemeChoice {
   mode: ThemeMode;
-  accent: ThemeAccent;
-  wallpaper: WallpaperChoice;
-  surface: ThemeSurface;
+  theme: ThemeId;
+  font: FontId;
 }
 
-const KEY = 'lvlup-theme';
-export const DEFAULT_THEME: ThemeChoice = {
-  mode: 'dark',
-  accent: 'lime',
-  wallpaper: 'none',
-  surface: 'matte',
-};
+export interface ThemeInfo {
+  id: ThemeId;
+  label: string;
+  hint: string;
+  /** Three colours shown as dots in the picker */
+  dots: string[];
+  /** Solid is free, every other theme is Pro */
+  pro: boolean;
+  surface: Surface;
+  accent: Accent;
+}
 
-export const ACCENT_IDS: ThemeAccent[] = ['lime', 'green', 'blue', 'red', 'mono'];
-export const PRESET_IDS: WallpaperPreset[] = ['aurora', 'ember', 'ocean', 'forest', 'dusk', 'graphite'];
+/** To add a theme: add a row here and its colours in src/index.css (data-accent / data-surface). */
+export const THEMES: ThemeInfo[] = [
+  { id: 'solid', label: 'Solid', hint: 'Flat and simple', dots: ['#0b0b0d', '#1c1c21', '#f2994a'], pro: false, surface: 'solid', accent: 'amber' },
+  { id: 'matte', label: 'Matte', hint: 'Frosted glass', dots: ['#1c2026', '#5668dc', '#f2994a'], pro: true, surface: 'matte', accent: 'amber' },
+  { id: 'liquid', label: 'Liquid', hint: 'Bright glass, floating bar', dots: ['#2f8f83', '#7c3aed', '#ffffff'], pro: true, surface: 'liquid', accent: 'amber' },
+  { id: 'pink', label: 'Pink', hint: 'Rose glass', dots: ['#2a1022', '#f472b6', '#c084fc'], pro: true, surface: 'matte', accent: 'pink' },
+  { id: 'blue', label: 'Blue', hint: 'Deep blue glass', dots: ['#0a1630', '#5b9dff', '#22d3ee'], pro: true, surface: 'matte', accent: 'blue' },
+  { id: 'star', label: 'Star', hint: 'Night sky', dots: ['#0b1026', '#f5c451', '#ffffff'], pro: true, surface: 'matte', accent: 'gold' },
+  { id: 'silver', label: 'Silver', hint: 'Steel and chrome', dots: ['#1a1d23', '#c9ced8', '#8a93a6'], pro: true, surface: 'matte', accent: 'silver' },
+];
+
+export interface FontInfo {
+  id: FontId;
+  label: string;
+  hint: string;
+  sample: string;
+  pro: boolean;
+}
+
+export const FONTS: FontInfo[] = [
+  { id: 'athletic', label: 'Athletic', hint: 'Barlow Condensed', sample: 'Barlow Condensed', pro: false },
+  { id: 'modern', label: 'Modern', hint: 'Space Grotesk', sample: 'Space Grotesk', pro: true },
+  { id: 'friendly', label: 'Friendly', hint: 'Poppins', sample: 'Poppins', pro: true },
+];
+
+const KEY = 'lvlup-theme';
+export const DEFAULT_THEME: ThemeChoice = { mode: 'dark', theme: 'solid', font: 'athletic' };
+
+export function themeInfo(id: ThemeId): ThemeInfo {
+  return THEMES.find((t) => t.id === id) ?? THEMES[0];
+}
 
 export function getTheme(): ThemeChoice {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || '{}') as Partial<ThemeChoice>;
     return {
       mode: raw.mode === 'light' ? 'light' : 'dark',
-      accent: ACCENT_IDS.includes(raw.accent as ThemeAccent) ? (raw.accent as ThemeAccent) : 'lime',
-      wallpaper:
-        raw.wallpaper === 'custom' || PRESET_IDS.includes(raw.wallpaper as WallpaperPreset)
-          ? (raw.wallpaper as WallpaperChoice)
-          : 'none',
-      surface: raw.surface === 'liquid' || raw.surface === 'solid' ? raw.surface : 'matte',
+      theme: THEMES.some((t) => t.id === raw.theme) ? (raw.theme as ThemeId) : 'solid',
+      font: FONTS.some((f) => f.id === raw.font) ? (raw.font as FontId) : 'athletic',
     };
   } catch {
     return DEFAULT_THEME;
@@ -40,23 +68,23 @@ export function getTheme(): ThemeChoice {
 }
 
 /** Puts the theme on <html> (CSS reads the data attributes). */
-export function applyTheme(theme: ThemeChoice): void {
+export function applyTheme(choice: ThemeChoice): void {
+  const info = themeInfo(choice.theme);
   const root = document.documentElement;
-  root.setAttribute('data-theme', theme.mode);
-  root.setAttribute('data-accent', theme.accent);
-  root.setAttribute('data-wallpaper', theme.wallpaper);
-  root.setAttribute('data-surface', theme.surface);
-  const dark = theme.accent === 'mono' ? '#000000' : '#0A0A0B';
-  const light = theme.accent === 'mono' ? '#F3F3F3' : '#F4F5F8';
+  root.setAttribute('data-theme', choice.mode);
+  root.setAttribute('data-accent', info.accent);
+  root.setAttribute('data-surface', info.surface);
+  root.setAttribute('data-look', info.id);
+  root.setAttribute('data-font', choice.font);
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme.mode === 'light' ? light : dark);
+    ?.setAttribute('content', choice.mode === 'light' ? '#F4F5F8' : '#0A0A0B');
 }
 
-export function saveTheme(theme: ThemeChoice): void {
-  applyTheme(theme);
+export function saveTheme(choice: ThemeChoice): void {
+  applyTheme(choice);
   try {
-    localStorage.setItem(KEY, JSON.stringify(theme));
+    localStorage.setItem(KEY, JSON.stringify(choice));
   } catch {
     // private mode: the theme still applies for this visit
   }
