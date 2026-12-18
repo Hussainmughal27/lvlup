@@ -40,16 +40,13 @@ export const SoonTabs: React.FC<{ active?: SoonTab | null }> = ({ active = null 
   </nav>
 );
 
-/** Top of Home: Discover and Music with the streak and level at the right, then the big ATROVA mark. */
+/** Top of Home: the ATROVA mark and name, with the streak and level at the right. */
 export const BrandHeader: React.FC<{ right?: React.ReactNode }> = ({ right }) => (
-  <div>
-    <div className="flex items-center justify-between gap-3">
-      <SoonTabs />
-      <div className="flex items-center gap-4">{right}</div>
+  <div className="flex items-center justify-between gap-3">
+    <div className="flex min-w-0 items-center gap-2.5 text-ink">
+      <AtrovaMark className="h-9 w-10 shrink-0" />
+      <span className="font-display text-[30px] leading-none font-extrabold tracking-[0.14em]">{APP_CONFIG.name}</span>
     </div>
-    <div className="mt-1 flex items-center gap-3 text-ink">
-      <AtrovaMark className="h-11 w-12" />
-      <span className="font-display text-[40px] leading-none font-extrabold tracking-[0.14em]">{APP_CONFIG.name}</span>
-    </div>
+    <div className="flex items-center gap-4">{right}</div>
   </div>
 );

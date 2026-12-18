@@ -654,3 +654,12 @@ h1, h2 { letter-spacing: -0.02em; }
 .sand-top { animation: sand-top 9s linear infinite alternate; }
 .sand-bottom { animation: sand-bottom 9s linear infinite alternate; }
 .sand-stream { animation: sand-stream 0.7s linear infinite; }
+
+/* Music: the little bars next to the playing song */
+@keyframes music-bar {
+  from { height: 25%; }
+  to { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*='music-bar'] { animation: none !important; }
+}

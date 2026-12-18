@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle2, ChevronRight, Dumbbell, Flame as FlameIcon, HeartPulse, Moon, Music2, Star } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Award, ChevronRight, Compass, Dumbbell, Flame as FlameIcon, HeartPulse, Music2, Play, Star } from 'lucide-react';
 import { WorkoutPickerSheet } from '../components/WorkoutPickerSheet';
-import { Button } from '../components/ui/Button';
-import { PillButton } from '../components/ui/PillButton';
 import { BrandHeader } from '../components/BrandHeader';
 import { AchievementsSheet } from '../components/AchievementsSheet';
 import { SickSheet } from '../components/SickSheet';
 import { StreakSheet, DayState } from '../components/StreakSheet';
 import { Flame } from '../components/Flame';
-import { sessionName } from '../utils/sessionName';
 import { LevelInfo } from '../utils/level';
-import { SectionTitle } from '../components/ui/Card';
-import { AtrovaMark } from '../components/ui/Icons';
-import { assetUrl } from '../utils/assetUrl';
 import { navigate } from '../router';
 import { dayTotals } from '../utils/nutrition';
 import { getLocalDateISO } from '../storage';
@@ -21,21 +16,14 @@ import { t } from '../i18n';
 import { weekTemplate } from '../utils/schedule';
 import { ROUTINES, routineCover, routineIsFree } from '../utils/routines';
 import { openPaywall } from '../utils/paywall';
+import { currentSong, usePlayer } from '../utils/musicPlayer';
 import { ProBadge } from '../components/PaywallSheet';
 import { AchievementState, UserSettings, WorkoutSession } from '../types/fitness';
 import {
-  computeSessionVolumeKg,
-  countDoneSets,
-  estimateSessionMinutes,
-  formatDurationMinutes,
-  formatVolume,
   getProgramProgress,
-  getSessionPlan,
-  isDeloadWeek,
   getTodayWeekdayKey,
   getWeekDates,
   PLAN,
-  sessionLabel,
 } from '../utils/planHelpers';
 
 interface HomeProps {
@@ -49,42 +37,28 @@ interface HomeProps {
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
 }
 
-// Over the photo the card is always dark, so it uses the dark colours even in the light theme.
-const PHOTO_TOKENS = {
-  color: '#f5f5f3',
-  '--color-ink': '#f5f5f3',
-  '--color-muted': '#c4c4cc',
-  '--color-bg': '#0a0a0b',
-  '--color-surface': '#131316',
-  '--color-elevated': '#1b1b20',
-  '--color-line': '#3a3a43',
-} as React.CSSProperties;
-
-/** The big card at the top of Home: the photo with today's workout over a dark fade. No glass here. */
-const Hero: React.FC<{ children: React.ReactNode; photo?: string; focus?: string }> = ({ children, photo, focus = '70% 30%' }) => (
-  <section className="glass-photo flex min-h-[350px] flex-col justify-end">
-    {photo ? (
-      <img
-        src={photo}
-        alt=""
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: focus }}
-      />
-    ) : (
-      <>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(80% 60% at 70% 20%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 70%)' }}
-        />
-        <AtrovaMark className="pointer-events-none absolute top-10 left-1/2 h-40 w-44 -translate-x-1/2 text-white/10" />
-      </>
-    )}
-    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
-    <div className="relative z-10 space-y-4 p-5" style={PHOTO_TOKENS}>
-      {children}
-    </div>
-  </section>
+/** A square-ish shortcut at the top of Home. */
+const Widget: React.FC<{
+  Icon: React.FC<{ className?: string; strokeWidth?: number }>;
+  title: string;
+  sub: string;
+  live?: boolean;
+  onClick: () => void;
+}> = ({ Icon, title, sub, live, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="soft-glass flex min-h-[104px] flex-col justify-between rounded-2xl border p-4 text-left active:scale-[0.97]"
+  >
+    <span className="flex items-center justify-between">
+      <Icon className="h-6 w-6 text-accent" strokeWidth={2.2} />
+      {live && <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-accent" />}
+    </span>
+    <span className="min-w-0">
+      <span className="block font-display text-xl leading-none font-extrabold tracking-wide uppercase">{title}</span>
+      <span className="mt-1.5 block truncate text-xs text-muted">{sub}</span>
+    </span>
+  </button>
 );
 
 /** One number in "Your stats": a small icon, the value, a caption. */
@@ -116,6 +90,8 @@ export const Home: React.FC<HomeProps> = ({
   onStartEmpty,
   onUpdateSettings,
 }) => {
+  const player = usePlayer();
+  const nowSong = currentSong(player);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sickOpen, setSickOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
@@ -155,14 +131,8 @@ export const Home: React.FC<HomeProps> = ({
     settings.startDate,
     now
   );
-  const deload = isDeloadWeek(weekNumber);
   const todaySessionKey = hasPlan ? PLAN.week_template[getTodayWeekdayKey(now)] : 'rest';
   const isRestDay = todaySessionKey === 'rest';
-  const planned = isRestDay ? [] : getSessionPlan(todaySessionKey, weekNumber);
-  const totalSets = planned.reduce((acc, item) => acc + item.sets, 0);
-  const minutes = isRestDay
-    ? 0
-    : estimateSessionMinutes(todaySessionKey, settings.restSeconds, weekNumber);
 
   const week = getWeekDates(now);
   const todayISO = week.find((d) => d.date.toDateString() === now.toDateString())?.iso;
@@ -209,26 +179,18 @@ export const Home: React.FC<HomeProps> = ({
               ? 'missed'
               : 'upcoming',
   }));
-  const todayLabel = isPreStart ? t('home.todayLabel') : `${t('home.todayLabel')} · Week ${weekNumber}`;
   const completedToday = completed.find((s) => s.date === todayISO);
-  const inProgressCounts = inProgressSession
-    ? countDoneSets(inProgressSession)
-    : null;
-  const progressPct = inProgressCounts
-    ? Math.round((inProgressCounts.done / Math.max(1, inProgressCounts.total)) * 100)
-    : 0;
 
-  // The photo hero is a man training. Everyone else gets the Atrova artwork until there is imagery for them.
-  const heroPhoto =
-    settings.sex === 'male'
-      ? assetUrl('images/hero-row.webp')
-      : settings.sex === 'female'
-        ? assetUrl('images/hero-squat.webp')
-        : undefined;
-  const heroFocus = settings.sex === 'female' ? '78% 35%' : '70% 30%';
+  // The bottom-right shortcut: resume, today's plan, a quick pick on a rest day, or an empty workout
+  const startShortcut = () => {
+    if (inProgressSession) onStartWorkout();
+    else if (hasPlan && !isRestDay && !completedToday) onStartWorkout();
+    else if (hasPlan) setPickerOpen(true);
+    else onStartEmpty();
+  };
   const eatenToday = dayTotals(settings.mealLog[getLocalDateISO(now)] ?? []).kcal;
   return (
-    <div className="space-y-4 px-4 pt-4 pb-28">
+    <div className="space-y-5 px-4 pt-4 pb-40">
       {/* Discover / Music, streak and level on top; ATROVA under them */}
       <BrandHeader
         right={
@@ -255,6 +217,18 @@ export const Home: React.FC<HomeProps> = ({
         }
       />
 
+      {/* Discover and Music */}
+      <div className="grid grid-cols-2 gap-3">
+        <Widget Icon={Compass} title="Discover" sub="Guides and ideas" onClick={() => navigate('/discover')} />
+        <Widget
+          Icon={Music2}
+          title="Music"
+          sub={nowSong ? nowSong.name : 'Your songs, Spotify'}
+          live={player.playing}
+          onClick={() => navigate('/music')}
+        />
+      </div>
+
       {showSickPrompt && !inProgressSession && (
         <div className="soft-glass flex items-center gap-3 rounded-2xl border px-4 py-3">
           <HeartPulse className="h-5 w-5 shrink-0 text-muted" />
@@ -267,129 +241,6 @@ export const Home: React.FC<HomeProps> = ({
           </button>
         </div>
       )}
-
-      {/* Today hero */}
-      {inProgressSession && inProgressCounts ? (
-        <Hero photo={heroPhoto} focus={heroFocus}>
-          <div>
-            <SectionTitle>{todayLabel}</SectionTitle>
-            <h2 className="title mt-1">
-              {sessionName(inProgressSession)}
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              {t('home.setsProgress', {
-                done: inProgressCounts.done,
-                total: inProgressCounts.total,
-              })}
-            </p>
-          </div>
-          <div className="h-2 overflow-hidden rounded-full bg-bg">
-            <div
-              className="h-full rounded-full bg-accent transition-all duration-500"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-          <PillButton onClick={() => onStartWorkout()}>Resume workout</PillButton>
-        </Hero>
-      ) : !hasPlan && !completedToday ? (
-        <Hero photo={heroPhoto} focus={heroFocus}>
-          <div>
-            <SectionTitle>Today</SectionTitle>
-            <h2 className="title mt-1">Ready to train?</h2>
-          </div>
-          <div className="space-y-2">
-            <PillButton onClick={onStartEmpty}>Start workout</PillButton>
-            <button
-              type="button"
-              onClick={() => navigate('/routines')}
-              className="mx-auto block min-h-10 text-sm font-semibold text-white/70 underline-offset-4 active:text-white"
-            >
-              Pick a routine
-            </button>
-          </div>
-        </Hero>
-      ) : isRestDay && !completedToday ? (
-        <Hero photo={heroPhoto} focus={heroFocus}>
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-elevated text-ink">
-              <Moon className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 className="text-xl font-black">{t('home.restTitle')}</h2>
-              <p className="text-sm text-muted">{t('home.restBody')}</p>
-            </div>
-          </div>
-          <Button variant="secondary" full onClick={() => setPickerOpen(true)}>
-            {t('home.trainAnyway')}
-          </Button>
-        </Hero>
-      ) : completedToday ? (
-        <Hero photo={heroPhoto} focus={heroFocus}>
-          <div className="anim-pop flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-accent" />
-            <h2 className="text-lg font-black">{t('home.completeTitle')}</h2>
-          </div>
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl bg-bg p-2.5">
-              <p className="text-[11px] text-muted">{t('home.statSets')}</p>
-              <p className="mt-0.5 font-mono text-sm font-extrabold">
-                {countDoneSets(completedToday).done}
-              </p>
-            </div>
-            <div className="rounded-2xl bg-bg p-2.5">
-              <p className="text-[11px] text-muted">{t('home.statVolume')}</p>
-              <p className="mt-0.5 font-mono text-sm font-extrabold text-accent">
-                {formatVolume(computeSessionVolumeKg(completedToday), settings.weightUnit)}
-              </p>
-            </div>
-            <div className="rounded-2xl bg-bg p-2.5">
-              <p className="text-[11px] text-muted">{t('summary.duration')}</p>
-              <p className="mt-0.5 font-mono text-sm font-extrabold">
-                {formatDurationMinutes(
-                  completedToday.startedAt,
-                  completedToday.finishedAt
-                )}
-              </p>
-            </div>
-          </div>
-          <Button variant="secondary" full onClick={() => setPickerOpen(true)}>
-            {t('home.startAnother')}
-          </Button>
-        </Hero>
-      ) : (
-        <Hero photo={heroPhoto} focus={heroFocus}>
-          <div>
-            <SectionTitle>{todayLabel}</SectionTitle>
-            <h2 className="title mt-1">
-              {sessionLabel(todaySessionKey)}
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              {t('home.meta', {
-                exercises: planned.length,
-                sets: totalSets,
-                minutes,
-              })}
-            </p>
-            {deload && (
-              <p className="caption mt-1 font-semibold">
-                {t('home.deloadNote')}
-              </p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <PillButton onClick={() => onStartWorkout()}>Start Today</PillButton>
-            <button
-              type="button"
-              onClick={() => setPickerOpen(true)}
-              className="mx-auto block min-h-10 text-sm font-semibold text-white/70 underline-offset-4 active:text-white"
-            >
-              {t('home.chooseAnother')}
-            </button>
-          </div>
-        </Hero>
-      )}
-
 
       {/* Routines for you: the free ones, with their photos */}
       <section className="space-y-3">
@@ -451,17 +302,6 @@ export const Home: React.FC<HomeProps> = ({
         </div>
       </section>
 
-      <button
-        type="button"
-        onClick={() => navigate('/music')}
-        className="soft-glass flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 text-left active:scale-[0.99]"
-      >
-        <Music2 className="h-5 w-5 shrink-0 text-accent" />
-        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">Workout music</span>
-        <span className="text-xs font-semibold text-muted">Soon</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
-      </button>
-
       {!settings.isPro && (
         <button
           type="button"
@@ -470,6 +310,21 @@ export const Home: React.FC<HomeProps> = ({
         >
           <ProBadge /> Themes, fonts, plans and more
         </button>
+      )}
+
+      {createPortal(
+        <div className="pointer-events-none fixed bottom-0 left-1/2 z-20 w-full max-w-[480px] -translate-x-1/2">
+          <button
+            type="button"
+            onClick={startShortcut}
+            className="pointer-events-auto absolute right-4 flex h-14 items-center gap-2 rounded-full bg-accent pr-6 pl-5 text-[15px] font-extrabold text-accent-ink shadow-[0_8px_24px_rgb(0_0_0/0.35)] active:scale-95"
+            style={{ bottom: 'calc(env(safe-area-inset-bottom) + 88px)', transition: 'transform 0.15s' }}
+          >
+            <Play className="h-5 w-5" fill="currentColor" />
+            {inProgressSession ? 'Resume' : 'Start workout'}
+          </button>
+        </div>,
+        document.body,
       )}
 
       <StreakSheet

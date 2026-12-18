@@ -13,6 +13,7 @@ import { Nutrition } from './screens/Nutrition';
 import { ProfileInput, Welcome } from './screens/Welcome';
 import { Profile } from './screens/Profile';
 import { Train } from './screens/Train';
+import { Music } from './screens/Music';
 import { RoutinesPage } from './screens/RoutinesPage';
 import { BuildPlan } from './screens/BuildPlan';
 import { Plan } from './screens/Plan';
@@ -484,7 +485,7 @@ export function App() {
               />
             )}
             {path === '/discover' && <ComingSoon tab="discover" />}
-            {path === '/music' && <ComingSoon tab="music" />}
+            {path === '/music' && <Music />}
             {path === '/nutrition' && (
               <Nutrition
                 settings={settings}

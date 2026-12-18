@@ -8,6 +8,7 @@ import { AchievementsSheet } from '../components/AchievementsSheet';
 import { Flame } from '../components/Flame';
 import { computeStreak, flameTier } from '../utils/streak';
 import { weekTemplate } from '../utils/schedule';
+import { photoForSession, trainPhoto } from '../utils/routines';
 import { openPaywall } from '../utils/paywall';
 import { getExerciseById, getProgramProgress, getSessionPlan, getTodayWeekdayKey, EXERCISES, PLAN, sessionLabel } from '../utils/planHelpers';
 import { navigate } from '../router';
@@ -103,20 +104,22 @@ export const Train: React.FC<TrainProps> = ({
         </div>
       </div>
 
-      {/* Start */}
-      <section className="soft-glass relative overflow-hidden rounded-3xl border p-5">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-12 h-52 w-52 rounded-full opacity-50 blur-2xl"
-          style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--color-accent) 50%, transparent), transparent 70%)' }}
+      {/* Start: the photo of what you are about to train */}
+      <section className="glass-photo relative flex min-h-[210px] flex-col justify-end overflow-hidden rounded-3xl">
+        <img
+          src={trainPhoto(planToday ? photoForSession(`${todayKey} ${sessionLabel(todayKey)}`) : 'full')}
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+          style={{ objectPosition: '50% 30%' }}
         />
-        <div className="relative space-y-4">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20" />
+        <div className="relative space-y-3 p-5 text-white">
           {planToday ? (
             <>
               <div>
-                <p className="section-label">Today · Week {weekNumber}</p>
-                <h2 className="title mt-1">{sessionLabel(todayKey)}</h2>
-                <p className="mt-1 text-sm text-muted">
+                <p className="text-[11px] font-bold tracking-[0.14em] text-white/70 uppercase">Today · Week {weekNumber}</p>
+                <h2 className="title mt-1 text-white">{sessionLabel(todayKey)}</h2>
+                <p className="mt-1 text-sm text-white/75">
                   {planned.length} exercises · {planned.reduce((n, p) => n + p.sets, 0)} sets
                 </p>
               </div>
@@ -124,7 +127,7 @@ export const Train: React.FC<TrainProps> = ({
               <button
                 type="button"
                 onClick={onStartEmpty}
-                className="mx-auto block min-h-10 text-sm font-semibold text-muted underline-offset-4 active:text-ink"
+                className="mx-auto block min-h-10 text-sm font-semibold text-white/75 underline-offset-4 active:text-white"
               >
                 Start empty workout
               </button>
@@ -132,8 +135,8 @@ export const Train: React.FC<TrainProps> = ({
           ) : (
             <>
               <div>
-                <p className="section-label">Quick start</p>
-                <h2 className="title mt-1">{doneToday ? 'Train again' : 'Ready to train?'}</h2>
+                <p className="text-[11px] font-bold tracking-[0.14em] text-white/70 uppercase">Quick start</p>
+                <h2 className="title mt-1 text-white">{doneToday ? 'Train again' : 'Ready to train?'}</h2>
               </div>
               <PillButton onClick={onStartEmpty}>Start empty workout</PillButton>
             </>
