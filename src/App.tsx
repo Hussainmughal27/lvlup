@@ -7,7 +7,7 @@ import { FinishSummary } from './screens/FinishSummary';
 import { Analytics } from './screens/Analytics';
 import { getTheme, saveTheme, themeInfo } from './utils/theme';
 import { PaywallHost } from './components/PaywallSheet';
-import { ComingSoon } from './screens/ComingSoon';
+import { Discover } from './screens/Discover';
 import { Home } from './screens/Home';
 import { Nutrition } from './screens/Nutrition';
 import { ProfileInput, Welcome } from './screens/Welcome';
@@ -484,7 +484,7 @@ export function App() {
                 onStorageError={handleStorageError}
               />
             )}
-            {path === '/discover' && <ComingSoon tab="discover" />}
+            {path === '/discover' && <Discover />}
             {path === '/music' && <Music />}
             {path === '/nutrition' && (
               <Nutrition
