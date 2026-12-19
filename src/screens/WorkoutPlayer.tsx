@@ -1,18 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ListChecks } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Camera, Plus } from 'lucide-react';
 import { SoundToggle } from '../components/SoundToggle';
-import { EditSetsSheet } from '../components/player/EditSetsSheet';
-import { ExerciseComplete } from '../components/player/ExerciseComplete';
+import { ExerciseBlock } from '../components/player/ExerciseBlock';
 import { ExerciseHistorySheet } from '../components/player/ExerciseHistorySheet';
-import { CameraSheet, CapturedMedia } from '../components/creator/CameraSheet';
-import { sessionName } from '../utils/sessionName';
-import { ClipsSheet } from '../components/creator/ClipsSheet';
+import { ExerciseMenuSheet } from '../components/player/ExerciseMenuSheet';
 import { ExercisePickerModal } from '../components/player/ExercisePickerModal';
-import { ExerciseSetup } from '../components/player/ExerciseSetup';
-import { OverviewSheet } from '../components/player/OverviewSheet';
-import { RestView } from '../components/player/RestView';
-import { SetView } from '../components/player/SetView';
+import { PlateCalculatorSheet } from '../components/player/PlateCalculatorSheet';
+import { RestBar } from '../components/player/RestBar';
+import { CameraSheet, CapturedMedia } from '../components/creator/CameraSheet';
+import { ClipsSheet } from '../components/creator/ClipsSheet';
 import { Button } from '../components/ui/Button';
+import { sessionName } from '../utils/sessionName';
 import { t } from '../i18n';
 import { generateId, storage } from '../storage';
 import {
@@ -21,16 +19,13 @@ import {
   ExerciseHistoryEntry,
   ExerciseLog,
   MediaAsset,
-  LoadType,
   SetLog,
-  SetType,
   Tone,
   WeightUnit,
   WorkoutSession,
 } from '../types/fitness';
-import { pickMessage } from '../utils/messages';
+import { pickInputRoast, pickMessage, pickZeroRoast } from '../utils/messages';
 import {
-  formatWeight,
   getExerciseById,
   getExerciseLoadType,
   getWeightIncrementKg,
@@ -51,32 +46,22 @@ interface WorkoutPlayerProps {
   onStorageError: () => void;
 }
 
-type View = 'setup' | 'set' | 'rest' | 'complete';
-interface Position {
-  idx: number;
-  view: View;
-  activeSet: number;
-}
+const exName = (ex: ExerciseLog) => ex.name ?? getExerciseById(ex.exerciseId)?.name ?? ex.exerciseId;
 
-function deriveView(log: ExerciseLog): { view: View; activeSet: number } {
-  const done = log.sets.filter((s) => s.done).length;
-  const firstUndone = log.sets.findIndex((s) => !s.done);
-  if (done === 0) return { view: 'setup', activeSet: 0 };
-  if (firstUndone === -1) return { view: 'complete', activeSet: log.sets.length - 1 };
-  return { view: 'set', activeSet: firstUndone };
-}
-
-function initialPosition(session: WorkoutSession): Position {
-  const found = session.exercises.findIndex((ex) => ex.sets.some((s) => !s.done));
-  const idx = found >= 0 ? found : 0;
-  return { idx, ...deriveView(session.exercises[idx]) };
-}
-
-function setText(loadType: LoadType, s: SetLog, unit: WeightUnit): string {
-  if (loadType === 'time') return `${s.reps}s`;
-  if (loadType === 'bodyweight') return `${s.reps} reps`;
-  return `${formatWeight(s.weightKg, unit)} × ${s.reps}`;
-}
+/** Live "12:34" since the workout started; ticks on its own so the page doesn't re-render each second. */
+const Elapsed: React.FC<{ since: number }> = ({ since }) => {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const s = Math.max(0, Math.floor((now - since) / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const text = h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
+  return <span className="font-mono">{text}</span>;
+};
 
 export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
   initialSession,
@@ -92,8 +77,43 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
 }) => {
   const [session, setSession] = useState<WorkoutSession>(initialSession);
   const [clips, setClips] = useState<MediaAsset[]>([]);
-  const [cameraOpen, setCameraOpen] = useState(false);
-  const [clipsOpen, setClipsOpen] = useState(false);
+  const [cameraFor, setCameraFor] = useState<{ idx: number; setIndex: number } | null>(null);
+  const [clipsIdx, setClipsIdx] = useState<number | null>(null);
+  const [rest, setRest] = useState<{ endAt: number; totalMs: number; message?: string } | null>(null);
+  const [lastPerfMap, setLastPerfMap] = useState<Record<string, SetLog[] | null>>({});
+  const [lastNoteMap, setLastNoteMap] = useState<Record<string, string | null>>({});
+  const [bestMap, setBestMap] = useState<Record<string, ExerciseBest | null>>({});
+  const [doneMsgs, setDoneMsgs] = useState<Record<string, string>>({});
+  const [notesOpen, setNotesOpen] = useState<Record<string, boolean>>({});
+  const [toast, setToast] = useState<string | null>(null);
+  const [showExit, setShowExit] = useState(false);
+  const [showFinishConfirm, setShowFinishConfirm] = useState(false);
+  const [menuIdx, setMenuIdx] = useState<number | null>(null);
+  const [removeIdx, setRemoveIdx] = useState<number | null>(null);
+  const [platesIdx, setPlatesIdx] = useState<number | null>(null);
+  const [picker, setPicker] = useState<{ mode: 'swap' | 'add'; idx: number } | null>(null);
+  const [historyIdx, setHistoryIdx] = useState<number | null>(null);
+  const [historyEntries, setHistoryEntries] = useState<ExerciseHistoryEntry[]>([]);
+
+  const saveTimeoutRef = useRef<number | null>(null);
+  const toastTimeoutRef = useRef<number | null>(null);
+  const latestSessionRef = useRef<WorkoutSession>(initialSession);
+  // true once the player is closed on purpose (finish / discard / save & exit)
+  const closedRef = useRef(false);
+
+  const showToast = useCallback((msg: string | null) => {
+    if (!msg) return;
+    setToast(msg);
+    if (toastTimeoutRef.current) window.clearTimeout(toastTimeoutRef.current);
+    toastTimeoutRef.current = window.setTimeout(() => setToast(null), 3600);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (toastTimeoutRef.current) window.clearTimeout(toastTimeoutRef.current);
+    },
+    []
+  );
 
   // Clips already recorded in this workout (e.g. before a page reload).
   useEffect(() => {
@@ -108,32 +128,48 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
       cancelled = true;
     };
   }, [initialSession.id]);
-  const [pos, setPos] = useState<Position>(() => initialPosition(initialSession));
-  const [rest, setRest] = useState<{ endAt: number; totalMs: number } | null>(null);
-  const [lastPerfMap, setLastPerfMap] = useState<Record<string, SetLog[] | null>>({});
-  const [lastNoteMap, setLastNoteMap] = useState<Record<string, string | null>>({});
-  const [bestMap, setBestMap] = useState<Record<string, ExerciseBest | null>>({});
-  const [showExit, setShowExit] = useState(false);
-  const [showFinishConfirm, setShowFinishConfirm] = useState(false);
-  const [showEdit, setShowEdit] = useState(false);
-  const [showOverview, setShowOverview] = useState(false);
-  const [pickerMode, setPickerMode] = useState<'swap' | 'add' | null>(null);
-  const [showHistory, setShowHistory] = useState(false);
-  const [historyEntries, setHistoryEntries] = useState<ExerciseHistoryEntry[]>([]);
-  const [playerMessage, setPlayerMessage] = useState<string | null>(() => {
-    const p = initialPosition(initialSession);
-    if (p.view !== 'complete') return null;
-    const ex = initialSession.exercises[p.idx];
-    const exName = ex.name ?? getExerciseById(ex.exerciseId)?.name ?? ex.exerciseId;
-    return pickMessage('exerciseDone', tone, { name: displayName, exercise: exName });
-  });
 
-  const saveTimeoutRef = useRef<number | null>(null);
-  const latestSessionRef = useRef<WorkoutSession>(initialSession);
-  // true once the player is closed on purpose (finish / discard / save & exit)
-  const closedRef = useRef(false);
+  /* ---------- autosave (debounced) ---------- */
+  const scheduleAutosave = useCallback(
+    (next: WorkoutSession) => {
+      if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);
+      saveTimeoutRef.current = window.setTimeout(() => {
+        saveTimeoutRef.current = null;
+        storage.saveSession(next).catch(() => onStorageError());
+      }, 300);
+    },
+    [onStorageError]
+  );
 
-  /* ---------- load "last time" for every exercise ---------- */
+  // If the player is torn down mid-debounce (phone back button), write the
+  // latest state instead of losing the last change.
+  useEffect(() => {
+    return () => {
+      if (saveTimeoutRef.current) {
+        window.clearTimeout(saveTimeoutRef.current);
+        saveTimeoutRef.current = null;
+        if (!closedRef.current) {
+          void storage.saveSession(latestSessionRef.current).catch(() => {});
+        }
+      }
+    };
+  }, []);
+
+  const commit = useCallback(
+    (next: WorkoutSession) => {
+      latestSessionRef.current = next;
+      setSession(next);
+      scheduleAutosave(next);
+    },
+    [scheduleAutosave]
+  );
+
+  const updateExercise = (i: number, fn: (log: ExerciseLog) => ExerciseLog) => {
+    const prev = latestSessionRef.current;
+    commit({ ...prev, exercises: prev.exercises.map((e, k) => (k === i ? fn(e) : e)) });
+  };
+
+  /* ---------- load "last time" for every exercise, pre-fill empty weights ---------- */
   useEffect(() => {
     let active = true;
     (async () => {
@@ -148,11 +184,27 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
             return { id: ex.exerciseId, perf, best, note };
           })
         );
-        if (active) {
-          setLastPerfMap(Object.fromEntries(entries.map((e) => [e.id, e.perf])));
-          setBestMap(Object.fromEntries(entries.map((e) => [e.id, e.best])));
-          setLastNoteMap(Object.fromEntries(entries.map((e) => [e.id, e.note])));
-        }
+        if (!active) return;
+        setLastPerfMap(Object.fromEntries(entries.map((e) => [e.id, e.perf])));
+        setBestMap(Object.fromEntries(entries.map((e) => [e.id, e.best])));
+        setLastNoteMap(Object.fromEntries(entries.map((e) => [e.id, e.note])));
+
+        // Start every untouched exercise from the weights you used last time.
+        const cur = latestSessionRef.current;
+        let changed = false;
+        const exercises = cur.exercises.map((ex) => {
+          const perf = entries.find((e) => e.id === ex.exerciseId)?.perf;
+          const lt = ex.loadType ?? getExerciseLoadType(getExerciseById(ex.exerciseId));
+          if (!perf || perf.length === 0) return ex;
+          if (lt !== 'weight' && lt !== 'assist') return ex;
+          if (ex.sets.some((s) => s.done || s.weightKg > 0)) return ex;
+          changed = true;
+          return {
+            ...ex,
+            sets: ex.sets.map((s, k) => ({ ...s, weightKg: (perf[k] ?? perf[perf.length - 1]).weightKg })),
+          };
+        });
+        if (changed) commit({ ...cur, exercises });
       } catch {
         onStorageError();
       }
@@ -160,6 +212,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialSession.exercises, onStorageError]);
 
   /* ---------- keep the screen awake ---------- */
@@ -183,86 +236,131 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     return () => {
       released = true;
       document.removeEventListener('visibilitychange', onVisible);
-      void wakeLock?.release().catch(() => { });
+      void wakeLock?.release().catch(() => {});
     };
   }, []);
 
-  /* ---------- autosave (debounced) ---------- */
-  const scheduleAutosave = useCallback(
-    (next: WorkoutSession) => {
-      if (saveTimeoutRef.current) window.clearTimeout(saveTimeoutRef.current);
-      saveTimeoutRef.current = window.setTimeout(() => {
-        saveTimeoutRef.current = null;
-        storage.saveSession(next).catch(() => onStorageError());
-      }, 300);
-    },
-    [onStorageError]
-  );
-
-  // If the player is torn down mid-debounce (phone back button), write the
-  // latest state instead of losing the last change.
-  useEffect(() => {
-    return () => {
-      if (saveTimeoutRef.current) {
-        window.clearTimeout(saveTimeoutRef.current);
-        saveTimeoutRef.current = null;
-        if (!closedRef.current) {
-          void storage.saveSession(latestSessionRef.current).catch(() => { });
-        }
-      }
-    };
-  }, []);
-
-  const updateExercise = (i: number, fn: (log: ExerciseLog) => ExerciseLog) => {
-    const prev = latestSessionRef.current;
-    const next: WorkoutSession = {
-      ...prev,
-      exercises: prev.exercises.map((e, k) => (k === i ? fn(e) : e)),
-    };
-    latestSessionRef.current = next;
-    setSession(next);
-    scheduleAutosave(next);
+  /* ---------- per-exercise helpers ---------- */
+  const infoFor = (ex: ExerciseLog) => {
+    const meta = getExerciseById(ex.exerciseId);
+    const loadType = ex.loadType ?? getExerciseLoadType(meta);
+    const lastSets = lastPerfMap[ex.exerciseId] ?? null;
+    const target = parseRepTarget(ex.targetReps);
+    let hint: string | null = null;
+    if (lastSets && lastSets.length > 0 && lastSets.every((s) => s.reps >= target.max)) {
+      if (loadType === 'weight' && meta) hint = t('player.hintAddWeight', { amount: getWeightIncrementKg(meta.muscle) });
+      else if (loadType === 'assist') hint = t('player.hintLessAssist');
+    }
+    return { meta, loadType, lastSets, hint };
   };
 
-  /* ---------- current exercise ---------- */
-  const current = session.exercises[pos.idx];
-  const meta = getExerciseById(current.exerciseId);
-  const name = current.name ?? meta?.name ?? current.exerciseId;
-  const loadType = current.loadType ?? getExerciseLoadType(meta);
-  const frames = meta?.media?.frames ?? [];
-  const lastSets = lastPerfMap[current.exerciseId] ?? null;
-  const lastNote = lastNoteMap[current.exerciseId] ?? null;
-  const best = bestMap[current.exerciseId] ?? null;
-  const target = parseRepTarget(current.targetReps);
-  const exerciseRest = current.restSeconds ?? restSeconds;
+  const scrollToExercise = (exerciseId: string) => {
+    window.setTimeout(() => {
+      document.getElementById(`ex-${exerciseId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 380);
+  };
 
-  const lastSummary =
-    lastSets && lastSets.length > 0
-      ? (() => {
-        if (loadType === 'time') return lastSets.map((s) => `${s.reps}s`).join(', ');
-        if (loadType === 'bodyweight') return lastSets.map((s) => s.reps).join(', ');
-        const w = lastSets[0].weightKg;
-        return lastSets.every((s) => s.weightKg === w)
-          ? `${formatWeight(w, weightUnit)} × ${lastSets.map((s) => s.reps).join(', ')}`
-          : lastSets.map((s) => `${formatWeight(s.weightKg, weightUnit)}×${s.reps}`).join(', ');
-      })()
-      : null;
+  const changeSet = (i: number, k: number, patch: Partial<SetLog>) =>
+    updateExercise(i, (log) => ({
+      ...log,
+      sets: log.sets.map((s, n) => (n === k ? { ...s, ...patch } : s)),
+    }));
 
-  let hint: string | null = null;
-  if (lastSets && lastSets.length > 0 && lastSets.every((s) => s.reps >= target.max)) {
-    if (loadType === 'weight' && meta) {
-      hint = t('player.hintAddWeight', { amount: getWeightIncrementKg(meta.muscle) });
-    } else if (loadType === 'assist') {
-      hint = t('player.hintLessAssist');
+  const toggleDone = (i: number, k: number) => {
+    const sess = latestSessionRef.current;
+    const log = sess.exercises[i];
+    const s = log.sets[k];
+    const { loadType } = infoFor(log);
+
+    if (s.done) {
+      changeSet(i, k, { done: false });
+      setRest(null);
+      return;
     }
-  }
+
+    const repKind = loadType === 'time' ? 'seconds' : 'reps';
+    if (s.reps <= 0) {
+      showToast(pickZeroRoast(repKind, tone, displayName));
+      return;
+    }
+    if (loadType === 'weight' && s.weightKg <= 0) {
+      showToast(pickZeroRoast('weight', tone, displayName));
+      return;
+    }
+
+    try {
+      navigator.vibrate?.(18);
+    } catch {
+      // not supported
+    }
+
+    const sets = log.sets.map((x, n) => {
+      if (n === k) return { ...x, done: true };
+      // Later sets with no weight yet start from this one
+      if (n > k && !x.done && (loadType === 'weight' || loadType === 'assist') && x.weightKg === 0) {
+        return { ...x, weightKg: s.weightKg };
+      }
+      return x;
+    });
+    const nextLog: ExerciseLog = { ...log, sets };
+    updateExercise(i, () => nextLog);
+
+    const exerciseDone = sets.every((x) => x.done);
+    const workoutDone = sess.exercises.every((e, n) => (n === i ? exerciseDone : e.sets.every((x) => x.done)));
+    const name = exName(log);
+
+    if (exerciseDone) {
+      setDoneMsgs((m) => ({ ...m, [log.exerciseId]: pickMessage('exerciseDone', tone, { name: displayName, exercise: name }) ?? '' }));
+      const next = sess.exercises.find((e, n) => n > i && e.sets.some((x) => !x.done));
+      if (next) scrollToExercise(next.exerciseId);
+    }
+
+    if (workoutDone) {
+      setRest(null);
+    } else {
+      const sec = log.restSeconds ?? restSeconds;
+      setRest({
+        endAt: Date.now() + sec * 1000,
+        totalMs: sec * 1000,
+        message: pickMessage('restMotivation', tone, { name: displayName, exercise: name }) ?? undefined,
+      });
+    }
+  };
+
+  const addSet = (i: number) =>
+    updateExercise(i, (log) => {
+      const last = log.sets[log.sets.length - 1];
+      return {
+        ...log,
+        sets: [...log.sets, { weightKg: last?.weightKg ?? 0, reps: last?.reps ?? 10, done: false, setType: undefined }],
+      };
+    });
+
+  const adjustRest = useCallback((delta: number) => {
+    setRest((r) => (r ? { ...r, endAt: r.endAt + delta * 1000, totalMs: Math.max(1000, r.totalMs + delta * 1000) } : r));
+  }, []);
+  const endRest = useCallback(() => setRest(null), []);
+
+  const tooBig = (kind: 'weight' | 'reps' | 'seconds', attempted: number) =>
+    showToast(pickInputRoast(kind, attempted, tone, displayName, weightUnit));
+
+  /* ---------- clips ---------- */
+  const firstOpen = () => {
+    const ex = session.exercises;
+    let i = ex.findIndex((e) => e.sets.some((s) => !s.done));
+    if (i < 0) i = Math.max(0, ex.length - 1);
+    const k = Math.max(0, ex[i]?.sets.findIndex((s) => !s.done) ?? 0);
+    return { idx: i, setIndex: k };
+  };
 
   const saveClip = async (media: CapturedMedia) => {
+    if (!cameraFor) return;
+    const ex = latestSessionRef.current.exercises[cameraFor.idx];
     const asset: MediaAsset = {
       id: generateId(),
       sessionId: session.id,
-      exerciseId: current.exerciseId,
-      setIndex: pos.activeSet,
+      exerciseId: ex.exerciseId,
+      setIndex: cameraFor.setIndex,
       kind: media.kind,
       mime: media.mime,
       durationMs: media.durationMs,
@@ -278,167 +376,18 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     setClips((prev) => prev.filter((c) => c.id !== id));
   };
 
-  const goToExercise = (i: number) => {
-    const log = latestSessionRef.current.exercises[i];
-    const d = deriveView(log);
-    const exName = log.name ?? getExerciseById(log.exerciseId)?.name ?? log.exerciseId;
-    setRest(null);
-    setShowOverview(false);
-    setPlayerMessage(
-      d.view === 'complete'
-        ? pickMessage('exerciseDone', tone, { name: displayName, exercise: exName })
-        : null
-    );
-    setPos({ idx: i, ...d });
-  };
-
-  /* ---------- setup handlers ---------- */
-  const setupWeight = (w: number) =>
-    updateExercise(pos.idx, (log) => ({
-      ...log,
-      sets: log.sets.map((s) => (s.done ? s : { ...s, weightKg: w })),
-    }));
-  const setupReps = (r: number) =>
-    updateExercise(pos.idx, (log) => ({
-      ...log,
-      sets: log.sets.map((s) => (s.done ? s : { ...s, reps: r })),
-    }));
-  const setupSetCount = (n: number) =>
-    updateExercise(pos.idx, (log) => {
-      const sets = [...log.sets];
-      while (sets.length < n) {
-        const last = sets[sets.length - 1];
-        sets.push({ weightKg: last.weightKg, reps: last.reps, done: false });
-      }
-      while (sets.length > n && sets.length > 1 && !sets[sets.length - 1].done) {
-        sets.pop();
-      }
-      return { ...log, sets };
-    });
-  const setupRest = (sec: number) =>
-    updateExercise(pos.idx, (log) => ({ ...log, restSeconds: sec }));
-  const updateNote = (note: string) =>
-    updateExercise(pos.idx, (log) => ({ ...log, note }));
-  const startExercise = () => {
-    const first = current.sets.findIndex((s) => !s.done);
-    setPos({ ...pos, view: 'set', activeSet: Math.max(0, first) });
-  };
-
-  /* ---------- set handlers ---------- */
-  const a = pos.activeSet;
-  // Changing the weight on a set also updates every later set not yet done.
-  const setWeightFromActive = (w: number) =>
-    updateExercise(pos.idx, (log) => ({
-      ...log,
-      sets: log.sets.map((s, k) =>
-        k === a || (k > a && !s.done) ? { ...s, weightKg: w } : s
-      ),
-    }));
-  const setRepsActive = (r: number) =>
-    updateExercise(pos.idx, (log) => {
-      const prevReps = log.sets[a]?.reps;
-      return {
-        ...log,
-        sets: log.sets.map((s, k) =>
-          k === a || (k > a && !s.done && s.reps === prevReps)
-            ? { ...s, reps: r }
-            : s
-        ),
-      };
-    });
-
-  const setTypeActive = (setType: SetType) =>
-    updateExercise(pos.idx, (log) => ({
-      ...log,
-      sets: log.sets.map((s, k) => (k === a ? { ...s, setType } : s)),
-    }));
-
-  const copyPrevSet = () => {
-    if (a <= 0) return;
-    updateExercise(pos.idx, (log) => {
-      const prev = log.sets[a - 1];
-      if (!prev) return log;
-      return {
-        ...log,
-        sets: log.sets.map((s, k) =>
-          k === a ? { ...s, weightKg: prev.weightKg, reps: prev.reps } : s
-        ),
-      };
-    });
-  };
-
-  const finishSet = () => {
-    const active = current.sets[a];
-    const wasDone = active.done;
-    const nextLog: ExerciseLog = wasDone
-      ? current
-      : {
-        ...current,
-        sets: current.sets.map((s, k) => {
-          if (k === a) return { ...s, done: true };
-          if (k > a && !s.done && loadType !== 'bodyweight' && s.weightKg === 0) {
-            return { ...s, weightKg: active.weightKg, reps: active.reps };
-          }
-          return s;
-        }),
-      };
-    if (!wasDone) updateExercise(pos.idx, () => nextLog);
-
-    const nextUndone = nextLog.sets.findIndex((s) => !s.done);
-    if (nextUndone === -1) {
-      setRest(null);
-      setPlayerMessage(
-        pickMessage('exerciseDone', tone, { name: displayName, exercise: name })
-      );
-      setPos({ ...pos, view: 'complete' });
-    } else if (wasDone) {
-      setPlayerMessage(null);
-      setPos({ ...pos, view: 'set', activeSet: nextUndone });
-    } else {
-      const sec = nextLog.restSeconds ?? restSeconds;
-      setRest({ endAt: Date.now() + sec * 1000, totalMs: sec * 1000 });
-      setPlayerMessage(
-        pickMessage('restMotivation', tone, { name: displayName, exercise: name })
-      );
-      setPos({ ...pos, view: 'rest', activeSet: nextUndone });
-    }
-  };
-
-  const continueFromRest = useCallback(() => {
-    setRest(null);
-    setPos((p) => ({ ...p, view: 'set' }));
-  }, []);
-  const adjustRest = useCallback((delta: number) => {
-    setRest((r) =>
-      r
-        ? {
-          endAt: r.endAt + delta * 1000,
-          totalMs: Math.max(1000, r.totalMs + delta * 1000),
-        }
-        : r
-    );
-  }, []);
-
-  const editSet = (i: number, patch: Partial<SetLog>) =>
-    updateExercise(pos.idx, (log) => ({
-      ...log,
-      sets: log.sets.map((s, k) => (k === i ? { ...s, ...patch } : s)),
-    }));
-  const openHistory = async () => {
-    setShowHistory(true);
+  /* ---------- history, swap, add, remove ---------- */
+  const openHistory = async (i: number) => {
+    setHistoryIdx(i);
+    setHistoryEntries([]);
     try {
-      const entries = await storage.getExerciseHistory(current.exerciseId, 5);
-      setHistoryEntries(entries);
+      setHistoryEntries(await storage.getExerciseHistory(session.exercises[i].exerciseId, 5));
     } catch {
       onStorageError();
     }
   };
 
-  const buildExerciseLog = async (
-    ex: Exercise,
-    targetSets: number,
-    targetReps: string
-  ): Promise<ExerciseLog> => {
+  const buildExerciseLog = async (ex: Exercise, targetSets: number, targetReps: string): Promise<ExerciseLog> => {
     const [lastSets, bestRes, noteRes] = await Promise.all([
       storage.getLastPerformance(ex.id),
       storage.getExerciseBest(ex.id),
@@ -469,51 +418,32 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
   };
 
   const handlePickExercise = async (ex: Exercise) => {
-    const mode = pickerMode;
-    setPickerMode(null);
-    if (!mode) return;
+    const p = picker;
+    setPicker(null);
+    if (!p) return;
     try {
-      if (mode === 'swap') {
-        const log = await buildExerciseLog(
-          ex,
-          current.targetSets,
-          current.targetReps
-        );
-        updateExercise(pos.idx, () => log);
+      if (p.mode === 'swap') {
+        const old = latestSessionRef.current.exercises[p.idx];
+        const log = await buildExerciseLog(ex, old.targetSets, old.targetReps);
+        updateExercise(p.idx, () => log);
         setRest(null);
-        setPlayerMessage(null);
-        setPos({ idx: pos.idx, view: 'setup', activeSet: 0 });
+        scrollToExercise(log.exerciseId);
       } else {
         const log = await buildExerciseLog(ex, 3, '8-12');
         const prev = latestSessionRef.current;
-        const next: WorkoutSession = {
-          ...prev,
-          exercises: [...prev.exercises, log],
-        };
-        latestSessionRef.current = next;
-        setSession(next);
-        scheduleAutosave(next);
-        setRest(null);
-        setPlayerMessage(null);
-        setPos({ idx: next.exercises.length - 1, view: 'setup', activeSet: 0 });
+        commit({ ...prev, exercises: [...prev.exercises, log] });
+        scrollToExercise(log.exerciseId);
       }
     } catch {
       onStorageError();
     }
   };
 
-  const closeEdit = () => {
-    setShowEdit(false);
-    const d = deriveView(latestSessionRef.current.exercises[pos.idx]);
-    if (pos.view === 'complete' && d.view !== 'complete') {
-      setPlayerMessage(null);
-      setPos({ idx: pos.idx, view: 'set', activeSet: d.activeSet });
-    } else if (pos.view === 'set' && d.view === 'complete') {
-      setPlayerMessage(
-        pickMessage('exerciseDone', tone, { name: displayName, exercise: name })
-      );
-      setPos({ idx: pos.idx, view: 'complete', activeSet: d.activeSet });
-    }
+  const removeExercise = (i: number) => {
+    const prev = latestSessionRef.current;
+    if (prev.exercises.length <= 1) return;
+    commit({ ...prev, exercises: prev.exercises.filter((_, k) => k !== i) });
+    setRest(null);
   };
 
   /* ---------- exit / finish ---------- */
@@ -539,12 +469,10 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     onExitToToday();
   };
 
-  const remainingUndone = session.exercises.reduce(
-    (acc, ex) => acc + ex.sets.filter((s) => !s.done).length,
-    0
-  );
   const totalSets = session.exercises.reduce((acc, ex) => acc + ex.sets.length, 0);
-  const progressPct = Math.round(((totalSets - remainingUndone) / Math.max(1, totalSets)) * 100);
+  const doneSets = session.exercises.reduce((acc, ex) => acc + ex.sets.filter((s) => s.done).length, 0);
+  const remainingUndone = totalSets - doneSets;
+  const progressPct = Math.round((doneSets / Math.max(1, totalSets)) * 100);
 
   const finalizeWorkout = async () => {
     closedRef.current = true;
@@ -568,243 +496,250 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     else void finalizeWorkout();
   };
 
-  const isLastExercise = pos.idx === session.exercises.length - 1;
-  const nextExercise = isLastExercise ? null : session.exercises[pos.idx + 1];
-  const nextMeta = nextExercise ? getExerciseById(nextExercise.exerciseId) : undefined;
-  const nextName = nextExercise
-    ? (nextExercise.name ?? nextMeta?.name ?? nextExercise.exerciseId)
-    : null;
-
-  const completeMessage = pos.view === 'complete' ? playerMessage : null;
-  const restMessage = pos.view === 'rest' ? playerMessage : null;
-
-  const overviewItems = session.exercises.map((ex) => ({
-    name: ex.name ?? getExerciseById(ex.exerciseId)?.name ?? ex.exerciseId,
-    done: ex.sets.filter((s) => s.done).length,
-    total: ex.sets.length,
-  }));
+  /* ---------- menu targets ---------- */
+  const menuLog = menuIdx !== null ? session.exercises[menuIdx] : undefined;
+  const menuInfo = menuLog ? infoFor(menuLog) : null;
+  const closeMenu = () => setMenuIdx(null);
+  const clipsLog = clipsIdx !== null ? session.exercises[clipsIdx] : undefined;
+  const historyLog = historyIdx !== null ? session.exercises[historyIdx] : undefined;
+  const platesLog = platesIdx !== null ? session.exercises[platesIdx] : undefined;
 
   return (
-    <div
-      className="flex min-h-dvh flex-col bg-bg text-ink"
-      onPointerDown={unlockAudio}
-    >
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/95 px-4 pt-3 pb-3 backdrop-blur">
-        <div className="flex items-center justify-between gap-2">
+    <div className="flex min-h-dvh flex-col bg-bg text-ink" onPointerDown={unlockAudio}>
+      <header className="sticky top-0 z-20 border-b border-line bg-bg/95 px-3 pt-3 pb-2.5 backdrop-blur">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setShowExit(true)}
             aria-label={t('player.exitTitle')}
-            className="flex h-12 w-12 shrink-0 items-center justify-center liquid-ctl"
+            className="flex h-11 w-11 shrink-0 items-center justify-center liquid-ctl"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
 
-          <div className="text-center">
-            <p className="text-xs font-extrabold tracking-wider text-accent uppercase">
-              {sessionName(session)}
-            </p>
+          <div className="min-w-0 flex-1 px-1">
+            <p className="truncate text-sm font-extrabold">{sessionName(session)}</p>
             <p className="text-xs font-semibold text-muted">
-              {t('player.exerciseProgress', {
-                current: pos.idx + 1,
-                total: session.exercises.length,
-              })}
+              <Elapsed since={session.startedAt} /> · {doneSets}/{totalSets} sets
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <SoundToggle />
-            <button
-              type="button"
-              onClick={() => setShowOverview(true)}
-              aria-label={t('player.overview')}
-              className="flex h-12 w-12 shrink-0 items-center justify-center liquid-ctl"
-            >
-              <ListChecks className="h-5 w-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setCameraFor(firstOpen())}
+            aria-label="Record your workout"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center liquid-ctl"
+          >
+            <Camera className="h-5 w-5" />
+            {clips.length > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 font-mono text-[11px] font-black text-accent-ink">
+                {clips.length}
+              </span>
+            )}
+          </button>
+          <SoundToggle />
+          <button
+            type="button"
+            onClick={handleFinishClick}
+            className="h-11 shrink-0 rounded-2xl bg-accent px-4 text-sm font-extrabold text-accent-ink active:scale-95"
+          >
+            Finish
+          </button>
         </div>
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface">
-          <div
-            className="h-full rounded-full bg-accent transition-all duration-500"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-        <button
-          type="button"
-          onClick={() => setCameraOpen(true)}
-          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2.5 rounded-2xl border border-accent/40 bg-accent/10 text-sm font-extrabold text-accent"
+        <div
+          className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-surface"
+          role="progressbar"
+          aria-valuenow={progressPct}
+          aria-valuemin={0}
+          aria-valuemax={100}
         >
-          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
-          Record your workout
-          {clips.length > 0 && (
-            <span className="rounded-md bg-accent/20 px-1.5 py-0.5 font-mono text-[11px]">
-              {clips.length}
-            </span>
-          )}
-        </button>
+          <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${progressPct}%` }} />
+        </div>
       </header>
 
-      {pos.view === 'setup' && (
-        <ExerciseSetup
-          key={pos.idx}
-          name={name}
-          exercise={meta}
-          log={current}
-          lastSummary={lastSummary}
-          lastNote={lastNote}
-          hint={hint}
-          restSeconds={exerciseRest}
-          tone={tone}
-          displayName={displayName}
-          weightUnit={weightUnit}
-          onWeight={setupWeight}
-          onReps={setupReps}
-          onSetCount={setupSetCount}
-          onRest={setupRest}
-          onNote={updateNote}
-          onStart={startExercise}
-          onOpenDetail={() => meta && onOpenExerciseDetail(meta)}
-          onOpenHistory={() => void openHistory()}
-          onSwap={() => setPickerMode('swap')}
-          clipCount={clips.filter((c) => c.exerciseId === current.exerciseId).length}
-          onViewClips={() => setClipsOpen(true)}
-        />
+      {toast && (
+        <div
+          role="status"
+          className="anim-pop fixed inset-x-3 top-24 z-30 mx-auto flex max-w-[456px] items-start gap-2 rounded-2xl border border-danger/40 bg-surface px-3.5 py-2.5 text-xs font-bold text-danger shadow-lg"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{toast}</span>
+        </div>
       )}
 
-      {pos.view === 'set' && (
-        <SetView
-          key={`${pos.idx}-${pos.activeSet}`}
-          name={name}
-          exercise={meta}
-          log={current}
-          activeSet={pos.activeSet}
-          lastSummary={lastSummary}
-          lastNote={lastNote}
-          best={best}
-          tone={tone}
-          displayName={displayName}
-          weightUnit={weightUnit}
-          onWeight={setWeightFromActive}
-          onReps={setRepsActive}
-          onSetType={setTypeActive}
-          onNote={updateNote}
-          onCopyPrevSet={copyPrevSet}
-          onDone={finishSet}
-          onSelectSet={(i) => setPos({ ...pos, activeSet: i })}
-          onOpenDetail={() => meta && onOpenExerciseDetail(meta)}
-          onOpenHistory={() => void openHistory()}
-          onSwap={() => setPickerMode('swap')}
-          onEditAll={() => setShowEdit(true)}
-          clipCount={clips.filter((c) => c.exerciseId === current.exerciseId).length}
-          onViewClips={() => setClipsOpen(true)}
-          restSeconds={exerciseRest}
-        />
-      )}
+      <main className="mx-auto w-full max-w-[480px] flex-1 space-y-3 px-3 pt-3 pb-44">
+        {session.exercises.map((ex, i) => {
+          const { meta, loadType, lastSets, hint } = infoFor(ex);
+          return (
+            <ExerciseBlock
+              key={ex.exerciseId}
+              id={`ex-${ex.exerciseId}`}
+              log={ex}
+              meta={meta}
+              name={exName(ex)}
+              loadType={loadType}
+              weightUnit={weightUnit}
+              lastSets={lastSets}
+              lastNote={lastNoteMap[ex.exerciseId] ?? null}
+              best={bestMap[ex.exerciseId] ?? null}
+              hint={hint}
+              restSeconds={ex.restSeconds ?? restSeconds}
+              doneMessage={doneMsgs[ex.exerciseId] ?? null}
+              noteOpen={!!notesOpen[ex.exerciseId]}
+              onOpenDetail={() => meta && onOpenExerciseDetail(meta)}
+              onOpenMenu={() => setMenuIdx(i)}
+              onChangeSet={(k, patch) => changeSet(i, k, patch)}
+              onToggleDone={(k) => toggleDone(i, k)}
+              onAddSet={() => addSet(i)}
+              onNote={(note) => updateExercise(i, (log) => ({ ...log, note }))}
+              onTooBig={tooBig}
+            />
+          );
+        })}
 
-      {pos.view === 'rest' && rest && (
-        <RestView
+        <button
+          type="button"
+          onClick={() => setPicker({ mode: 'add', idx: session.exercises.length })}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line text-sm font-extrabold text-accent active:bg-elevated"
+        >
+          <Plus className="h-4 w-4" strokeWidth={2.6} /> Add exercise
+        </button>
+      </main>
+
+      {rest && (
+        <RestBar
+          key={rest.endAt - rest.totalMs}
           endAt={rest.endAt}
           totalMs={rest.totalMs}
-          exerciseName={name}
-          nextTitle={t('player.setOf', {
-            current: pos.activeSet + 1,
-            total: current.sets.length,
-          })}
-          nextDetail={setText(loadType, current.sets[pos.activeSet], weightUnit)}
-          frames={frames}
-          message={restMessage}
+          message={rest.message}
           onAdjust={adjustRest}
-          onContinue={continueFromRest}
+          onDone={endRest}
         />
       )}
 
-      {pos.view === 'complete' && (
-        <ExerciseComplete
-          key={pos.idx}
-          name={name}
-          log={current}
-          loadType={loadType}
+      {menuLog && menuInfo && menuIdx !== null && (
+        <ExerciseMenuSheet
+          name={exName(menuLog)}
+          restSeconds={menuLog.restSeconds ?? restSeconds}
+          hasForm={!!menuInfo.meta}
+          hasPlates={menuInfo.loadType === 'weight' && menuInfo.meta?.equipment === 'barbell'}
+          clipCount={clips.filter((c) => c.exerciseId === menuLog.exerciseId).length}
+          canRemove={session.exercises.length > 1}
+          onClose={closeMenu}
+          onForm={() => {
+            closeMenu();
+            if (menuInfo.meta) onOpenExerciseDetail(menuInfo.meta);
+          }}
+          onHistory={() => {
+            closeMenu();
+            void openHistory(menuIdx);
+          }}
+          onSwap={() => {
+            closeMenu();
+            setPicker({ mode: 'swap', idx: menuIdx });
+          }}
+          onNote={() => {
+            closeMenu();
+            setNotesOpen((m) => ({ ...m, [menuLog.exerciseId]: true }));
+          }}
+          onPlates={() => {
+            closeMenu();
+            setPlatesIdx(menuIdx);
+          }}
+          onRecord={() => {
+            closeMenu();
+            setCameraFor({ idx: menuIdx, setIndex: Math.max(0, menuLog.sets.findIndex((s) => !s.done)) });
+          }}
+          onClips={() => {
+            closeMenu();
+            setClipsIdx(menuIdx);
+          }}
+          onRest={(sec) => updateExercise(menuIdx, (log) => ({ ...log, restSeconds: sec }))}
+          onRemove={() => {
+            closeMenu();
+            if (menuLog.sets.some((s) => s.done)) setRemoveIdx(menuIdx);
+            else removeExercise(menuIdx);
+          }}
+        />
+      )}
+
+      {historyLog && (
+        <ExerciseHistorySheet
+          open
+          name={exName(historyLog)}
+          loadType={infoFor(historyLog).loadType}
           weightUnit={weightUnit}
-          best={best}
-          message={completeMessage}
-          nextName={nextName}
-          nextFrames={nextMeta?.media?.frames ?? []}
-          onNext={() => (isLastExercise ? handleFinishClick() : goToExercise(pos.idx + 1))}
-          onEditAll={() => setShowEdit(true)}
+          entries={historyEntries}
+          onClose={() => setHistoryIdx(null)}
         />
       )}
 
-      <EditSetsSheet
-        open={showEdit}
-        name={name}
-        loadType={loadType}
-        sets={current.sets}
-        tone={tone}
-        displayName={displayName}
-        weightUnit={weightUnit}
-        onUpdate={editSet}
-        onClose={closeEdit}
-      />
+      {platesLog && (
+        <PlateCalculatorSheet
+          open
+          weightKg={Math.max(...platesLog.sets.map((s) => s.weightKg), 0)}
+          unit={weightUnit}
+          onClose={() => setPlatesIdx(null)}
+        />
+      )}
 
-      <OverviewSheet
-        open={showOverview}
-        items={overviewItems}
-        currentIdx={pos.idx}
-        onSelect={goToExercise}
-        onAddExercise={() => {
-          setShowOverview(false);
-          setPickerMode('add');
-        }}
-        onClose={() => setShowOverview(false)}
-      />
-
-      <ExerciseHistorySheet
-        open={showHistory}
-        name={name}
-        loadType={loadType}
-        weightUnit={weightUnit}
-        entries={historyEntries}
-        onClose={() => setShowHistory(false)}
-      />
-
-      {cameraOpen && (
+      {cameraFor && session.exercises[cameraFor.idx] && (
         <CameraSheet
-          title={`${name}, set ${pos.activeSet + 1}`}
+          title={`${exName(session.exercises[cameraFor.idx])}, set ${cameraFor.setIndex + 1}`}
           onSave={saveClip}
-          onClose={() => setCameraOpen(false)}
+          onClose={() => setCameraFor(null)}
         />
       )}
 
-      {clipsOpen && (
+      {clipsLog && (
         <ClipsSheet
-          title={name}
-          clips={clips.filter((c) => c.exerciseId === current.exerciseId)}
+          title={exName(clipsLog)}
+          clips={clips.filter((c) => c.exerciseId === clipsLog.exerciseId)}
           onDelete={deleteClip}
-          onClose={() => setClipsOpen(false)}
+          onClose={() => setClipsIdx(null)}
         />
       )}
 
-      {pickerMode && (
+      {picker && (
         <ExercisePickerModal
           open
-          mode={pickerMode}
-          defaultMuscle={pickerMode === 'swap' ? (current.muscle ?? meta?.muscle) : undefined}
+          mode={picker.mode}
+          defaultMuscle={
+            picker.mode === 'swap'
+              ? (session.exercises[picker.idx]?.muscle ?? getExerciseById(session.exercises[picker.idx]?.exerciseId)?.muscle)
+              : undefined
+          }
           excludeIds={[...session.exercises.map((e) => e.exerciseId), ...unavailableExercises]}
           onPick={(ex) => void handlePickExercise(ex)}
-          onClose={() => setPickerMode(null)}
+          onClose={() => setPicker(null)}
         />
+      )}
+
+      {removeIdx !== null && session.exercises[removeIdx] && (
+        <div className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-xs" onClick={() => setRemoveIdx(null)}>
+          <div className="anim-pop w-full max-w-[350px] rounded-3xl border border-line bg-surface p-5" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-lg font-black">Remove {exName(session.exercises[removeIdx])}?</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">The sets you already logged for it will be removed from this workout.</p>
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <Button variant="secondary" onClick={() => setRemoveIdx(null)}>
+                {t('player.cancel')}
+              </Button>
+              <Button
+                onClick={() => {
+                  removeExercise(removeIdx);
+                  setRemoveIdx(null);
+                }}
+              >
+                Remove
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
 
       {showExit && (
-        <div
-          className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-xs"
-          onClick={() => setShowExit(false)}
-        >
-          <div
-            className="anim-pop w-full max-w-[350px] rounded-3xl border border-line bg-surface p-5"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-xs" onClick={() => setShowExit(false)}>
+          <div className="anim-pop w-full max-w-[350px] rounded-3xl border border-line bg-surface p-5" onClick={(e) => e.stopPropagation()}>
             <h2 className="text-lg font-black">{t('player.exitTitle')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{t('player.exitBody')}</p>
             <div className="mt-5 space-y-2.5">
@@ -827,18 +762,10 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
       )}
 
       {showFinishConfirm && (
-        <div
-          className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-xs"
-          onClick={() => setShowFinishConfirm(false)}
-        >
-          <div
-            className="anim-pop w-full max-w-[350px] rounded-3xl border border-line bg-surface p-5"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-xs" onClick={() => setShowFinishConfirm(false)}>
+          <div className="anim-pop w-full max-w-[350px] rounded-3xl border border-line bg-surface p-5" onClick={(e) => e.stopPropagation()}>
             <h2 className="text-lg font-black">{t('player.finishWorkout')}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {t('player.incompleteConfirm', { remaining: remainingUndone })}
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{t('player.incompleteConfirm', { remaining: remainingUndone })}</p>
             <div className="mt-5 grid grid-cols-2 gap-2.5">
               <Button variant="secondary" onClick={() => setShowFinishConfirm(false)}>
                 {t('player.cancel')}

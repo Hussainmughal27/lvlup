@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { Portal } from '../ui/Portal';
 import { t } from '../../i18n';
 import { Exercise, MuscleGroup } from '../../types/fitness';
 import { EXERCISES } from '../../utils/planHelpers';
@@ -41,6 +42,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
   if (!open) return null;
 
   return (
+    <Portal>
     <div
       className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs"
       onClick={onClose}
@@ -128,5 +130,6 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
         </ul>
       </div>
     </div>
+    </Portal>
   );
 };

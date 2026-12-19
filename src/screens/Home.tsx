@@ -312,7 +312,7 @@ export const Home: React.FC<HomeProps> = ({
         </button>
       )}
 
-      {createPortal(
+      {!(streakOpen || achOpen || sickOpen || pickerOpen) && createPortal(
         <div className="pointer-events-none fixed bottom-0 left-1/2 z-20 w-full max-w-[480px] -translate-x-1/2">
           <button
             type="button"
