@@ -82,7 +82,7 @@ export const Train: React.FC<TrainProps> = ({
   };
 
   return (
-    <div className="space-y-5 px-4 pt-5 pb-28">
+    <div className="space-y-5 px-4 pt-5 tab-page">
       <div className="flex items-center justify-between">
         <h1 className="title">Workout</h1>
         <div className="flex items-center gap-4">

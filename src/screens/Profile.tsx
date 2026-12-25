@@ -256,7 +256,7 @@ export const Profile: React.FC<ProfileProps> = ({
   };
 
   return (
-    <div className="space-y-5 px-4 pt-6 pb-28">
+    <div className="space-y-5 px-4 pt-6 tab-page">
       {view === 'overview' && (
         <div className="anim-page space-y-5">
           <header className="flex flex-col items-center text-center">

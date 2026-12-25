@@ -44,7 +44,7 @@ export const Analytics: React.FC<AnalyticsProps> = ({
   });
 
   return (
-    <div className="space-y-5 px-4 pt-5 pb-28">
+    <div className="space-y-5 px-4 pt-5 tab-page">
       <div className="flex items-center justify-between">
         <h1 className="title">Analytics</h1>
         <button

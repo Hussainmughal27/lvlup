@@ -67,7 +67,7 @@ export const RoutinesPage: React.FC<Props> = ({ settings, onStartRoutine, onUseA
   }, [filter, settings.goal]);
 
   return (
-    <div className="space-y-4 px-4 pt-4 pb-10">
+    <div className="space-y-4 px-4 pt-4 tab-page">
       <PageHeader title="Routines" back="/train" />
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {(['all', ...GOAL_ORDER] as const).map((g) => (
