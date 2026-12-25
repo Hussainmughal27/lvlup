@@ -93,10 +93,7 @@
     ]
   },
   "romanian_deadlift": {
-    "frames": [
-      "/media/exercises/0118-tension.png",
-      "/media/exercises/0118-relaxation.png"
-    ],
+    "frames": [],
     "instructions": [
       "Stand tall with the bar in front of your thighs and knees slightly bent.",
       "Push your hips back, keeping the bar close to your legs. Stop when you feel a stretch in the backs of your thighs while your back is still flat.",
@@ -362,10 +359,7 @@
   "straight_arm_pulldown": {
     "dbId": "Straight-Arm_Pulldown",
     "dbName": "Straight-Arm Pulldown",
-    "frames": [
-      "/media/exercises/0092-relaxation.png",
-      "/media/exercises/0092-tension.png"
-    ],
+    "frames": [],
     "instructions": [
       "You will start by grabbing the wide bar from the top pulley of a pulldown machine and using a wider than shoulder-width pronated (palms down) grip. Step backwards two feet or so.",
       "Bend your torso forward at the waist by around 30-degrees with your arms fully extended in front of you and a slight bend at the elbows. If your arms are not fully extended then you need to step a bit more backwards until they are. Once your arms are fully extended and your torso is slightly bent at the waist, tighten the lats and then you are ready to begin.",
@@ -419,10 +413,7 @@
   "preacher_curl": {
     "dbId": "Preacher_Curl",
     "dbName": "Preacher Curl",
-    "frames": [
-      "/media/exercises/0239-relaxation.png",
-      "/media/exercises/0239-tension.png"
-    ],
+    "frames": [],
     "instructions": [
       "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preacher benches). The palm of your hands should be facing forward and they should be slightly tilted inwards due to the shape of the bar.",
       "With the upper arms positioned against the preacher bench pad and the chest against it, hold the E-Z Curl Bar at shoulder length. This will be your starting position.",
@@ -562,10 +553,7 @@
   "back_extension": {
     "dbId": "Hyperextensions_Back_Extensions",
     "dbName": "Hyperextensions (Back Extensions)",
-    "frames": [
-      "/media/exercises/0103-tension.png",
-      "/media/exercises/0103-relaxation.png"
-    ],
+    "frames": [],
     "instructions": [
       "Lie face down on a hyperextension bench, tucking your ankles securely under the footpads.",
       "Adjust the upper pad if possible so your upper thighs lie flat across the wide pad, leaving enough room for you to bend at the waist without any restriction.",
