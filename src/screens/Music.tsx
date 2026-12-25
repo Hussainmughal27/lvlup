@@ -328,7 +328,7 @@ const SpotifyTab: React.FC = () => {
 export const Music: React.FC = () => {
   const [tab, setTab] = useState<'mine' | 'spotify'>('mine');
   return (
-    <div className="space-y-4 px-4 pt-4 pb-28">
+    <div className="space-y-4 px-4 pt-4 tab-page">
       <PageHeader title="Music" back="/" />
       <div role="tablist" className="soft-glass grid grid-cols-2 gap-1 rounded-2xl border p-1">
         {(

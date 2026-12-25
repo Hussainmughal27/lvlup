@@ -9,7 +9,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * One primary button per screen. Primary is the only lime fill.
+ * One primary button per screen. Primary uses the theme accent.
  * Secondary is outlined, ghost is just text, danger is text and border only (never filled).
  */
 const VARIANTS: Record<Variant, string> = {

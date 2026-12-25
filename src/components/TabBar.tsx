@@ -17,7 +17,7 @@ const TABS: {
 export const TAB_PATHS = TABS.map((tab) => tab.path);
 
 /**
- * Bottom bar. Matte: flat and opaque with a lime active tab. Liquid: a floating pill
+ * Bottom bar. Matte: flat and opaque with an accented active tab. Liquid: a floating pill
  * with a glass lens that slides to the active tab. Styles live in index.css.
  */
 export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => {
@@ -31,7 +31,7 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => 
   return (
     <nav
       aria-label="Primary"
-      className="tabbar fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 pb-[env(safe-area-inset-bottom)]"
+      className="tabbar fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2"
     >
       <div className="glass-bar grid grid-cols-4">
         <span aria-hidden="true" className="tab-pill" style={{ transform: `translateX(${index * 100}%)` }} />
@@ -43,7 +43,7 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => 
               type="button"
               aria-current={active ? 'page' : undefined}
               onClick={() => navigate(path)}
-              className="relative z-10 flex min-h-[60px] flex-col items-center justify-center gap-1"
+              className="relative z-10 flex min-h-11 flex-col items-center justify-center gap-1"
             >
               <span
                 aria-hidden="true"
@@ -53,7 +53,7 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => 
                 strokeWidth={active ? 2.25 : 1.75}
                 className={`h-[22px] w-[22px] transition-colors duration-200 ${active ? 'tab-active-icon text-accent' : 'text-muted'}`}
               />
-              <span className={`text-[11px] leading-none font-semibold transition-colors duration-200 ${active ? 'text-accent' : 'text-muted'}`}>
+              <span className={`text-xs leading-none font-semibold transition-colors duration-200 ${active ? 'text-accent' : 'text-muted'}`}>
                 {t(labelKey)}
               </span>
             </button>

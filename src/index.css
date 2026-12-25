@@ -26,6 +26,13 @@
 }
 
 :root {
+  /* Reserve the actual bar footprint, including the phone's home indicator. */
+  --page-gap: 16px;
+  --tab-bar-height: 61px;
+  --tab-bar-offset: 0px;
+  --tab-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tab-bar-offset));
+  --tab-clearance: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--page-gap));
+  --workout-action-height: 56px;
   --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
@@ -53,7 +60,7 @@
   --color-ink: #14151a;
   --color-muted: #646a7b;
   --color-danger: #d92f2f;
-  --color-accent: #c2570c;
+  --color-accent: #aa4707;
   --color-accent-ink: #ffffff;
 }
 :root[data-theme='light'][data-accent='pink'] { --color-accent: #c2185b; --color-accent-ink: #ffffff; }
@@ -142,7 +149,7 @@
   letter-spacing: -0.01em;
 }
 @utility section-label {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.08em;
@@ -315,7 +322,22 @@
 .liquid-ctl { border-radius: 9999px; }
 .btn-glass:not(:disabled):active,
 .liquid-ctl:not(:disabled):active { transform: scale(0.97); }
+.tab-page { padding-bottom: var(--tab-clearance); }
+.tabbar { padding-bottom: var(--tab-bottom); }
+
+/* Keep scrolling Home content clear of the floating Start/Resume target. */
+.home-content {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--tab-clearance) - var(--workout-action-height));
+  overflow-y: auto;
+  padding-bottom: var(--page-gap);
+}
+.workout-action {
+  height: var(--workout-action-height);
+  bottom: var(--tab-clearance);
+}
+
 .glass-bar {
+  height: var(--tab-bar-height);
   background: #0a0b0d;
   border-top: 1px solid var(--color-line);
 }
@@ -331,7 +353,7 @@
   transition: transform 300ms cubic-bezier(0.34, 1.4, 0.4, 1);
 }
 /* Photo card: the picture, a soft dark fade, and the text on a frosted panel */
-.glass-photo { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--color-line); background: var(--color-surface); }
+.glass-photo { position: relative; overflow: hidden; border-radius: var(--radius-3xl); border: 1px solid var(--color-line); background: var(--color-surface); }
 .glass-photo__panel {
   background: rgb(14 15 18 / 0.72);
   border-top: 1px solid rgb(255 255 255 / 0.1);
@@ -520,7 +542,11 @@
 }
 
 /* Floating pill bar */
-:root[data-surface='liquid'] .tabbar { padding: 0 16px calc(env(safe-area-inset-bottom) + 12px); }
+:root[data-surface='liquid'] {
+  --tab-bar-height: 72px;
+  --tab-bar-offset: 12px;
+}
+:root[data-surface='liquid'] .tabbar { padding-inline: var(--page-gap); }
 :root[data-surface='liquid'] .tabbar::before {
   content: '';
   position: absolute;
@@ -531,7 +557,6 @@
 :root[data-surface='liquid'][data-theme='light'] .tabbar::before { background: linear-gradient(to top, rgb(241 238 248 / 0.9), transparent); }
 :root[data-surface='liquid'] .glass-bar {
   position: relative;
-  height: 72px;
   padding: 0 6px;
   border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 9999px;

@@ -15,9 +15,7 @@ import { computeStreak, flameTier } from '../utils/streak';
 import { t } from '../i18n';
 import { weekTemplate } from '../utils/schedule';
 import { ROUTINES, routineCover, routineIsFree } from '../utils/routines';
-import { openPaywall } from '../utils/paywall';
 import { currentSong, usePlayer } from '../utils/musicPlayer';
-import { ProBadge } from '../components/PaywallSheet';
 import { AchievementState, UserSettings, WorkoutSession } from '../types/fitness';
 import {
   getProgramProgress,
@@ -190,7 +188,7 @@ export const Home: React.FC<HomeProps> = ({
   };
   const eatenToday = dayTotals(settings.mealLog[getLocalDateISO(now)] ?? []).kcal;
   return (
-    <div className="space-y-5 px-4 pt-4 pb-40">
+    <div className="home-content space-y-5 px-4 pt-4">
       {/* Discover / Music, streak and level on top; ATROVA under them */}
       <BrandHeader
         right={
@@ -302,23 +300,12 @@ export const Home: React.FC<HomeProps> = ({
         </div>
       </section>
 
-      {!settings.isPro && (
-        <button
-          type="button"
-          onClick={() => openPaywall('ATROVA Pro')}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line text-sm font-semibold text-muted active:bg-elevated"
-        >
-          <ProBadge /> Themes, fonts, plans and more
-        </button>
-      )}
-
       {!(streakOpen || achOpen || sickOpen || pickerOpen) && createPortal(
         <div className="pointer-events-none fixed bottom-0 left-1/2 z-20 w-full max-w-[480px] -translate-x-1/2">
           <button
             type="button"
             onClick={startShortcut}
-            className="pointer-events-auto absolute right-4 flex h-14 items-center gap-2 rounded-full bg-accent pr-6 pl-5 text-[15px] font-extrabold text-accent-ink shadow-[0_8px_24px_rgb(0_0_0/0.35)] active:scale-95"
-            style={{ bottom: 'calc(env(safe-area-inset-bottom) + 88px)', transition: 'transform 0.15s' }}
+            className="workout-action pointer-events-auto absolute right-4 flex items-center gap-2 rounded-full bg-accent pr-6 pl-5 text-[15px] font-extrabold text-accent-ink shadow-[0_8px_24px_rgb(0_0_0/0.35)] active:scale-95"
           >
             <Play className="h-5 w-5" fill="currentColor" />
             {inProgressSession ? 'Resume' : 'Start workout'}

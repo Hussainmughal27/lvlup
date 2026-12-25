@@ -454,7 +454,7 @@ export function App() {
               />
             )}
             {path === '/plan' && (
-              <div className="space-y-4 px-4 pt-4 pb-10">
+              <div className="space-y-4 px-4 pt-4 tab-page">
                 <PageHeader title="My plan" back="/train" />
                 <Plan
                   settings={settings}
@@ -466,7 +466,7 @@ export function App() {
               </div>
             )}
             {path === '/exercises' && (
-              <div className="space-y-4 px-4 pt-4 pb-10">
+              <div className="space-y-4 px-4 pt-4 tab-page">
                 <PageHeader title="Exercises" back="/train" />
                 <Exercises
                   onSelectExercise={setSelectedExercise}

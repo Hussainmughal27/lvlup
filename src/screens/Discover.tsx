@@ -17,7 +17,7 @@ const Article: React.FC<{ guide: Guide; onBack: () => void }> = ({ guide, onBack
     window.scrollTo(0, 0);
   }, [guide.id]);
   return (
-    <article className="anim-page pb-40">
+    <article className="anim-page tab-page">
       <div className="relative h-56 overflow-hidden">
         <img src={trainPhoto(guide.photo)} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-black/40 to-black/30" />
@@ -91,7 +91,7 @@ export const Discover: React.FC = () => {
   const list = GUIDES.filter((g) => (filter === 'all' || g.category === filter) && !(filter === 'all' && g.id === featured.id));
 
   return (
-    <div className="space-y-5 px-4 pt-4 pb-28">
+    <div className="space-y-5 px-4 pt-4 tab-page">
       <PageHeader title="Discover" back="/" />
 
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">

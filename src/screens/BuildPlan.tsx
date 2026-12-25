@@ -48,7 +48,7 @@ export const BuildPlan: React.FC<Props> = ({ settings, onStartRoutine, onUseAsPr
   };
 
   return (
-    <div className="space-y-6 px-4 pt-4 pb-10">
+    <div className="space-y-6 px-4 pt-4 tab-page">
       <PageHeader title="Build your plan" back="/train" />
 
       <section className="space-y-2.5">
