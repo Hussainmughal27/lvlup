@@ -1,3 +1,4 @@
+import { ExerciseThumbnail } from './ExerciseAnimation';
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { t } from '../i18n';
@@ -20,14 +21,9 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
             onClick={() => onSelect?.(exercise)}
             className="flex min-h-[72px] w-full items-center justify-between gap-3 soft-glass rounded-2xl border p-3.5 text-left transition-transform active:scale-[0.99]"
         >
-            {exercise.media?.frames?.[0] && (
-                <img
-                    src={exercise.media.frames[0]}
-                    alt=""
-                    loading="lazy"
-                    className="h-14 w-14 shrink-0 rounded-xl bg-elevated object-cover"
-                />
-            )}
+            <span className="h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                <ExerciseThumbnail src={exercise.media?.frames?.[0]} />
+            </span>
             <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-[15px] leading-tight font-bold text-ink">
                     {exercise.name}

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Film, Pause, Play } from 'lucide-react';
+import { BookOpen, Pause, Play } from 'lucide-react';
 import { t } from '../i18n';
 
 interface ExerciseAnimationProps {
   frames: string[];
   alt: string;
-  /** 'full' = 4:3 card with tap-to-pause, 'thumb' = small square, always playing */
+  /** 'full' = 4:3 card with tap-to-pause, 'thumb' = small square */
   variant?: 'full' | 'thumb';
 }
 
@@ -21,15 +21,30 @@ function prefersReducedMotion(): boolean {
 
 const Placeholder: React.FC<{ variant: 'full' | 'thumb' }> = ({ variant }) =>
   variant === 'thumb' ? (
-    <div className="flex h-full w-full items-center justify-center rounded-xl bg-bg">
-      <Film className="h-5 w-5 text-muted" />
-    </div>
+    <span className="flex h-full w-full items-center justify-center rounded-xl bg-bg">
+      <BookOpen aria-hidden className="h-5 w-5 text-muted" />
+    </span>
   ) : (
-    <div className="flex h-40 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line bg-bg px-4 text-center">
-      <Film className="h-7 w-7 text-muted" />
-      <p className="text-xs font-medium text-muted">{t('exercises.noMedia')}</p>
+    <div className="flex items-center gap-3 rounded-xl border border-line bg-bg px-4 py-3">
+      <BookOpen aria-hidden className="h-5 w-5 shrink-0 text-accent" />
+      <p className="text-sm font-medium text-ink">{t('exercises.noMedia')}</p>
     </div>
   );
+
+/** Library and routine previews stay still, even when the guide can animate. */
+export const ExerciseThumbnail: React.FC<{ src?: string }> = ({ src }) => {
+  const [failedSrc, setFailedSrc] = useState<string>();
+  if (!src || src === failedSrc) return <Placeholder variant="thumb" />;
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      onError={() => setFailedSrc(src)}
+      className="h-full w-full bg-white object-contain p-1 [[data-theme=dark]_&]:invert"
+    />
+  );
+};
 
 export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
   frames,
@@ -37,9 +52,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
   variant = 'full',
 }) => {
   const [frameIdx, setFrameIdx] = useState(0);
-  const [playing, setPlaying] = useState(
-    () => variant === 'thumb' || !prefersReducedMotion()
-  );
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const [failed, setFailed] = useState(false);
 
   const count = frames.length;
@@ -67,7 +80,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           loading="lazy"
           draggable={false}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-in-out ${
+          className={`absolute inset-0 h-full w-full bg-white object-contain p-1 [[data-theme=dark]_&]:invert motion-safe:transition-opacity motion-safe:duration-200 ${
             i === frameIdx ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -98,7 +111,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
       className={`${boxClass} focus-visible:outline-2 focus-visible:outline-accent`}
     >
       {images}
-      <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-lg bg-black/70 px-2 py-1 text-[11px] font-semibold text-ink">
+      <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-lg bg-black/70 px-2 py-1 text-xs font-semibold text-white">
         {playing ? (
           <Pause className="h-3 w-3" />
         ) : (

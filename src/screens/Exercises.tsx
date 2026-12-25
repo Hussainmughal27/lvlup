@@ -1,5 +1,6 @@
+import { ExerciseThumbnail } from '../components/ExerciseAnimation';
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ChevronRight, Search, X } from 'lucide-react';
+import { Activity, ArrowLeft, ChevronRight, Search, X } from 'lucide-react';
 import { t } from '../i18n';
 import { Exercise, MuscleGroup } from '../types/fitness';
 import { EXERCISES } from '../utils/planHelpers';
@@ -15,18 +16,18 @@ interface Category {
     id: string;
     label: string;
     muscles: MuscleGroup[];
-    /** Exercise whose photo is the cover */
+    /** Exercise whose illustration is the cover */
     cover: string;
 }
 
 const CATEGORIES: Category[] = [
     { id: 'chest', label: 'Chest', muscles: ['chest'], cover: 'barbell_bench_press' },
-    { id: 'back', label: 'Back', muscles: ['back'], cover: 'lat_pulldown' },
-    { id: 'legs', label: 'Legs', muscles: ['quads', 'hamstrings', 'calves'], cover: 'squat' },
-    { id: 'shoulders', label: 'Shoulders', muscles: ['shoulders'], cover: 'dumbbell_shoulder_press' },
+    { id: 'back', label: 'Back', muscles: ['back'], cover: 'seated_cable_row' },
+    { id: 'legs', label: 'Legs', muscles: ['quads', 'hamstrings', 'calves'], cover: 'leg_press' },
+    { id: 'shoulders', label: 'Shoulders', muscles: ['shoulders'], cover: 'lateral_raise' },
     { id: 'arms', label: 'Arms', muscles: ['biceps', 'triceps'], cover: 'biceps_curl' },
-    { id: 'glutes', label: 'Glutes', muscles: ['glutes'], cover: 'hip_thrust' },
-    { id: 'core', label: 'Core', muscles: ['core'], cover: 'plank' },
+    { id: 'glutes', label: 'Glutes', muscles: ['glutes'], cover: 'glute_bridge' },
+    { id: 'core', label: 'Core', muscles: ['core'], cover: 'crunch' },
     { id: 'cardio', label: 'Cardio', muscles: ['cardio'], cover: 'burpee' },
 ];
 
@@ -37,9 +38,7 @@ const Tile: React.FC<{ ex: Exercise; onClick: () => void }> = ({ ex, onClick }) 
         className="soft-glass overflow-hidden rounded-2xl border text-left active:scale-[0.98]"
     >
         <div className="aspect-[4/3] w-full bg-elevated">
-            {ex.media?.frames?.[0] && (
-                <img src={ex.media.frames[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
-            )}
+            <ExerciseThumbnail src={ex.media?.frames?.[0]} />
         </div>
         <div className="p-3">
             <p className="line-clamp-2 min-h-[2.4em] text-[14px] leading-tight font-bold">{ex.name}</p>
@@ -50,7 +49,7 @@ const Tile: React.FC<{ ex: Exercise; onClick: () => void }> = ({ ex, onClick }) 
     </button>
 );
 
-/** Explore > Exercises: muscle groups with photo covers, then the exercises inside one. */
+/** Explore > Exercises: muscle groups with illustrated covers, then the exercises inside one. */
 export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavailable, embedded = false }) => {
     const [query, setQuery] = useState('');
     const [catId, setCatId] = useState<string | null>(null);
@@ -152,19 +151,17 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                                 onClick={() => open(c.id)}
                                 className="glass-photo group aspect-[4/5] text-left active:scale-[0.98]"
                             >
-                                {photo && (
-                                    <img
-                                        src={photo}
-                                        alt=""
-                                        loading="lazy"
-                                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-active:scale-105"
-                                    />
-                                )}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                                <div className="absolute inset-x-0 top-0 bottom-17 flex items-center justify-center">
+                                    {photo ? (
+                                        <ExerciseThumbnail src={photo} />
+                                    ) : (
+                                        <Activity aria-hidden className="h-10 w-10 text-accent" />
+                                    )}
+                                </div>
                                 <div className="glass-photo__panel absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-white">
                                     <span className="min-w-0">
                                         <span className="block truncate font-display text-xl leading-none font-bold tracking-wide uppercase">{c.label}</span>
-                                        <span className="mt-1 block font-mono text-[11px] text-white/70">{count} exercises</span>
+                                        <span className="mt-1 block font-mono text-xs text-white/70">{count} exercises</span>
                                     </span>
                                     <ChevronRight className="h-4 w-4 shrink-0 text-white/70" />
                                 </div>

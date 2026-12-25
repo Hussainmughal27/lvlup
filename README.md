@@ -32,21 +32,22 @@ If you are developing a production application, we recommend enabling type-aware
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 
 ## Phase 3 Additions
-- **Exercise animations**: `src/components/ExerciseAnimation.tsx` loops the start/end photo of each exercise (tap to pause, respects reduced-motion). Shown in the exercise detail sheet and as a small thumbnail in the workout player.
+- **Exercise animations**: `src/components/ExerciseAnimation.tsx` loops the reviewed start/end illustrations where available (tap to pause, respects reduced-motion). Shown in the exercise detail sheet and as a small thumbnail in the workout player.
 - **Instructions**: step-by-step "How to do it" list in the detail sheet (first 3 steps, "Show all steps" for the rest).
-- **Downloaded media, not hot-linked**: images live in `public/media/exercises/<id>/` and are described by `src/data/exercise-media.json`.
+- **Downloaded media, not hot-linked**: images live in `public/media/exercises/` and are described by `src/data/exercise-media.json`.
 
-### Fetching the images
+### Reviewing exercise media
 ```bash
-npm run media            # download + match (skips files that already exist)
-npm run media -- --force # re-download everything
+npm run media -- --check       # offline check of exercise IDs, guides, approved paths and files
+npm run media -- --find curl   # list candidates only
+npm run media                  # fetch missing approved images and update frame lists
+npm run media -- --force       # refresh approved images from the pinned revision
 ```
-The script prints candidates and a report. If an exercise is UNMATCHED or matched to the wrong exercise, edit `scripts/media-map.json` (set `dbId`, or better `search` words) and run again with `--force`. Then open `public/media/exercises/` and check each picture shows the right exercise.
 
-Exercises without media still work: the sheet shows a placeholder.
+Compare both poses, the equipment and the direction of movement with the form cues and written steps. Add verified filenames in playback order to `scripts/media-map.json`. Omit uncertain matches for the written guide. Edit instructions in `src/data/exercise-media.json`. When changing a narrated guide, replace or unlist its old how-to clip and remove the stale file before rebuilding.
 
 ### Credit
-Exercise images and instructions: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (Unlicense). Re-check image rights before any public/commercial release.
+Unmodified PNG illustrations by Greg Priday from [Everkinetic](https://github.com/everkinetic/data/tree/446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6/dist/png) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Filenames match the originals. Some written instructions come from [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (Unlicense). Its photo rights are unconfirmed.
 
 ## Stage A: XP, levels, achievements
 - **XP rules** (`src/utils/xp.ts`, `src/utils/level.ts`): 50 XP per real workout (3+ exercises, each with a done non-warm-up set), 30 XP per new personal record (max 3 per workout, first time doing an exercise is not a record), 100 XP when a Mon to Sun week reaches 4 real workouts. No XP per set, none for weight size, no penalty for rest or sick days.
@@ -87,7 +88,6 @@ GitHub Pages serves the app under `/lvlup/`; the workflow sets `GITHUB_PAGES=tru
 - **Build your own workout** lets you pick exercises, sets and reps, then save it (stored in settings, so it is in the JSON backup) or start it at once.
 - **My gym** has one tap setups (Full gym, Home gym, No equipment) plus per exercise switches. Equipment types: machine, cable, barbell, dumbbell, kettlebell, band, bodyweight.
 - The library has 99 exercises, including glute, inner thigh, home and cardio work. Cardio counts in seconds and is not a muscle group for the "all muscles" achievement.
-- New exercises have no pictures yet. On a computer with internet run `npm run media`, check `public/media/exercises/`, fix any UNMATCHED entry in `scripts/media-map.json`, then commit the new images. Re-check image rights before a public release.
 
 ## Onboarding, your program and calories
 

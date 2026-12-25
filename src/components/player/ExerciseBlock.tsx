@@ -87,7 +87,7 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
           aria-label={`${t('player.formCues')}: ${name}`}
           className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line"
         >
-          {frames.length > 0 ? <ExerciseAnimation variant="thumb" frames={frames} alt="" /> : <span className="block h-full w-full bg-elevated" />}
+          <ExerciseAnimation key={frames[0]} variant="thumb" frames={frames} alt="" />
         </button>
         <button type="button" onClick={onOpenDetail} className="min-w-0 flex-1 text-left">
           <span className="block truncate text-[16px] leading-tight font-extrabold text-accent">{name}</span>

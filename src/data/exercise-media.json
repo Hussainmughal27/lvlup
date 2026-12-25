@@ -3,8 +3,8 @@
     "dbId": "Incline_Dumbbell_Press",
     "dbName": "Incline Dumbbell Press",
     "frames": [
-      "/media/exercises/incline_dumbbell_press/0.jpg",
-      "/media/exercises/incline_dumbbell_press/1.jpg"
+      "/media/exercises/0080-relaxation.png",
+      "/media/exercises/0080-tension.png"
     ],
     "instructions": [
       "Lie back on an incline bench with a dumbbell in each hand atop your thighs. The palms of your hands will be facing each other.",
@@ -19,10 +19,7 @@
   "lat_pulldown": {
     "dbId": "Wide-Grip_Lat_Pulldown",
     "dbName": "Wide-Grip Lat Pulldown",
-    "frames": [
-      "/media/exercises/lat_pulldown/0.jpg",
-      "/media/exercises/lat_pulldown/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
       "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
@@ -36,8 +33,8 @@
     "dbId": "Seated_Cable_Rows",
     "dbName": "Seated Cable Rows",
     "frames": [
-      "/media/exercises/seated_cable_row/0.jpg",
-      "/media/exercises/seated_cable_row/1.jpg"
+      "/media/exercises/0025-relaxation.png",
+      "/media/exercises/0025-tension.png"
     ],
     "instructions": [
       "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
@@ -48,25 +45,22 @@
     ]
   },
   "lateral_raise": {
-    "dbId": "Side_Lateral_Raise",
-    "dbName": "Side Lateral Raise",
     "frames": [
-      "/media/exercises/lateral_raise/0.jpg",
-      "/media/exercises/lateral_raise/1.jpg"
+      "/media/exercises/0018-relaxation.png",
+      "/media/exercises/0018-tension.png"
     ],
     "instructions": [
-      "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.",
-      "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
-      "Lower the dumbbells back down slowly to the starting position as you inhale.",
-      "Repeat for the recommended amount of repetitions."
+      "Stand with a dumbbell at each side and a slight bend in your elbows.",
+      "Raise your arms out and slightly forward to shoulder height, keeping your wrists level.",
+      "Pause and lower slowly without swinging."
     ]
   },
   "biceps_curl": {
     "dbId": "Dumbbell_Bicep_Curl",
     "dbName": "Dumbbell Bicep Curl",
     "frames": [
-      "/media/exercises/biceps_curl/0.jpg",
-      "/media/exercises/biceps_curl/1.jpg"
+      "/media/exercises/0224-relaxation.png",
+      "/media/exercises/0224-tension.png"
     ],
     "instructions": [
       "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
@@ -79,8 +73,8 @@
     "dbId": "Triceps_Pushdown",
     "dbName": "Triceps Pushdown",
     "frames": [
-      "/media/exercises/triceps_pushdown/0.jpg",
-      "/media/exercises/triceps_pushdown/1.jpg"
+      "/media/exercises/0205-relaxation.png",
+      "/media/exercises/0205-tension.png"
     ],
     "instructions": [
       "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
@@ -91,42 +85,30 @@
     ]
   },
   "squat": {
-    "dbId": "Barbell_Squat",
-    "dbName": "Barbell Squat",
-    "frames": [
-      "/media/exercises/squat/0.jpg",
-      "/media/exercises/squat/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack to just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
-      "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
-      "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
-      "Begin to slowly lower the bar by bending the knees and hips as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees. Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
-      "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
-      "Repeat for the recommended amount of repetitions."
+      "Set the safety bars in a squat rack. Rest the bar across your upper back, clear of your neck.",
+      "Step back and plant both feet. Bend your knees and hips together, keeping your knees in line with your toes.",
+      "Lower as far as you can control, then press through both feet to stand. Return the bar to the rack when finished."
     ]
   },
   "romanian_deadlift": {
-    "dbId": "Romanian_Deadlift",
-    "dbName": "Romanian Deadlift",
     "frames": [
-      "/media/exercises/romanian_deadlift/0.jpg",
-      "/media/exercises/romanian_deadlift/1.jpg"
+      "/media/exercises/0118-tension.png",
+      "/media/exercises/0118-relaxation.png"
     ],
     "instructions": [
-      "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.",
-      "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
-      "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.",
-      "Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.",
-      "Repeat for the recommended amount of repetitions."
+      "Stand tall with the bar in front of your thighs and knees slightly bent.",
+      "Push your hips back, keeping the bar close to your legs. Stop when you feel a stretch in the backs of your thighs while your back is still flat.",
+      "Press through your feet and bring your hips forward to stand tall."
     ]
   },
   "leg_curl": {
     "dbId": "Lying_Leg_Curls",
     "dbName": "Lying Leg Curls",
     "frames": [
-      "/media/exercises/leg_curl/0.jpg",
-      "/media/exercises/leg_curl/1.jpg"
+      "/media/exercises/0117-relaxation.png",
+      "/media/exercises/0117-tension.png"
     ],
     "instructions": [
       "Adjust the machine lever to fit your height and lie face down on the leg curl machine with the pad of the lever on the back of your legs (just a few inches under the calves). Tip: Preferably use a leg curl machine that is angled as opposed to flat since an angled position is more favorable for hamstrings recruitment.",
@@ -138,10 +120,7 @@
   "calf_raise": {
     "dbId": "Standing_Calf_Raises",
     "dbName": "Standing Calf Raises",
-    "frames": [
-      "/media/exercises/calf_raise/0.jpg",
-      "/media/exercises/calf_raise/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Adjust the padded lever of the calf raise machine to fit your height.",
       "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
@@ -151,24 +130,17 @@
     ]
   },
   "plank": {
-    "dbId": "Plank",
-    "dbName": "Plank",
-    "frames": [
-      "/media/exercises/plank/0.jpg",
-      "/media/exercises/plank/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
-      "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+      "Place your forearms on the floor, elbows under your shoulders.",
+      "Step your feet back and lift your knees. Keep your head, hips and heels in one line.",
+      "Breathe steadily as you hold. Lower your knees to finish."
     ]
   },
   "dumbbell_shoulder_press": {
     "dbId": "Dumbbell_Shoulder_Press",
     "dbName": "Dumbbell Shoulder Press",
-    "frames": [
-      "/media/exercises/dumbbell_shoulder_press/0.jpg",
-      "/media/exercises/dumbbell_shoulder_press/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
       "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
@@ -182,8 +154,8 @@
     "dbId": "Dumbbell_Bench_Press",
     "dbName": "Dumbbell Bench Press",
     "frames": [
-      "/media/exercises/flat_chest_press/0.jpg",
-      "/media/exercises/flat_chest_press/1.jpg"
+      "/media/exercises/0055-relaxation.png",
+      "/media/exercises/0055-tension.png"
     ],
     "instructions": [
       "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
@@ -194,42 +166,27 @@
     ]
   },
   "assisted_pull_up": {
-    "dbId": "Band_Assisted_Pull-Up",
-    "dbName": "Band Assisted Pull-Up",
-    "frames": [
-      "/media/exercises/assisted_pull_up/0.jpg",
-      "/media/exercises/assisted_pull_up/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
-      "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.",
-      "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.",
-      "After a brief pause, return to the starting position."
+      "Select the assistance on the pull-up machine. Use the steps and grip the handles before settling onto the support pad.",
+      "Start with arms extended. Draw your elbows down until your chin clears the handles.",
+      "Lower slowly. Use the steps to get off the moving pad one leg at a time."
     ]
   },
   "chest_supported_row": {
-    "dbId": "Incline_Bench_Pull",
-    "dbName": "Incline Bench Pull",
-    "frames": [
-      "/media/exercises/chest_supported_row/0.jpg",
-      "/media/exercises/chest_supported_row/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Grab a dumbbell in each hand and lie face down on an incline bench that is set to an incline that is approximately 30 degrees.",
-      "Let the arms hang to your sides fully extended as they point to the floor.",
-      "Turn the wrists until your hands have a pronated (palms down) grip.",
-      "Now flare the elbows out. This will be your starting position.",
-      "As you breathe out, start to pull the dumbbells up as if you are doing a reverse bench press. You will do this by bending at the elbows and bringing the upper arms up as you let the forearms hang. Continue this motion until the upper arms are at the same level as your back. Tip: The elbows will come out to the side and your upper arms and torso should make the letter \"T\" at the top of the movement. Hold the contraction at the top for a second.",
-      "Slowly go back down to the starting position as you breathe in.",
-      "Repeat for the recommended amount of repetitions."
+      "Adjust the row machine so your chest rests against the pad and you can reach both handles.",
+      "Keep your chest on the pad and pull the handles toward your ribs.",
+      "Pause, then let your arms straighten slowly."
     ]
   },
   "hammer_curl": {
     "dbId": "Hammer_Curls",
     "dbName": "Hammer Curls",
     "frames": [
-      "/media/exercises/hammer_curl/0.jpg",
-      "/media/exercises/hammer_curl/1.jpg"
+      "/media/exercises/0227-relaxation.png",
+      "/media/exercises/0227-tension.png"
     ],
     "instructions": [
       "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
@@ -242,10 +199,7 @@
   "overhead_triceps_extension": {
     "dbId": "Triceps_Overhead_Extension_with_Rope",
     "dbName": "Triceps Overhead Extension with Rope",
-    "frames": [
-      "/media/exercises/overhead_triceps_extension/0.jpg",
-      "/media/exercises/overhead_triceps_extension/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Attach a rope to a low pulley. After selecting an appropriate weight, grasp the rope with both hands and face away from the cable.",
       "Position your hands behind your head with your elbows point straight up. Your elbows should start out flexed, and you can stagger your stance and lean gently away from the machine to create greater stability. This will be your starting position.",
@@ -257,8 +211,8 @@
     "dbId": "Leg_Press",
     "dbName": "Leg Press",
     "frames": [
-      "/media/exercises/leg_press/0.jpg",
-      "/media/exercises/leg_press/1.jpg"
+      "/media/exercises/0127-tension.png",
+      "/media/exercises/0127-relaxation.png"
     ],
     "instructions": [
       "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
@@ -269,55 +223,33 @@
     ]
   },
   "walking_lunge": {
-    "dbId": "Bodyweight_Walking_Lunge",
-    "dbName": "Bodyweight Walking Lunge",
-    "frames": [
-      "/media/exercises/walking_lunge/0.jpg",
-      "/media/exercises/walking_lunge/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Begin standing with your feet shoulder width apart and your hands on your hips.",
-      "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
-      "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
-      "Step forward with your rear foot, repeating the lunge on the opposite leg."
+      "Stand tall with a dumbbell in each hand at your sides.",
+      "Take a step forward and bend both knees, lowering the back knee toward the floor.",
+      "Push through the front foot and step through into the next lunge with the other leg."
     ]
   },
   "hanging_knee_raise": {
-    "dbId": "Hanging_Leg_Raise",
-    "dbName": "Hanging Leg Raise",
-    "frames": [
-      "/media/exercises/hanging_knee_raise/0.jpg",
-      "/media/exercises/hanging_knee_raise/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Hang from a chin-up bar with both arms extended at arms length in top of you using either a wide grip or a medium grip. The legs should be straight down with the pelvis rolled slightly backwards. This will be your starting position.",
-      "Raise your legs until the torso makes a 90-degree angle with the legs. Exhale as you perform this movement and hold the contraction for a second or so.",
-      "Go back slowly to the starting position as you breathe in.",
-      "Repeat for the recommended amount of repetitions."
+      "Hang from a stable bar with your arms straight and your body still.",
+      "Bend both knees and draw them toward your chest, gently curling your hips up.",
+      "Lower slowly to a still hang."
     ]
   },
   "cable_fly": {
-    "dbId": "Cable_Crossover",
-    "dbName": "Cable Crossover",
-    "frames": [
-      "/media/exercises/cable_fly/0.jpg",
-      "/media/exercises/cable_fly/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "To get yourself into the starting position, place the pulleys on a high position (above your head), select the resistance to be used and hold the pulleys in each hand.",
-      "Step forward in front of an imaginary straight line between both pulleys while pulling your arms together in front of you. Your torso should have a small forward bend from the waist. This will be your starting position.",
-      "With a slight bend on your elbows in order to prevent stress at the biceps tendon, extend your arms to the side (straight out at both sides) in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms and torso should remain stationary; the movement should only occur at the shoulder joint.",
-      "Return your arms back to the starting position as you breathe out. Make sure to use the same arc of motion used to lower the weights.",
-      "Hold for a second at the starting position and repeat the movement for the prescribed amount of repetitions."
+      "Set both pulleys at chest height. Hold a handle in each hand and step forward with one foot.",
+      "With slightly bent elbows, sweep your hands together in front of your chest.",
+      "Open your arms slowly until you feel a comfortable stretch."
     ]
   },
   "face_pull": {
     "dbId": "Face_Pull",
     "dbName": "Face Pull",
-    "frames": [
-      "/media/exercises/face_pull/0.jpg",
-      "/media/exercises/face_pull/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
     ]
@@ -325,10 +257,7 @@
   "one_arm_dumbbell_row": {
     "dbId": "One-Arm_Dumbbell_Row",
     "dbName": "One-Arm Dumbbell Row",
-    "frames": [
-      "/media/exercises/one_arm_dumbbell_row/0.jpg",
-      "/media/exercises/one_arm_dumbbell_row/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Choose a flat bench and place a dumbbell on each side of it.",
       "Place the right leg on top of the end of the bench, bend your torso forward from the waist until your upper body is parallel to the floor, and place your right hand on the other end of the bench for support.",
@@ -340,27 +269,22 @@
     ]
   },
   "barbell_bench_press": {
-    "dbId": "Decline_Barbell_Bench_Press",
-    "dbName": "Decline Barbell Bench Press",
     "frames": [
-      "/media/exercises/barbell_bench_press/0.jpg",
-      "/media/exercises/barbell_bench_press/1.jpg"
+      "/media/exercises/0042-tension.png",
+      "/media/exercises/0042-relaxation.png"
     ],
     "instructions": [
-      "Secure your legs at the end of the decline bench and slowly lay down on the bench.",
-      "Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. The arms should be perpendicular to the floor. This will be your starting position. Tip: In order to protect your rotator cuff, it is best if you have a spotter help you lift the barbell off the rack.",
-      "As you breathe in, come down slowly until you feel the bar on your lower chest.",
-      "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up).",
-      "Repeat the movement for the prescribed amount of repetitions.",
-      "When you are done, place the bar back in the rack."
+      "Use a flat bench with a spotter or correctly set safety arms. Plant your feet and position your eyes under the bar.",
+      "Grip just outside shoulder width. Lift the bar clear of the rack and steady it over your shoulders.",
+      "Lower the bar toward mid-chest, then press up and slightly back without bouncing. Return the bar to the rack after the last lift."
     ]
   },
   "machine_chest_press": {
     "dbId": "Machine_Bench_Press",
     "dbName": "Machine Bench Press",
     "frames": [
-      "/media/exercises/machine_chest_press/0.jpg",
-      "/media/exercises/machine_chest_press/1.jpg"
+      "/media/exercises/0066-relaxation.png",
+      "/media/exercises/0066-tension.png"
     ],
     "instructions": [
       "Sit down on the Chest Press Machine and select the weight.",
@@ -375,10 +299,7 @@
   "pec_deck": {
     "dbId": "Butterfly",
     "dbName": "Butterfly",
-    "frames": [
-      "/media/exercises/pec_deck/0.jpg",
-      "/media/exercises/pec_deck/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Sit on the machine with your back flat on the pad.",
       "Take hold of the handles. Tip: Your upper arms should be positioned parallel to the floor; adjust the machine accordingly. This will be your starting position.",
@@ -391,8 +312,8 @@
     "dbId": "Dips_-_Chest_Version",
     "dbName": "Dips - Chest Version",
     "frames": [
-      "/media/exercises/dips/0.jpg",
-      "/media/exercises/dips/1.jpg"
+      "/media/exercises/0054-tension.png",
+      "/media/exercises/0054-relaxation.png"
     ],
     "instructions": [
       "For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.",
@@ -402,25 +323,22 @@
     ]
   },
   "push_up": {
-    "dbId": "Pushups",
-    "dbName": "Pushups",
     "frames": [
-      "/media/exercises/push_up/0.jpg",
-      "/media/exercises/push_up/1.jpg"
+      "/media/exercises/0077-tension.png",
+      "/media/exercises/0077-relaxation.png"
     ],
     "instructions": [
-      "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
-      "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
-      "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
-      "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+      "Place your hands just wider than your shoulders and step your feet back. Keep a straight line from head to heels.",
+      "Bend your elbows and lower your chest toward the floor, keeping your hips in line.",
+      "Push through your hands to straighten your arms."
     ]
   },
   "pull_up": {
     "dbId": "Pullups",
     "dbName": "Pullups",
     "frames": [
-      "/media/exercises/pull_up/0.jpg",
-      "/media/exercises/pull_up/1.jpg"
+      "/media/exercises/0087-relaxation.png",
+      "/media/exercises/0087-tension.png"
     ],
     "instructions": [
       "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
@@ -433,10 +351,7 @@
   "barbell_row": {
     "dbId": "Bent_Over_Barbell_Row",
     "dbName": "Bent Over Barbell Row",
-    "frames": [
-      "/media/exercises/barbell_row/0.jpg",
-      "/media/exercises/barbell_row/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
       "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
@@ -448,8 +363,8 @@
     "dbId": "Straight-Arm_Pulldown",
     "dbName": "Straight-Arm Pulldown",
     "frames": [
-      "/media/exercises/straight_arm_pulldown/0.jpg",
-      "/media/exercises/straight_arm_pulldown/1.jpg"
+      "/media/exercises/0092-relaxation.png",
+      "/media/exercises/0092-tension.png"
     ],
     "instructions": [
       "You will start by grabbing the wide bar from the top pulley of a pulldown machine and using a wider than shoulder-width pronated (palms down) grip. Step backwards two feet or so.",
@@ -460,45 +375,25 @@
     ]
   },
   "cable_lateral_raise": {
-    "dbId": "Cable_Seated_Lateral_Raise",
-    "dbName": "Cable Seated Lateral Raise",
-    "frames": [
-      "/media/exercises/cable_lateral_raise/0.jpg",
-      "/media/exercises/cable_lateral_raise/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Stand in the middle of two low pulleys that are opposite to each other and place a flat bench right behind you (in perpendicular fashion to you; the narrow edge of the bench should be the one behind you). Select the weight to be used on each pulley.",
-      "Now sit at the edge of the flat bench behind you with your feet placed in front of your knees.",
-      "Bend forward while keeping your back flat and rest your torso on the thighs.",
-      "Have someone give you the single handles attached to the pulleys. Grasp the left pulley with the right hand and the right pulley with the left after you select your weight. The pulleys should run under your knees and your arms will be extended with palms facing each other and a slight bend at the elbows. This will be the starting position.",
-      "While keeping the arms stationary, raise the upper arms to the sides until they are parallel to the floor and at shoulder height. Exhale during the execution of this movement and hold the contraction for a second.",
-      "Slowly lower your arms to the starting position as you inhale.",
-      "Repeat for the recommended amount of repetitions. Tip: Maintain upper arms perpendicular to torso and a fixed elbow position (10 degree to 30 degree angle) throughout exercise."
+      "Stand sideways to a low pulley and take the handle in the hand farther from it.",
+      "Keep a soft bend in your elbow and raise your arm out to the side to shoulder height.",
+      "Lower slowly without twisting. Turn around to work the other side."
     ]
   },
   "rear_delt_fly": {
-    "dbId": "Reverse_Flyes",
-    "dbName": "Reverse Flyes",
-    "frames": [
-      "/media/exercises/rear_delt_fly/0.jpg",
-      "/media/exercises/rear_delt_fly/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).",
-      "Extend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.",
-      "Maintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.",
-      "The arms should be elevated until they are parallel to the floor.",
-      "Feel the contraction and slowly lower the weights back down to the starting position while inhaling.",
-      "Repeat for the recommended amount of repetitions."
+      "Hold a dumbbell in each hand. Push your hips back and tip forward with a flat back, arms hanging under your chest.",
+      "Keep your elbows slightly bent and lift your arms out to the sides.",
+      "Pause at shoulder level and lower slowly."
     ]
   },
   "arnold_press": {
     "dbId": "Arnold_Dumbbell_Press",
     "dbName": "Arnold Dumbbell Press",
-    "frames": [
-      "/media/exercises/arnold_press/0.jpg",
-      "/media/exercises/arnold_press/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Sit on an exercise bench with back support and hold two dumbbells in front of you at about upper chest level with your palms facing your body and your elbows bent. Tip: Your arms should be next to your torso. The starting position should look like the contracted portion of a dumbbell curl.",
       "Now to perform the movement, raise the dumbbells as you rotate the palms of your hands until they are facing forward.",
@@ -511,8 +406,8 @@
     "dbId": "Dumbbell_Shrug",
     "dbName": "Dumbbell Shrug",
     "frames": [
-      "/media/exercises/dumbbell_shrug/0.jpg",
-      "/media/exercises/dumbbell_shrug/1.jpg"
+      "/media/exercises/0005-relaxation.png",
+      "/media/exercises/0005-tension.png"
     ],
     "instructions": [
       "Stand erect with a dumbbell on each hand (palms facing your torso), arms extended on the sides.",
@@ -525,8 +420,8 @@
     "dbId": "Preacher_Curl",
     "dbName": "Preacher Curl",
     "frames": [
-      "/media/exercises/preacher_curl/0.jpg",
-      "/media/exercises/preacher_curl/1.jpg"
+      "/media/exercises/0239-relaxation.png",
+      "/media/exercises/0239-tension.png"
     ],
     "instructions": [
       "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preacher benches). The palm of your hands should be facing forward and they should be slightly tilted inwards due to the shape of the bar.",
@@ -539,10 +434,7 @@
   "incline_dumbbell_curl": {
     "dbId": "Incline_Dumbbell_Curl",
     "dbName": "Incline Dumbbell Curl",
-    "frames": [
-      "/media/exercises/incline_dumbbell_curl/0.jpg",
-      "/media/exercises/incline_dumbbell_curl/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Sit back on an incline bench with a dumbbell in each hand held at arms length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
       "While holding the upper arm stationary, curl the weights forward while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second.",
@@ -551,28 +443,20 @@
     ]
   },
   "cable_curl": {
-    "dbId": "Cable_Wrist_Curl",
-    "dbName": "Cable Wrist Curl",
     "frames": [
-      "/media/exercises/cable_curl/0.jpg",
-      "/media/exercises/cable_curl/1.jpg"
+      "/media/exercises/0212-relaxation.png",
+      "/media/exercises/0212-tension.png"
     ],
     "instructions": [
-      "Start out by placing a flat bench in front of a low pulley cable that has a straight bar attachment.",
-      "Use your arms to grab the cable bar with a narrow to shoulder width supinated grip (palms up) and bring them up so that your forearms are resting against the top of your thighs. Your wrists should be hanging just beyond your knees.",
-      "Start out by curling your wrist upwards and exhaling. Keep the contraction for a second.",
-      "Slowly lower your wrists back down to the starting position while inhaling.",
-      "Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.",
-      "Repeat for the recommended amount of repetitions."
+      "Face a low pulley and hold the cable bar with palms up. Stand tall with your elbows at your sides.",
+      "Bend your elbows to curl the bar toward your shoulders, keeping your wrists straight.",
+      "Lower the bar slowly until your arms are nearly straight."
     ]
   },
   "skull_crusher": {
     "dbId": "EZ-Bar_Skullcrusher",
     "dbName": "EZ-Bar Skullcrusher",
-    "frames": [
-      "/media/exercises/skull_crusher/0.jpg",
-      "/media/exercises/skull_crusher/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Using a close grip, lift the EZ bar and hold it with your elbows in as you lie on the bench. Your arms should be perpendicular to the floor. This will be your starting position.",
       "Keeping the upper arms stationary, lower the bar by allowing the elbows to flex. Inhale as you perform this portion of the movement. Pause once the bar is directly above the forehead.",
@@ -584,8 +468,8 @@
     "dbId": "Triceps_Pushdown_-_Rope_Attachment",
     "dbName": "Triceps Pushdown - Rope Attachment",
     "frames": [
-      "/media/exercises/rope_pushdown/0.jpg",
-      "/media/exercises/rope_pushdown/1.jpg"
+      "/media/exercises/0206-relaxation.png",
+      "/media/exercises/0206-tension.png"
     ],
     "instructions": [
       "Attach a rope attachment to a high pulley and grab with a neutral grip (palms facing each other).",
@@ -596,41 +480,25 @@
     ]
   },
   "hack_squat": {
-    "dbId": "Hack_Squat",
-    "dbName": "Hack Squat",
-    "frames": [
-      "/media/exercises/hack_squat/0.jpg",
-      "/media/exercises/hack_squat/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Place the back of your torso against the back pad of the machine and hook your shoulders under the shoulder pads provided.",
-      "Position your legs in the platform using a shoulder width medium stance with the toes slightly pointed out. Tip: Keep your head up at all times and also maintain the back on the pad at all times.",
-      "Place your arms on the side handles of the machine and disengage the safety bars (which on most designs is done by moving the side handles from a facing front position to a diagonal position).",
-      "Now straighten your legs without locking the knees. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
-      "Begin to slowly lower the unit by bending the knees as you maintain a straight posture with the head up (back on the pad at all times). Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
-      "Begin to raise the unit as you exhale by pushing the floor with mainly with the heel of your foot as you straighten the legs again and go back to the starting position.",
-      "Repeat for the recommended amount of repetitions."
+      "Stand on the hack squat platform with your feet about shoulder width apart, back on the pad and shoulders under the supports.",
+      "Release the safety catches as shown on the machine. Bend your knees in line with your toes to a comfortable depth.",
+      "Press through both feet to rise. Engage the catches before stepping out."
     ]
   },
   "bulgarian_split_squat": {
-    "dbId": "Split_Squats",
-    "dbName": "Split Squats",
-    "frames": [
-      "/media/exercises/bulgarian_split_squat/0.jpg",
-      "/media/exercises/bulgarian_split_squat/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Being in a standing position. Jump into a split leg position, with one leg forward and one leg back, flexing the knees and lowering your hips slightly as you do so.",
-      "As you descend, immediately reverse direction, standing back up and jumping, reversing the position of your legs. Repeat 5-10 times on each leg."
+      "Stand facing away from a stable bench. Rest the top of your rear foot on it. Start without weights or hold dumbbells at your sides.",
+      "Keep the front foot flat and bend your front knee to lower your hips, leaving the rear foot elevated.",
+      "Push through the front foot to rise. Finish one side before switching."
     ]
   },
   "hip_thrust": {
     "dbId": "Barbell_Hip_Thrust",
     "dbName": "Barbell Hip Thrust",
-    "frames": [
-      "/media/exercises/hip_thrust/0.jpg",
-      "/media/exercises/hip_thrust/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.",
       "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.",
@@ -638,25 +506,22 @@
     ]
   },
   "leg_extension": {
-    "dbId": "Leg_Extensions",
-    "dbName": "Leg Extensions",
     "frames": [
-      "/media/exercises/leg_extension/0.jpg",
-      "/media/exercises/leg_extension/1.jpg"
+      "/media/exercises/0142-relaxation.png",
+      "/media/exercises/0142-tension.png"
     ],
     "instructions": [
-      "For this exercise you will need to use a leg extension machine. First choose your weight and sit on the machine with your legs under the pad (feet pointed forward) and the hands holding the side bars. This will be your starting position. Tip: You will need to adjust the pad so that it falls on top of your lower leg (just above your feet). Also, make sure that your legs form a 90-degree angle between the lower and upper leg. If the angle is less than 90-degrees then that means the knee is over the toes which in turn creates undue stress at the knee joint. If the machine is designed that way, either look for another machine or just make sure that when you start executing the exercise you stop going down once you hit the 90-degree angle.",
-      "Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.",
-      "Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit.",
-      "Repeat for the recommended amount of times."
+      "Sit with your knees aligned with the machine pivot and the roller just above your ankles.",
+      "Keep your back against the pad and straighten your knees smoothly.",
+      "Pause, then lower the roller slowly."
     ]
   },
   "seated_calf_raise": {
     "dbId": "Seated_Calf_Raise",
     "dbName": "Seated Calf Raise",
     "frames": [
-      "/media/exercises/seated_calf_raise/0.jpg",
-      "/media/exercises/seated_calf_raise/1.jpg"
+      "/media/exercises/0279-relaxation.png",
+      "/media/exercises/0279-tension.png"
     ],
     "instructions": [
       "Sit on the machine and place your toes on the lower portion of the platform provided with the heels extending off. Choose the toe positioning of your choice (forward, in, or out) as per the beginning of this chapter.",
@@ -668,41 +533,25 @@
     ]
   },
   "goblet_squat": {
-    "dbId": "Goblet_Squat",
-    "dbName": "Goblet Squat",
-    "frames": [
-      "/media/exercises/goblet_squat/0.jpg",
-      "/media/exercises/goblet_squat/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
-      "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
-      "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+      "Stand with feet about shoulder width apart. Hold one dumbbell upright against your chest with both hands.",
+      "Bend your knees in line with your toes and lower your hips between your feet.",
+      "Keep your chest up and press through both feet to stand."
     ]
   },
   "cable_crunch": {
-    "dbId": "Cable_Crunch",
-    "dbName": "Cable Crunch",
-    "frames": [
-      "/media/exercises/cable_crunch/0.jpg",
-      "/media/exercises/cable_crunch/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Kneel below a high pulley that contains a rope attachment.",
-      "Grasp cable rope attachment and lower the rope until your hands are placed next to your face.",
-      "Flex your hips slightly and allow the weight to hyperextend the lower back. This will be your starting position.",
-      "With the hips stationary, flex the waist as you contract the abs so that the elbows travel towards the middle of the thighs. Exhale as you perform this portion of the movement and hold the contraction for a second.",
-      "Slowly return to the starting position as you inhale. Tip: Make sure that you keep constant tension on the abs throughout the movement. Also, do not choose a weight so heavy that the lower back handles the brunt of the work.",
-      "Repeat for the recommended amount of repetitions."
+      "Kneel facing a high pulley with the ends of the rope beside your head.",
+      "Keep your hips still and curl your ribs toward your hips. Let your arms follow the movement.",
+      "Slowly return to the starting position without arching your lower back."
     ]
   },
   "ab_wheel": {
     "dbId": "Ab_Roller",
     "dbName": "Ab Roller",
-    "frames": [
-      "/media/exercises/ab_wheel/0.jpg",
-      "/media/exercises/ab_wheel/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Hold the Ab Roller with both hands and kneel on the floor.",
       "Now place the ab roller on the floor in front of you so that you are on all your hands and knees (as in a kneeling push up position). This will be your starting position.",
@@ -714,8 +563,8 @@
     "dbId": "Hyperextensions_Back_Extensions",
     "dbName": "Hyperextensions (Back Extensions)",
     "frames": [
-      "/media/exercises/back_extension/0.jpg",
-      "/media/exercises/back_extension/1.jpg"
+      "/media/exercises/0103-tension.png",
+      "/media/exercises/0103-relaxation.png"
     ],
     "instructions": [
       "Lie face down on a hyperextension bench, tucking your ankles securely under the footpads.",
@@ -727,25 +576,20 @@
     ]
   },
   "glute_bridge": {
-    "dbId": "Barbell_Glute_Bridge",
-    "dbName": "Barbell Glute Bridge",
     "frames": [
-      "/media/exercises/glute_bridge/0.jpg",
-      "/media/exercises/glute_bridge/1.jpg"
+      "/media/exercises/0109-relaxation.png",
+      "/media/exercises/0109-tension.png"
     ],
     "instructions": [
-      "Begin seated on the ground with a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise. Roll the bar so that it is directly above your hips, and lay down flat on the floor.",
-      "Begin the movement by driving through with your heels, extending your hips vertically through the bar. Your weight should be supported by your upper back and the heels of your feet.",
-      "Extend as far as possible, then reverse the motion to return to the starting position."
+      "Lie on your back with knees bent, feet flat and arms by your sides.",
+      "Press through both feet and lift your hips until your shoulders, hips and knees line up.",
+      "Pause and lower your hips gently to the floor."
     ]
   },
   "single_leg_glute_bridge": {
     "dbId": "Single_Leg_Glute_Bridge",
     "dbName": "Single Leg Glute Bridge",
-    "frames": [
-      "/media/exercises/single_leg_glute_bridge/0.jpg",
-      "/media/exercises/single_leg_glute_bridge/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Lay on the floor with your feet flat and knees bent.",
       "Raise one leg off of the ground, pulling the knee to your chest. This will be your starting position.",
@@ -756,10 +600,7 @@
   "donkey_kick": {
     "dbId": "Glute_Kickback",
     "dbName": "Glute Kickback",
-    "frames": [
-      "/media/exercises/donkey_kick/0.jpg",
-      "/media/exercises/donkey_kick/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Kneel on the floor or an exercise mat and bend at the waist with your arms extended in front of you (perpendicular to the torso) in order to get into a kneeling push-up position but with the arms spaced at shoulder width. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
       "As you exhale, lift up your right leg until the hamstrings are in line with the back while maintaining the 90-degree angle bend. Contract the glutes throughout this movement and hold the contraction at the top for a second. Tip: At the end of the movement the upper leg should be parallel to the floor while the calf should be perpendicular to it.",
@@ -767,26 +608,31 @@
       "Continue to alternate legs until all of the recommended repetitions have been performed."
     ]
   },
+  "fire_hydrant": {
+    "frames": [],
+    "instructions": [
+      "Start on hands and knees, hands under shoulders and knees under hips.",
+      "Keep one knee bent and lift it to the side without turning your hips.",
+      "Lower slowly and repeat on the other side."
+    ]
+  },
   "cable_glute_kickback": {
-    "dbId": "Glute_Kickback",
-    "dbName": "Glute Kickback",
     "frames": [
-      "/media/exercises/cable_glute_kickback/0.jpg",
-      "/media/exercises/cable_glute_kickback/1.jpg"
+      "/media/exercises/0112-relaxation.png",
+      "/media/exercises/0112-tension.png"
     ],
     "instructions": [
-      "Kneel on the floor or an exercise mat and bend at the waist with your arms extended in front of you (perpendicular to the torso) in order to get into a kneeling push-up position but with the arms spaced at shoulder width. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
-      "As you exhale, lift up your right leg until the hamstrings are in line with the back while maintaining the 90-degree angle bend. Contract the glutes throughout this movement and hold the contraction at the top for a second. Tip: At the end of the movement the upper leg should be parallel to the floor while the calf should be perpendicular to it.",
-      "Go back to the initial position as you inhale and now repeat with the left leg.",
-      "Continue to alternate legs until all of the recommended repetitions have been performed."
+      "Attach an ankle strap to a low pulley. Face the machine and hold the frame for balance.",
+      "Keeping your hips level, move the strapped leg back without arching your lower back.",
+      "Return slowly against the cable. Switch the strap to train the other side."
     ]
   },
   "hip_abduction_machine": {
     "dbId": "Thigh_Abductor",
     "dbName": "Thigh Abductor",
     "frames": [
-      "/media/exercises/hip_abduction_machine/0.jpg",
-      "/media/exercises/hip_abduction_machine/1.jpg"
+      "/media/exercises/0156-relaxation.png",
+      "/media/exercises/0156-tension.png"
     ],
     "instructions": [
       "To begin, sit down on the abductor machine and select a weight you are comfortable with. When your legs are positioned properly, grip the handles on each side. Your entire upper body (from the waist up) should be stationary. This is the starting position.",
@@ -799,8 +645,8 @@
     "dbId": "Thigh_Adductor",
     "dbName": "Thigh Adductor",
     "frames": [
-      "/media/exercises/hip_adduction_machine/0.jpg",
-      "/media/exercises/hip_adduction_machine/1.jpg"
+      "/media/exercises/0157-relaxation.png",
+      "/media/exercises/0157-tension.png"
     ],
     "instructions": [
       "To begin, sit down on the adductor machine and select a weight you are comfortable with. When your legs are positioned properly on the leg pads of the machine, grip the handles on each side. Your entire upper body (from the waist up) should be stationary. This is the starting position.",
@@ -813,8 +659,8 @@
     "dbId": "Plie_Dumbbell_Squat",
     "dbName": "Plie Dumbbell Squat",
     "frames": [
-      "/media/exercises/dumbbell_sumo_squat/0.jpg",
-      "/media/exercises/dumbbell_sumo_squat/1.jpg"
+      "/media/exercises/0152-tension.png",
+      "/media/exercises/0152-relaxation.png"
     ],
     "instructions": [
       "Hold a dumbbell at the base with both hands and stand straight up. Move your legs so that they are wider than shoulder width apart from each other with your knees slightly bent.",
@@ -825,26 +671,17 @@
     ]
   },
   "sumo_deadlift": {
-    "dbId": "Sumo_Deadlift",
-    "dbName": "Sumo Deadlift",
-    "frames": [
-      "/media/exercises/sumo_deadlift/0.jpg",
-      "/media/exercises/sumo_deadlift/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Begin with a bar loaded on the ground. Approach the bar so that the bar intersects the middle of the feet. The feet should be set very wide, near the collars. Bend at the hips to grip the bar. The arms should be directly below the shoulders, inside the legs, and you can use a pronated grip, a mixed grip, or hook grip. Relax the shoulders, which in effect lengthens your arms.",
-      "Take a breath, and then lower your hips, looking forward with your head with your chest up. Drive through the floor, spreading your feet apart, with your weight on the back half of your feet. Extend through the hips and knees.",
-      "As the bar passes through the knees, lean back and drive the hips into the bar, pulling your shoulder blades together.",
-      "Return the weight to the ground by bending at the hips and controlling the weight on the way down."
+      "Stand wide with toes turned slightly out and the bar over the middle of your feet. Bend your hips and knees to grip the bar inside your legs.",
+      "Keep your back flat and the bar close. Push through both feet and straighten your knees and hips to stand tall.",
+      "Move your hips back, then bend your knees to return the bar to the floor."
     ]
   },
   "dumbbell_step_up": {
     "dbId": "Dumbbell_Step_Ups",
     "dbName": "Dumbbell Step Ups",
-    "frames": [
-      "/media/exercises/dumbbell_step_up/0.jpg",
-      "/media/exercises/dumbbell_step_up/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Stand up straight while holding a dumbbell on each hand (palms facing the side of your legs).",
       "Place the right foot on the elevated platform. Step on the platform by extending the hip and the knee of your right leg. Use the heel mainly to lift the rest of your body up and place the foot of the left leg on the platform as well. Breathe out as you execute the force required to come up.",
@@ -853,48 +690,51 @@
     ]
   },
   "dumbbell_reverse_lunge": {
-    "dbId": "Dumbbell_Lunges",
-    "dbName": "Dumbbell Lunges",
-    "frames": [
-      "/media/exercises/dumbbell_reverse_lunge/0.jpg",
-      "/media/exercises/dumbbell_reverse_lunge/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.",
-      "Step forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.",
-      "Using mainly the heel of your foot, push up and go back to the starting position as you exhale.",
-      "Repeat the movement for the recommended amount of repetitions and then perform with the left leg."
+      "Stand with a dumbbell in each hand and your feet hip width apart.",
+      "Step backward with one foot. Bend both knees, keeping your front foot flat.",
+      "Press through the front foot and bring the rear foot forward to stand. Switch sides."
     ]
   },
   "bodyweight_squat": {
     "dbId": "Bodyweight_Squat",
     "dbName": "Bodyweight Squat",
-    "frames": [
-      "/media/exercises/bodyweight_squat/0.jpg",
-      "/media/exercises/bodyweight_squat/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
       "Begin the movement by flexing your knees and hips, sitting back with your hips.",
       "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
     ]
   },
+  "wall_sit": {
+    "frames": [],
+    "instructions": [
+      "Stand with your back against a wall and walk your feet a short distance forward.",
+      "Slide down to a comfortable seated position, with your feet flat and knees over your ankles.",
+      "Breathe steadily as you hold, then press through your feet to slide back up."
+    ]
+  },
   "kettlebell_swing": {
-    "dbId": "One-Arm_Kettlebell_Swings",
-    "dbName": "One-Arm Kettlebell Swings",
-    "frames": [
-      "/media/exercises/kettlebell_swing/0.jpg",
-      "/media/exercises/kettlebell_swing/1.jpg"
-    ],
-    "instructions": []
+    "frames": [],
+    "instructions": [
+      "Stand with your feet apart and grasp the kettlebell with both hands. Bend slightly at the knees and send your hips back.",
+      "Swing the bell back between your legs. Straighten your hips so the bell floats up toward chest height.",
+      "Let it swing back as you move your hips back again. Set it down under control to finish."
+    ]
+  },
+  "kettlebell_sumo_squat": {
+    "frames": [],
+    "instructions": [
+      "Stand with feet wide and toes slightly out. Grip the sides of the kettlebell handle with both hands in front of you.",
+      "Bend your knees in line with your toes and lower your hips between your feet.",
+      "Press through your feet to stand tall."
+    ]
   },
   "cable_pull_through": {
     "dbId": "Pull_Through",
     "dbName": "Pull Through",
-    "frames": [
-      "/media/exercises/cable_pull_through/0.jpg",
-      "/media/exercises/cable_pull_through/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Begin standing a few feet in front of a low pulley with a rope or handle attached. Face away from the machine, straddling the cable, with your feet set wide apart.",
       "Begin the movement by reaching through your legs as far as possible, bending at the hips. Keep your knees slightly bent. Keeping your arms straight, extend through the hip to stand straight up. Avoid pulling upward through the shoulders; all of the motion should originate through the hips."
@@ -904,8 +744,8 @@
     "dbId": "Seated_Leg_Curl",
     "dbName": "Seated Leg Curl",
     "frames": [
-      "/media/exercises/seated_leg_curl/0.jpg",
-      "/media/exercises/seated_leg_curl/1.jpg"
+      "/media/exercises/0119-relaxation.png",
+      "/media/exercises/0119-tension.png"
     ],
     "instructions": [
       "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.",
@@ -916,70 +756,51 @@
     ]
   },
   "dumbbell_romanian_deadlift": {
-    "dbId": "Stiff-Legged_Dumbbell_Deadlift",
-    "dbName": "Stiff-Legged Dumbbell Deadlift",
-    "frames": [
-      "/media/exercises/dumbbell_romanian_deadlift/0.jpg",
-      "/media/exercises/dumbbell_romanian_deadlift/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Grasp a couple of dumbbells holding them by your side at arm's length.",
-      "Stand with your torso straight and your legs spaced using a shoulder width or narrower stance. The knees should be slightly bent. This is your starting position.",
-      "Keeping the knees stationary, lower the dumbbells to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement",
-      "Start bringing your torso up straight again by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.",
-      "Repeat for the recommended amount of repetitions."
+      "Stand with a dumbbell in each hand in front of your thighs. Keep a slight bend in your knees.",
+      "Push your hips back, sliding the weights close to your legs until you feel a stretch behind your thighs.",
+      "Keep your back flat and bring your hips forward to stand."
     ]
   },
   "banded_glute_bridge": {
-    "dbId": "Barbell_Glute_Bridge",
-    "dbName": "Barbell Glute Bridge",
-    "frames": [
-      "/media/exercises/banded_glute_bridge/0.jpg",
-      "/media/exercises/banded_glute_bridge/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Begin seated on the ground with a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise. Roll the bar so that it is directly above your hips, and lay down flat on the floor.",
-      "Begin the movement by driving through with your heels, extending your hips vertically through the bar. Your weight should be supported by your upper back and the heels of your feet.",
-      "Extend as far as possible, then reverse the motion to return to the starting position."
+      "Loop a resistance band just above your knees. Lie on your back with knees bent and feet flat.",
+      "Press your knees gently outward against the band and lift your hips until shoulders, hips and knees line up.",
+      "Lower slowly, keeping tension on the band."
+    ]
+  },
+  "banded_lateral_walk": {
+    "frames": [],
+    "instructions": [
+      "Loop a resistance band above your knees. Stand with feet hip width apart and bend your knees slightly.",
+      "Step sideways and follow with the other foot, keeping the band taut.",
+      "Stay low and take controlled steps back in the other direction."
     ]
   },
   "smith_squat": {
-    "dbId": "Smith_Machine_Squat",
-    "dbName": "Smith Machine Squat",
-    "frames": [
-      "/media/exercises/smith_squat/0.jpg",
-      "/media/exercises/smith_squat/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "To begin, first set the bar on the height that best matches your height. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
-      "Hold on to the bar using both arms at each side (palms facing forward), unlock it and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
-      "Position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
-      "Begin to slowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
-      "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
-      "Repeat for the recommended amount of repetitions."
+      "Set the Smith machine safety stops and position the bar across your upper back. Place your feet slightly forward.",
+      "Unlock the bar and sit down and back, keeping your feet flat and knees in line with your toes.",
+      "Press through your feet to stand. Secure the bar on both hooks before stepping away."
     ]
   },
   "leg_press_high_feet": {
-    "dbId": "Leg_Press",
-    "dbName": "Leg Press",
-    "frames": [
-      "/media/exercises/leg_press_high_feet/0.jpg",
-      "/media/exercises/leg_press_high_feet/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
-      "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
-      "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.",
-      "Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.",
-      "Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."
+      "Sit with your back and hips against the pad. Plant both feet high and wide on the platform.",
+      "Release the safety catches. Bend your knees, stopping before your hips lift from the pad.",
+      "Press through your whole feet without locking your knees. Re-engage the catches after the last press."
     ]
   },
   "dumbbell_bench_press": {
     "dbId": "Dumbbell_Bench_Press",
     "dbName": "Dumbbell Bench Press",
     "frames": [
-      "/media/exercises/dumbbell_bench_press/0.jpg",
-      "/media/exercises/dumbbell_bench_press/1.jpg"
+      "/media/exercises/0055-relaxation.png",
+      "/media/exercises/0055-tension.png"
     ],
     "instructions": [
       "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
@@ -992,10 +813,7 @@
   "incline_push_up": {
     "dbId": "Incline_Push-Up",
     "dbName": "Incline Push-Up",
-    "frames": [
-      "/media/exercises/incline_push_up/0.jpg",
-      "/media/exercises/incline_push_up/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Stand facing bench or sturdy elevated platform. Place hands on edge of bench or platform, slightly wider than shoulder width.",
       "Position forefoot back from bench or platform with arms and body straight. Arms should be perpendicular to body. Keeping body straight, lower chest to edge of box or platform by bending arms.",
@@ -1003,26 +821,17 @@
     ]
   },
   "knee_push_up": {
-    "dbId": "Pushups",
-    "dbName": "Pushups",
-    "frames": [
-      "/media/exercises/knee_push_up/0.jpg",
-      "/media/exercises/knee_push_up/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
-      "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
-      "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
-      "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+      "Place both knees on the floor and hands just wider than your shoulders. Keep a straight line from knees to head.",
+      "Bend your elbows and lower your chest toward the floor, keeping both knees down.",
+      "Press through your hands to straighten your arms."
     ]
   },
   "machine_shoulder_press": {
     "dbId": "Machine_Shoulder_Military_Press",
     "dbName": "Machine Shoulder (Military) Press",
-    "frames": [
-      "/media/exercises/machine_shoulder_press/0.jpg",
-      "/media/exercises/machine_shoulder_press/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Sit down on the Shoulder Press Machine and select the weight.",
       "Grab the handles to your sides as you keep the elbows bent and in line with your torso. This will be your starting position.",
@@ -1035,8 +844,8 @@
     "dbId": "Front_Dumbbell_Raise",
     "dbName": "Front Dumbbell Raise",
     "frames": [
-      "/media/exercises/dumbbell_front_raise/0.jpg",
-      "/media/exercises/dumbbell_front_raise/1.jpg"
+      "/media/exercises/0033-relaxation.png",
+      "/media/exercises/0033-tension.png"
     ],
     "instructions": [
       "Pick a couple of dumbbells and stand with a straight torso and the dumbbells on front of your thighs at arms length with the palms of the hand facing your thighs. This will be your starting position.",
@@ -1046,27 +855,19 @@
     ]
   },
   "overhead_press": {
-    "dbId": "Standing_Military_Press",
-    "dbName": "Standing Military Press",
-    "frames": [
-      "/media/exercises/overhead_press/0.jpg",
-      "/media/exercises/overhead_press/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Start by placing a barbell that is about chest high on a squat rack. Once you have selected the weights, grab the barbell using a pronated (palms facing forward) grip. Make sure to grip the bar wider than shoulder width apart from each other.",
-      "Slightly bend the knees and place the barbell on your collar bone. Lift the barbell up keeping it lying on your chest. Take a step back and position your feet shoulder width apart from each other.",
-      "Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
-      "Lower the bar down to the collarbone slowly as you inhale.",
-      "Lift the bar back up to the starting position as you exhale.",
-      "Repeat for the recommended amount of repetitions."
+      "Stand tall with a barbell at the front of your shoulders and hands just wider than your shoulders.",
+      "Brace your middle and move your chin back slightly. Press straight overhead and bring your head between your arms as the bar clears it.",
+      "Lower slowly to shoulder level without leaning back."
     ]
   },
   "triceps_kickback": {
     "dbId": "Tricep_Dumbbell_Kickback",
     "dbName": "Tricep Dumbbell Kickback",
     "frames": [
-      "/media/exercises/triceps_kickback/0.jpg",
-      "/media/exercises/triceps_kickback/1.jpg"
+      "/media/exercises/0197-relaxation.png",
+      "/media/exercises/0197-tension.png"
     ],
     "instructions": [
       "Start with a dumbbell in each hand and your palms facing your torso. Keep your back straight with a slight bend in the knees and bend forward at the waist. Your torso should be almost parallel to the floor. Make sure to keep your head up. Your upper arms should be close to your torso and parallel to the floor. Your forearms should be pointed towards the floor as you hold the weights. There should be a 90-degree angle formed between your forearm and upper arm. This is your starting position.",
@@ -1079,8 +880,8 @@
     "dbId": "Bench_Dips",
     "dbName": "Bench Dips",
     "frames": [
-      "/media/exercises/bench_dip/0.jpg",
-      "/media/exercises/bench_dip/1.jpg"
+      "/media/exercises/0162-tension.png",
+      "/media/exercises/0162-relaxation.png"
     ],
     "instructions": [
       "For this exercise you will need to place a bench behind your back. With the bench perpendicular to your body, and while looking away from it, hold on to the bench on its edge with the hands fully extended, separated at shoulder width. The legs will be extended forward, bent at the waist and perpendicular to your torso. This will be your starting position.",
@@ -1093,8 +894,8 @@
     "dbId": "Barbell_Deadlift",
     "dbName": "Barbell Deadlift",
     "frames": [
-      "/media/exercises/deadlift/0.jpg",
-      "/media/exercises/deadlift/1.jpg"
+      "/media/exercises/0099-relaxation.png",
+      "/media/exercises/0099-tension.png"
     ],
     "instructions": [
       "Stand in front of a loaded barbell.",
@@ -1108,8 +909,8 @@
     "dbId": "Inverted_Row",
     "dbName": "Inverted Row",
     "frames": [
-      "/media/exercises/inverted_row/0.jpg",
-      "/media/exercises/inverted_row/1.jpg"
+      "/media/exercises/0086-relaxation.png",
+      "/media/exercises/0086-tension.png"
     ],
     "instructions": [
       "Position a bar in a rack to about waist height. You can also use a smith machine.",
@@ -1122,10 +923,7 @@
   "band_pull_apart": {
     "dbId": "Band_Pull_Apart",
     "dbName": "Band Pull Apart",
-    "frames": [
-      "/media/exercises/band_pull_apart/0.jpg",
-      "/media/exercises/band_pull_apart/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Begin with your arms extended straight out in front of you, holding the band with both hands.",
       "Initiate the movement by performing a reverse fly motion, moving your hands out laterally to your sides.",
@@ -1134,27 +932,22 @@
     ]
   },
   "close_grip_pulldown": {
-    "dbId": "Close-Grip_Front_Lat_Pulldown",
-    "dbName": "Close-Grip Front Lat Pulldown",
     "frames": [
-      "/media/exercises/close_grip_pulldown/0.jpg",
-      "/media/exercises/close_grip_pulldown/1.jpg"
+      "/media/exercises/0096-relaxation.png",
+      "/media/exercises/0096-tension.png"
     ],
     "instructions": [
-      "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
-      "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
-      "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
-      "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.",
-      "After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
-      "6. Repeat this motion for the prescribed amount of repetitions."
+      "Attach a close-grip handle to the high pulley. Sit with your thighs under the pad and grip with palms facing each other.",
+      "Lean back slightly and draw your elbows down to bring the handle toward your upper chest.",
+      "Let your arms straighten overhead slowly."
     ]
   },
   "crunch": {
     "dbId": "Crunches",
     "dbName": "Crunches",
     "frames": [
-      "/media/exercises/crunch/0.jpg",
-      "/media/exercises/crunch/1.jpg"
+      "/media/exercises/0291-relaxation.png",
+      "/media/exercises/0291-tension.png"
     ],
     "instructions": [
       "Lie flat on your back with your feet flat on the ground, or resting on a bench with your knees bent at a 90 degree angle. If you are resting your feet on a bench, place them three to four inches apart and point your toes inward so they touch.",
@@ -1169,8 +962,8 @@
     "dbId": "Air_Bike",
     "dbName": "Air Bike",
     "frames": [
-      "/media/exercises/bicycle_crunch/0.jpg",
-      "/media/exercises/bicycle_crunch/1.jpg"
+      "/media/exercises/0284-relaxation.png",
+      "/media/exercises/0284-tension.png"
     ],
     "instructions": [
       "Lie flat on the floor with your lower back pressed to the ground. For this exercise, you will need to put your hands beside your head. Be careful however to not strain with the neck as you perform it. Now lift your shoulders into the crunch position.",
@@ -1184,10 +977,7 @@
   "russian_twist": {
     "dbId": "Russian_Twist",
     "dbName": "Russian Twist",
-    "frames": [
-      "/media/exercises/russian_twist/0.jpg",
-      "/media/exercises/russian_twist/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Lie down on the floor placing your feet either under something that will not move or by having a partner hold them. Your legs should be bent at the knees.",
       "Elevate your upper body so that it creates an imaginary V-shape with your thighs. Your arms should be fully extended in front of you perpendicular to your torso and with the hands clasped. This is the starting position.",
@@ -1200,8 +990,8 @@
     "dbId": "Reverse_Crunch",
     "dbName": "Reverse Crunch",
     "frames": [
-      "/media/exercises/reverse_crunch/0.jpg",
-      "/media/exercises/reverse_crunch/1.jpg"
+      "/media/exercises/0287-relaxation.png",
+      "/media/exercises/0287-tension.png"
     ],
     "instructions": [
       "Lie down on the floor with your legs fully extended and arms to the side of your torso with the palms on the floor. Your arms should be stationary for the entire exercise.",
@@ -1212,50 +1002,38 @@
     ]
   },
   "lying_leg_raise": {
-    "dbId": "Rear_Leg_Raises",
-    "dbName": "Rear Leg Raises",
     "frames": [
-      "/media/exercises/lying_leg_raise/0.jpg",
-      "/media/exercises/lying_leg_raise/1.jpg"
+      "/media/exercises/0021-relaxation.png",
+      "/media/exercises/0021-tension.png"
     ],
     "instructions": [
-      "Place yourself on your hands knees on an exercise mat. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
-      "Extend one leg up and behind you. The knee and hip should both extend. Repeat for 5-10 repetitions, and then switch sides."
+      "Lie on your back with your arms at your sides and legs extended together.",
+      "Keep your lower back against the floor and raise both legs toward the ceiling with knees slightly bent.",
+      "Lower slowly, stopping before your lower back starts to arch."
     ]
   },
   "side_plank": {
-    "dbId": "Side_Bridge",
-    "dbName": "Side Bridge",
     "frames": [
-      "/media/exercises/side_plank/0.jpg",
-      "/media/exercises/side_plank/1.jpg"
-    ],
-    "instructions": []
-  },
-  "dead_bug": {
-    "dbId": "Dead_Bug",
-    "dbName": "Dead Bug",
-    "frames": [
-      "/media/exercises/dead_bug/0.jpg",
-      "/media/exercises/dead_bug/1.jpg"
+      "/media/exercises/0113-tension.png"
     ],
     "instructions": [
-      "Begin lying on your back with your hands extended above you toward the ceiling.",
-      "Bring your feet, knees, and hips up to 90 degrees.",
-      "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.",
-      "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.",
-      "Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch.",
-      "Stay tight and return the working leg to the starting position.",
-      "Repeat on the opposite side, alternating until the set is complete."
+      "Lie on your side with your elbow under your shoulder and feet stacked.",
+      "Press into your forearm and lift your hips to form a straight line from head to feet.",
+      "Breathe steadily as you hold. Lower and repeat on the other side."
+    ]
+  },
+  "dead_bug": {
+    "frames": [],
+    "instructions": [
+      "Lie on your back with arms pointing up and hips and knees bent at right angles.",
+      "Keep your lower back against the floor as you reach one arm overhead and extend the opposite leg.",
+      "Return both to the start, then switch sides."
     ]
   },
   "cable_wood_chop": {
     "dbId": "Standing_Cable_Wood_Chop",
     "dbName": "Standing Cable Wood Chop",
-    "frames": [
-      "/media/exercises/cable_wood_chop/0.jpg",
-      "/media/exercises/cable_wood_chop/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Connect a standard handle to a tower, and move the cable to the highest pulley position.",
       "With your side to the cable, grab the handle with one hand and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable. Your outstretched arm should be aligned with the cable.",
@@ -1268,94 +1046,66 @@
     ]
   },
   "jumping_jacks": {
-    "dbId": "Jumping_Jacks",
-    "dbName": "Jumping Jacks",
     "frames": [],
     "instructions": [
-      "Stand upright with your feet together and arms at your sides. Jump your feet out to the sides while simultaneously raising your arms overhead.",
-      "Jump again to bring your feet back together and your arms back down to your sides, landing softly on the balls of your feet. Repeat at a steady, rhythmic pace.",
-      "Jumping jacks are a simple, equipment-free way to raise your heart rate. A 150 lb person will burn about 300 calories doing jumping jacks continuously for 30 minutes."
+      "Stand with your feet together and arms at your sides.",
+      "Jump your feet apart while raising both arms overhead.",
+      "Land softly and jump back to the starting position."
     ]
   },
   "mountain_climber": {
     "dbId": "Mountain_Climbers",
     "dbName": "Mountain Climbers",
-    "frames": [
-      "/media/exercises/mountain_climber/0.jpg",
-      "/media/exercises/mountain_climber/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Begin in a pushup position, with your weight supported by your hands and toes. Flexing the knee and hip, bring one leg until the knee is approximately under the hip. This will be your starting position.",
       "Explosively reverse the positions of your legs, extending the bent leg until the leg is straight and supported by the toe, and bringing the other foot up with the hip and knee flexed. Repeat in an alternating fashion for 20-30 seconds."
     ]
   },
   "burpee": {
-    "dbId": "Burpees",
-    "dbName": "Burpees",
     "frames": [],
     "instructions": [
-      "Start standing, then squat down and place your hands on the floor in front of you. Kick your feet back into a plank position and perform a push-up.",
-      "Jump your feet back up toward your hands, then explosively jump straight up with your arms overhead, landing softly to reset for the next rep.",
-      "Burpees combine a squat, plank, push-up, and jump into one continuous full-body movement. A 150 lb person will burn around 400 calories doing burpees for 30 minutes."
+      "Squat and place your hands on the floor. Step or jump back into a plank.",
+      "Lower your chest toward the floor and press back up.",
+      "Bring your feet back under you. Stand up or jump and land softly."
     ]
   },
   "jump_rope": {
-    "dbId": "Rope_Jumping",
-    "dbName": "Rope Jumping",
-    "frames": [
-      "/media/exercises/jump_rope/0.jpg",
-      "/media/exercises/jump_rope/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "Hold an end of the rope in each hand. Position the rope behind you on the ground. Raise your arms up and turn the rope over your head bringing it down in front of you. When it reaches the ground, jump over it. Find a good turning pace that can be maintained. Different speeds and techniques can be used to introduce variation.",
-      "Rope jumping is exciting, challenges your coordination, and requires a lot of energy. A 150 lb person will burn about 350 calories jumping rope for 30 minutes, compared to over 450 calories running."
+      "Hold a rope handle in each hand with the rope behind your feet.",
+      "Turn your wrists to swing the rope overhead. Jump just high enough for it to pass under your feet.",
+      "Land softly and keep an even rhythm."
     ]
   },
   "incline_treadmill_walk": {
-    "dbId": "Jogging_Treadmill",
-    "dbName": "Jogging, Treadmill",
-    "frames": [
-      "/media/exercises/incline_treadmill_walk/0.jpg",
-      "/media/exercises/incline_treadmill_walk/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
-      "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than jogging outside. A 150 lb person will burn almost 250 calories jogging for 30 minutes, compared to more than 450 calories running. Maintain proper posture as you jog, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      "Attach the safety clip and start the treadmill at a comfortable walking pace.",
+      "Gradually raise the incline while keeping a walking stride, with one foot always on the belt.",
+      "Stay upright. Reduce the incline and speed gradually and stop the belt before stepping off."
     ]
   },
   "stationary_bike": {
-    "dbId": "Recumbent_Bike",
-    "dbName": "Recumbent Bike",
-    "frames": [
-      "/media/exercises/stationary_bike/0.jpg",
-      "/media/exercises/stationary_bike/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "To begin, seat yourself on the bike and adjust the seat to your height.",
-      "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity.",
-      "Recumbent bikes offer convenience, cardiovascular benefits, and have less impact than other activities. A 150 lb person will burn about 230 calories cycling at a moderate rate for 30 minutes, compared to 450 calories or more running."
+      "Adjust the bike seat so your knee stays slightly bent at the bottom of each pedal stroke.",
+      "Rest your hands lightly on the bars and start pedaling with low resistance.",
+      "Keep a smooth pace and slow down before stopping."
     ]
   },
   "rowing_machine": {
-    "dbId": "Rowing_Stationary",
-    "dbName": "Rowing, Stationary",
-    "frames": [
-      "/media/exercises/rowing_machine/0.jpg",
-      "/media/exercises/rowing_machine/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
-      "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.",
-      "There are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.",
-      "The recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+      "Secure your feet and hold the handle with both hands. Start with knees bent, arms straight and torso tipped slightly forward.",
+      "Push with your legs, lean back slightly, then draw the handle to your lower ribs.",
+      "Straighten your arms, tip forward from the hips, then bend your knees to slide back to the start."
     ]
   },
   "squat_jump": {
     "dbId": "Freehand_Jump_Squat",
     "dbName": "Freehand Jump Squat",
-    "frames": [
-      "/media/exercises/squat_jump/0.jpg",
-      "/media/exercises/squat_jump/1.jpg"
-    ],
+    "frames": [],
     "instructions": [
       "Cross your arms over your chest.",
       "With your head up and your back straight, position your feet at shoulder width.",
