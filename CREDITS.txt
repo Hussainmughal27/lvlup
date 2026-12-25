@@ -1,0 +1,1 @@
+Exercise illustrations by Greg Priday (Everkinetic), https://github.com/everkinetic/data. Dark mode uses inverted drawings. Updated thumbnails adjust contrast and, in dark mode, brightness. Adaptations and review screenshots are shared under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/.
