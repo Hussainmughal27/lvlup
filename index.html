@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="dark" data-theme="dark" data-accent="amber" data-surface="solid">
+<html lang="en" class="dark" data-theme="dark" data-accent="amber">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0A0A0B" />
+  <meta name="theme-color" content="#0c0d0f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Atrova" />
@@ -18,19 +18,17 @@
       var s = JSON.parse(localStorage.getItem("lvlup-theme") || "{}");
       var r = document.documentElement;
       r.setAttribute("data-theme", s.mode === "light" ? "light" : "dark");
-      var T = { solid: "solid,amber", matte: "matte,amber", liquid: "liquid,amber", pink: "matte,pink", blue: "matte,blue", star: "matte,gold", silver: "matte,silver" };
-      var t = (T[s.theme] || T.solid).split(",");
-      r.setAttribute("data-surface", t[0]);
-      r.setAttribute("data-accent", t[1]);
-      r.setAttribute("data-look", T[s.theme] ? s.theme : "solid");
+      var accent = s.theme === "star" ? "gold" : s.theme;
+      r.setAttribute("data-accent", ["pink", "blue", "gold"].includes(accent) ? accent : "amber");
       r.setAttribute("data-font", ["modern", "friendly"].indexOf(s.font) >= 0 ? s.font : "athletic");
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m && s.mode === "light") m.setAttribute("content", "#F4F5F8");
+      if (m && s.mode === "light") m.setAttribute("content", "#ffffff");
     } catch (e) {}
   </script>
   <style>
-    body { background: #0a0a0b; }
-    #splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #0a0a0b; color: #f5f5f3; }
+    body { background: var(--color-bg, #0c0d0f); }
+    [data-theme="light"] #splash { background: white; color: #121418; }
+    #splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #0c0d0f; color: #f6f7f8; }
     #splash svg { width: 96px; height: 96px; }
   </style>
   <title>Atrova — Train sharp. Rise.</title>

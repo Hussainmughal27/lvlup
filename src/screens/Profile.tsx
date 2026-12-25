@@ -5,6 +5,7 @@ import { SpokenText } from '../components/SpokenText';
 import { Button } from '../components/ui/Button';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { AchievementsSheet } from '../components/AchievementsSheet';
+import { Row } from '../components/ui/Row';
 import { ThemeCard } from '../components/ThemeCard';
 import { ReminderCard } from '../components/ReminderCard';
 import { LegalPage } from '../components/LegalPage';
@@ -94,12 +95,12 @@ const MenuRow: React.FC<{
   sub?: string;
   onClick: () => void;
 }> = ({ Icon, label, sub, onClick }) => (
-  <button type="button" onClick={onClick} className="flex min-h-14 w-full items-center gap-3.5 px-4 text-left transition-colors active:bg-elevated">
+  <Row onClick={onClick}>
     <Icon className="h-5 w-5 shrink-0 text-accent" />
     <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{label}</span>
     {sub && <span className="shrink-0 font-mono text-xs text-muted">{sub}</span>}
     <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
-  </button>
+  </Row>
 );
 
 export type ProfileView = 'overview' | 'settings';

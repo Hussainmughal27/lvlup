@@ -16,10 +16,6 @@ const TABS: {
 
 export const TAB_PATHS = TABS.map((tab) => tab.path);
 
-/**
- * Bottom bar. Matte: flat and opaque with an accented active tab. Liquid: a floating pill
- * with a glass lens that slides to the active tab. Styles live in index.css.
- */
 export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => {
   const current: RoutePath =
     route === '/discover' || route === '/music'
@@ -27,14 +23,12 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => 
       : route === '/routines' || route === '/build' || route === '/plan' || route === '/exercises'
         ? '/train'
         : route;
-  const index = Math.max(0, TAB_PATHS.indexOf(current));
   return (
     <nav
       aria-label="Primary"
       className="tabbar fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2"
     >
       <div className="glass-bar grid grid-cols-4">
-        <span aria-hidden="true" className="tab-pill" style={{ transform: `translateX(${index * 100}%)` }} />
         {TABS.map(({ path, labelKey, Icon }) => {
           const active = current === path;
           return (
@@ -51,9 +45,9 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => 
               />
               <Icon
                 strokeWidth={active ? 2.25 : 1.75}
-                className={`h-[22px] w-[22px] transition-colors duration-200 ${active ? 'tab-active-icon text-accent' : 'text-muted'}`}
+                className={`h-[22px] w-[22px] ${active ? 'text-accent' : 'text-muted'}`}
               />
-              <span className={`text-xs leading-none font-semibold transition-colors duration-200 ${active ? 'text-accent' : 'text-muted'}`}>
+              <span className={`text-xs leading-none font-semibold ${active ? 'text-accent' : 'text-muted'}`}>
                 {t(labelKey)}
               </span>
             </button>

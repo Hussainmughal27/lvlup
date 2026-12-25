@@ -41,7 +41,7 @@ export const ExerciseThumbnail: React.FC<{ src?: string }> = ({ src }) => {
       alt=""
       loading="lazy"
       onError={() => setFailedSrc(src)}
-      className="h-full w-full bg-white object-contain p-1 [[data-theme=dark]_&]:invert"
+      className="h-full w-full bg-white object-contain p-1 exercise-thumb"
     />
   );
 };

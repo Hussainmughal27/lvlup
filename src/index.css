@@ -3,14 +3,20 @@
 /* ---------- Design tokens (single source of truth for new UI) ---------- */
 @theme {
   /* Surfaces: three steps you can actually tell apart */
-  --color-bg: #08080a;
-  --color-surface: #111114;
-  --color-elevated: #1a1a1f;
-  --color-line: #2a2a31;
-  --color-accent: #f2994a;
-  --color-accent-ink: #1a0f05;
-  --color-ink: #f5f5f3;
-  --color-muted: #9a9aa4;
+  --color-bg: #0c0d0f;
+  --color-surface: #17191c;
+  --color-elevated: #232529;
+  --color-line: #2c2e32;
+  --color-amber-signal: #ffb339;
+  --color-pink-signal: #f68bb1;
+  --color-blue-signal: #64a8ff;
+  --color-gold-signal: #e5ca6a;
+  --color-signal: var(--color-amber-signal);
+  --color-signal-ink: #121418;
+  --color-accent: var(--color-signal);
+  --color-accent-ink: #121418;
+  --color-ink: #f6f7f8;
+  --color-muted: #a2a6ae;
   --color-danger: #ff5c5c;
 
   /* Type: Barlow Condensed for titles and every number, Inter for reading */
@@ -33,40 +39,36 @@
   --tab-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tab-bar-offset));
   --tab-clearance: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--page-gap));
   --workout-action-height: 56px;
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
-  --dur-base: 240ms;
-  --dur-slow: 320ms;
+  --dur-base: 200ms;
+  --dur-slow: 240ms;
 }
 
 
 /* ---------- Colours: dark / light, one accent per theme ----------
    Default accent is a warm amber. Each theme in src/utils/theme.ts picks one of the accents below. */
 :root { color-scheme: dark; }
+:root[data-accent='pink'] { --color-signal: var(--color-pink-signal); }
+:root[data-accent='blue'] { --color-signal: var(--color-blue-signal); }
+:root[data-accent='gold'] { --color-signal: var(--color-gold-signal); }
 
-:root[data-accent='pink'] { --color-accent: #f472b6; --color-accent-ink: #1f0715; }
-:root[data-accent='blue'] { --color-accent: #5b9dff; --color-accent-ink: #04121f; }
-:root[data-accent='gold'] { --color-accent: #f5c451; --color-accent-ink: #1a1203; }
-:root[data-accent='silver'] { --color-accent: #c9ced8; --color-accent-ink: #11141a; }
-
+/* Keep the bright fill for primary actions. Use deeper tones for text on white. */
 :root[data-theme='light'] {
-  --card-shadow: 0 1px 2px rgb(20 20 30 / 0.05);
   color-scheme: light;
-  --color-bg: #f4f5f8;
-  --color-surface: #ffffff;
-  --color-elevated: #eceef3;
-  --color-line: #dcdfe7;
-  --color-ink: #14151a;
-  --color-muted: #646a7b;
-  --color-danger: #d92f2f;
-  --color-accent: #aa4707;
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f6;
+  --color-elevated: #e9ebee;
+  --color-line: #dfe2e6;
+  --color-ink: #121418;
+  --color-muted: #585e68;
+  --color-danger: #bc2424;
+  --color-accent: #925100;
   --color-accent-ink: #ffffff;
 }
-:root[data-theme='light'][data-accent='pink'] { --color-accent: #c2185b; --color-accent-ink: #ffffff; }
-:root[data-theme='light'][data-accent='blue'] { --color-accent: #1d5fd6; --color-accent-ink: #ffffff; }
-:root[data-theme='light'][data-accent='gold'] { --color-accent: #a16207; --color-accent-ink: #ffffff; }
-:root[data-theme='light'][data-accent='silver'] { --color-accent: #4b5563; --color-accent-ink: #ffffff; }
+:root[data-theme='light'][data-accent='pink'] { --color-accent: #a22f5f; }
+:root[data-theme='light'][data-accent='blue'] { --color-accent: #1658ae; }
+:root[data-theme='light'][data-accent='gold'] { --color-accent: #795700; }
 
 /* ---------- Font sets (Pro): Athletic is the default ---------- */
 :root[data-font='modern'] {
@@ -107,27 +109,20 @@
   button {
     transition:
       transform var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) ease,
-      border-color var(--dur-fast) ease,
       opacity var(--dur-fast) ease;
   }
-  button:not(:disabled):active {
-    transform: scale(0.98);
-  }
-  input, select, textarea {
-    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
-  }
-  /* Colors glide when the theme changes */
-  body, section, header {
-    transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, color var(--dur-base) ease;
-  }
+  button:not(:disabled):active { transform: scale(0.98); }
+  button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 }
+
+.exercise-thumb { filter: contrast(0.88); }
+:root[data-theme='dark'] .exercise-thumb { filter: invert(1) brightness(1.95) contrast(0.82); }
 
 /* ---------- Type scale ---------- */
 /* num-xl: weight, reps, rest timer. num-lg: stats and XP. title: screen titles. */
 @utility num-xl {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 80px;
   line-height: 0.9;
   letter-spacing: -0.02em;
@@ -135,7 +130,7 @@
 }
 @utility num-lg {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 40px;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -283,28 +278,17 @@
 /* Respect "reduce motion" system setting */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* ---------- Surfaces ----------
-   Three styles, chosen in Profile > Appearance > Style (data-surface on <html>):
-   solid  flat cards, no blur, the original dark/light colours
-   matte  (default) frosted glass cards over a soft colour backdrop
-   liquid brighter glass with a coloured backdrop, glass buttons and a floating bar
-
-   Shared class names (every screen uses these, only the look changes):
-   .soft-glass        cards, tiles and chips      .btn-glass / .liquid-ctl  secondary and round buttons
-   .glass-bar         bottom bar (+ .tab-pill, .tab-ind)                     .water-switch  toggle
-   .glass-photo       a photo card with a frosted text panel at the bottom */
-
-/* ----- Solid: the base. Every other style builds on it. ----- */
+/* Flat surfaces for existing cards and controls */
 .soft-glass {
   background: var(--color-surface);
   border-color: var(--color-line);
-  box-shadow: var(--card-shadow);
 }
 .soft-glass[aria-checked='true'],
 .soft-glass[aria-pressed='true'],
@@ -317,7 +301,7 @@
 .liquid-ctl {
   background: var(--color-elevated);
   border: 1px solid var(--color-line);
-  transition: transform 120ms ease, background-color 200ms ease;
+  transition: transform var(--dur-fast) ease;
 }
 .liquid-ctl { border-radius: 9999px; }
 .btn-glass:not(:disabled):active,
@@ -338,19 +322,16 @@
 
 .glass-bar {
   height: var(--tab-bar-height);
-  background: #0a0b0d;
+  background: var(--color-bg);
   border-top: 1px solid var(--color-line);
 }
-:root[data-theme='light'] .glass-bar { background: #fff; }
-.tab-pill { display: none; }
 .tab-ind { transition: opacity 200ms ease; }
-.tab-active-icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-accent) 45%, transparent)); }
-.water-switch { background: var(--color-line); transition: background-color 250ms ease; }
+.water-switch { background: var(--color-line); }
 .water-switch[aria-checked='true'] { background: var(--color-accent); }
 .water-knob {
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
-  transition: transform 300ms cubic-bezier(0.34, 1.4, 0.4, 1);
+  transition: transform 200ms cubic-bezier(0.34, 1.4, 0.4, 1);
 }
 /* Photo card: the picture, a soft dark fade, and the text on a frosted panel */
 .glass-photo { position: relative; overflow: hidden; border-radius: var(--radius-3xl); border: 1px solid var(--color-line); background: var(--color-surface); }
@@ -361,257 +342,17 @@
 
 /* Macro colours (protein / carbs / fat) follow the theme */
 :root {
-  --macro-protein: #f2994a;
+  --macro-protein: #ffb339;
   --macro-carbs: #5bb0e8;
   --macro-fat: #e8c46a;
 }
-:root[data-accent='pink'] { --macro-protein: #f472b6; --macro-carbs: #c084fc; --macro-fat: #fbbf8a; }
-:root[data-accent='blue'] { --macro-protein: #5b9dff; --macro-carbs: #22d3ee; --macro-fat: #a5b4fc; }
-:root[data-accent='gold'] { --macro-protein: #f5c451; --macro-carbs: #8fb4ff; --macro-fat: #f08fa0; }
-:root[data-accent='silver'] { --macro-protein: #e5e8ee; --macro-carbs: #94a3b8; --macro-fat: #64748b; }
+:root[data-accent='pink'] { --macro-protein: #f68bb1; --macro-carbs: #c084fc; --macro-fat: #fbbf8a; }
+:root[data-accent='blue'] { --macro-protein: #64a8ff; --macro-carbs: #22d3ee; --macro-fat: #a5b4fc; }
+:root[data-accent='gold'] { --macro-protein: #e5ca6a; --macro-carbs: #8fb4ff; --macro-fat: #f08fa0; }
 :root[data-theme='light'] { --macro-protein: #c2570c; --macro-carbs: #0e7bb5; --macro-fat: #a16207; }
 :root[data-theme='light'][data-accent='pink'] { --macro-protein: #c2185b; --macro-carbs: #7e3fc4; --macro-fat: #c2610c; }
 :root[data-theme='light'][data-accent='blue'] { --macro-protein: #1d5fd6; --macro-carbs: #0e8aa0; --macro-fat: #5b5bd6; }
 :root[data-theme='light'][data-accent='gold'] { --macro-protein: #a16207; --macro-carbs: #2b5fc4; --macro-fat: #c23a52; }
-:root[data-theme='light'][data-accent='silver'] { --macro-protein: #374151; --macro-carbs: #64748b; --macro-fat: #94a3b8; }
-
-/* ----- Matte: frosted glass over a soft colour backdrop ----- */
-/* Backdrop colours for the glass styles. --blob-1 / --blob-2 are the two cool glows next to the accent one. */
-:root { --blob-1: rgb(92 110 220 / 0.34); --blob-2: rgb(40 170 160 / 0.24); --base: #090a0d; }
-:root[data-accent='pink'] { --blob-1: rgb(150 90 230 / 0.36); --blob-2: rgb(230 90 150 / 0.26); --base: #0d070c; }
-:root[data-accent='blue'] { --blob-1: rgb(60 90 240 / 0.4); --blob-2: rgb(30 190 220 / 0.26); --base: #050913; }
-:root[data-accent='gold'] { --blob-1: rgb(70 80 200 / 0.36); --blob-2: rgb(120 70 200 / 0.28); --base: #060817; }
-:root[data-accent='silver'] { --blob-1: rgb(140 150 175 / 0.3); --blob-2: rgb(90 100 125 / 0.3); --base: #0a0b0e; }
-:root[data-theme='light'] { --blob-1: rgb(110 140 255 / 0.3); --blob-2: rgb(70 200 190 / 0.24); --base: #eceff6; }
-:root[data-theme='light'][data-accent='pink'] { --blob-1: rgb(190 150 255 / 0.34); --blob-2: rgb(255 150 190 / 0.3); --base: #f7eef3; }
-:root[data-theme='light'][data-accent='blue'] { --blob-1: rgb(120 160 255 / 0.36); --blob-2: rgb(90 210 230 / 0.28); --base: #eaf0fa; }
-:root[data-theme='light'][data-accent='gold'] { --blob-1: rgb(150 170 255 / 0.3); --blob-2: rgb(255 200 120 / 0.3); --base: #f5f1e8; }
-:root[data-theme='light'][data-accent='silver'] { --blob-1: rgb(160 170 190 / 0.34); --blob-2: rgb(200 205 215 / 0.4); --base: #eef0f3; }
-
-:root[data-surface='matte'] #wallpaper {
-  display: block;
-  background-color: var(--base);
-  background-image:
-    radial-gradient(65% 38% at 8% 2%, color-mix(in srgb, var(--color-accent) 34%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 36% at 104% 24%, var(--blob-1) 0%, transparent 70%),
-    radial-gradient(70% 38% at -6% 62%, var(--blob-2) 0%, transparent 70%),
-    radial-gradient(70% 40% at 96% 100%, color-mix(in srgb, var(--color-accent) 22%, transparent) 0%, transparent 70%);
-}
-:root[data-theme='light'][data-surface='matte'] #wallpaper {
-  background-image:
-    radial-gradient(65% 38% at 8% 2%, color-mix(in srgb, var(--color-accent) 24%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 36% at 104% 24%, var(--blob-1) 0%, transparent 70%),
-    radial-gradient(70% 38% at -6% 62%, var(--blob-2) 0%, transparent 70%),
-    radial-gradient(70% 40% at 96% 100%, color-mix(in srgb, var(--color-accent) 16%, transparent) 0%, transparent 70%);
-}
-/* Star: a night sky with a few stars that twinkle */
-:root[data-look='star'][data-theme='dark'] #wallpaper::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 8%, #fff, transparent), radial-gradient(1px 1px at 28% 14%, #fff, transparent),
-    radial-gradient(2px 2px at 46% 6%, #f5c451, transparent), radial-gradient(1px 1px at 63% 12%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 82% 9%, #fff, transparent), radial-gradient(1px 1px at 92% 19%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 8% 30%, #fff, transparent), radial-gradient(1px 1px at 36% 36%, #fff, transparent),
-    radial-gradient(2px 2px at 71% 33%, #fff, transparent), radial-gradient(1px 1px at 55% 47%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 19% 58%, #f5c451, transparent), radial-gradient(1px 1px at 88% 52%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 40% 71%, #fff, transparent), radial-gradient(1px 1px at 76% 74%, #fff, transparent),
-    radial-gradient(2px 2px at 10% 86%, #fff, transparent), radial-gradient(1px 1px at 58% 91%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 93% 88%, #f5c451, transparent);
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-@keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
-:root[data-surface='matte'] #wallpaper::after { background: transparent; }
-:root[data-surface='matte'] .app-shell { background: transparent; box-shadow: none; }
-
-:root[data-surface='matte'] .soft-glass,
-:root[data-surface='matte'] .bg-surface:not(.anim-sheet):not(footer):not(.glass-photo) {
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.04) 100%);
-  border-color: rgb(255 255 255 / 0.13);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.14);
-}
-:root[data-surface='matte'][data-theme='light'] .soft-glass,
-:root[data-surface='matte'][data-theme='light'] .bg-surface:not(.anim-sheet):not(footer):not(.glass-photo) {
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.84) 0%, rgb(255 255 255 / 0.52) 100%);
-  border-color: rgb(255 255 255 / 0.9);
-  box-shadow: 0 8px 26px rgb(50 62 110 / 0.12), inset 0 1px 0 #fff;
-}
-:root[data-surface='matte'] .soft-glass[aria-checked='true'],
-:root[data-surface='matte'] .soft-glass[aria-pressed='true'],
-:root[data-surface='matte'] .soft-glass.is-selected {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--color-accent) 24%, transparent), color-mix(in srgb, var(--color-accent) 8%, transparent));
-  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
-}
-:root[data-surface='matte'][data-theme='light'] .soft-glass[aria-checked='true'],
-:root[data-surface='matte'][data-theme='light'] .soft-glass[aria-pressed='true'],
-:root[data-surface='matte'][data-theme='light'] .soft-glass.is-selected {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--color-accent) 20%, #fff), color-mix(in srgb, var(--color-accent) 7%, #fff));
-}
-:root[data-surface='matte'] .btn-glass,
-:root[data-surface='matte'] .liquid-ctl {
-  background: rgb(255 255 255 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
-}
-:root[data-surface='matte'][data-theme='light'] .btn-glass,
-:root[data-surface='matte'][data-theme='light'] .liquid-ctl {
-  background: rgb(255 255 255 / 0.8);
-  border-color: rgb(255 255 255 / 0.95);
-  box-shadow: 0 2px 8px rgb(50 62 110 / 0.1);
-}
-:root[data-surface='matte'] .btn-glass:not(:disabled):active,
-:root[data-surface='matte'] .liquid-ctl:not(:disabled):active { background: rgb(255 255 255 / 0.16); }
-:root[data-surface='matte'] .glass-photo { border-color: rgb(255 255 255 / 0.14); box-shadow: 0 12px 30px rgb(0 0 0 / 0.3); }
-:root[data-surface='matte'] .glass-photo__panel {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  background: rgb(12 13 17 / 0.5);
-}
-
-/* ----- Liquid: brighter glass, colour backdrop, glass buttons, floating bar ----- */
-:root[data-surface='liquid'] {
-  --color-surface: rgb(22 20 30 / 0.5);
-  --color-elevated: rgb(255 255 255 / 0.1);
-  --color-bg: rgb(10 9 16 / 0.35);
-  --color-line: rgb(255 255 255 / 0.13);
-  --color-muted: #b9b7c6;
-}
-:root[data-surface='liquid'][data-theme='light'] {
-  --color-surface: rgb(255 255 255 / 0.58);
-  --color-elevated: rgb(255 255 255 / 0.45);
-  --color-bg: rgb(255 255 255 / 0.34);
-  --color-line: rgb(255 255 255 / 0.8);
-  --color-muted: #3c4150;
-}
-:root[data-surface='liquid'] #wallpaper {
-  display: block;
-  background-color: #0b0912;
-  background-image:
-    radial-gradient(70% 45% at 8% 6%, #2f8f83 0%, transparent 62%),
-    radial-gradient(75% 50% at 95% 12%, #7c3aed 0%, transparent 64%),
-    radial-gradient(80% 50% at 50% 112%, #4c2a85 0%, transparent 68%);
-}
-:root[data-surface='liquid'] #wallpaper::after { background: rgb(0 0 0 / 0.18); }
-:root[data-surface='liquid'][data-theme='light'] #wallpaper {
-  background-color: #f1eef8;
-  background-image:
-    radial-gradient(70% 45% at 8% 6%, #bfe9e2 0%, transparent 62%),
-    radial-gradient(75% 50% at 95% 12%, #d9c8ff 0%, transparent 64%);
-}
-:root[data-surface='liquid'][data-theme='light'] #wallpaper::after { background: transparent; }
-:root[data-surface='liquid'] .app-shell { background: transparent; }
-/* One light blur (14px, no saturate boost) keeps scrolling smooth on a budget phone */
-:root[data-surface='liquid'] .bg-surface:not(.anim-sheet):not(footer):not(.glass-photo),
-:root[data-surface='liquid'] .soft-glass {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 55%), var(--color-surface);
-  border-color: rgb(255 255 255 / 0.16);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 6px 18px rgb(0 0 0 / 0.18);
-}
-:root[data-surface='liquid'] .btn-glass,
-:root[data-surface='liquid'] .liquid-ctl,
-:root[data-surface='liquid'] .soft-glass.rounded-full {
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.05) 55%, rgb(255 255 255 / 0.12));
-  border: 1.5px solid rgb(255 255 255 / 0.28);
-  box-shadow:
-    inset 0 2px 3px rgb(255 255 255 / 0.4),
-    inset 0 -1px 2px rgb(255 255 255 / 0.12),
-    0 4px 12px rgb(0 0 0 / 0.22);
-}
-:root[data-surface='liquid'][data-theme='light'] .btn-glass,
-:root[data-surface='liquid'][data-theme='light'] .liquid-ctl,
-:root[data-surface='liquid'][data-theme='light'] .soft-glass.rounded-full { border-color: rgb(255 255 255 / 0.9); }
-:root[data-surface='liquid'] .soft-glass[aria-checked='true'],
-:root[data-surface='liquid'] .soft-glass[aria-pressed='true'],
-:root[data-surface='liquid'] .soft-glass.is-selected {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 30%, transparent), color-mix(in srgb, var(--color-accent) 12%, transparent));
-  border-color: color-mix(in srgb, var(--color-accent) 65%, transparent);
-}
-:root[data-surface='liquid'] .glass-photo { border-color: rgb(255 255 255 / 0.2); }
-:root[data-surface='liquid'] .glass-photo__panel {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  background: rgb(255 255 255 / 0.1);
-  border-top: 1px solid rgb(255 255 255 / 0.25);
-}
-
-/* Floating pill bar */
-:root[data-surface='liquid'] {
-  --tab-bar-height: 72px;
-  --tab-bar-offset: 12px;
-}
-:root[data-surface='liquid'] .tabbar { padding-inline: var(--page-gap); }
-:root[data-surface='liquid'] .tabbar::before {
-  content: '';
-  position: absolute;
-  inset: -34px 0 0 0;
-  background: linear-gradient(to top, rgb(8 8 12 / 0.85), transparent);
-  pointer-events: none;
-}
-:root[data-surface='liquid'][data-theme='light'] .tabbar::before { background: linear-gradient(to top, rgb(241 238 248 / 0.9), transparent); }
-:root[data-surface='liquid'] .glass-bar {
-  position: relative;
-  padding: 0 6px;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  border-radius: 9999px;
-  background: #15141c;
-  box-shadow: inset 0 1.5px 1px rgb(255 255 255 / 0.18), 0 16px 36px rgb(0 0 0 / 0.4);
-}
-:root[data-surface='liquid'][data-theme='light'] .glass-bar {
-  background: #fff;
-  border-color: #fff;
-  box-shadow: inset 0 1.5px 1px #fff, 0 16px 36px rgb(20 21 26 / 0.14);
-}
-:root[data-surface='liquid'] .tab-ind { display: none; }
-:root[data-surface='liquid'] .tab-active-icon { filter: none; }
-:root[data-surface='liquid'] .tab-pill {
-  display: block;
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 6px;
-  width: calc((100% - 12px) / 4);
-  border-radius: 9999px;
-  pointer-events: none;
-  background: radial-gradient(125% 105% at 28% 22%, rgb(255 255 255 / 0.26) 0%, rgb(255 255 255 / 0.05) 52%, rgb(255 255 255 / 0.12) 100%);
-  border: 1px solid rgb(255 255 255 / 0.32);
-  box-shadow:
-    0 10px 22px -6px rgb(0 0 0 / 0.45),
-    inset 0 2px 3px rgb(255 255 255 / 0.55),
-    inset -2px 0 3px rgb(255 255 255 / 0.3),
-    inset 4px 0 5px -1px rgb(0 195 255 / 0.5),
-    inset 6px 1px 7px -1px rgb(255 65 115 / 0.4),
-    inset 0 -2px 4px rgb(255 255 255 / 0.25);
-  transition: transform 560ms cubic-bezier(0.34, 1.45, 0.4, 1);
-}
-:root[data-surface='liquid'][data-theme='light'] .tab-pill {
-  background: radial-gradient(125% 105% at 28% 22%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.2) 55%, rgb(244 244 248 / 0.7));
-  box-shadow:
-    0 10px 22px -6px rgb(20 21 26 / 0.2),
-    inset 0 2px 3px #fff,
-    inset 4px 0 5px -1px rgb(0 195 255 / 0.5),
-    inset 6px 1px 7px -1px rgb(255 65 115 / 0.4),
-    inset 0 -2px 4px rgb(210 215 235 / 0.7);
-}
-:root[data-surface='liquid'] .water-switch {
-  background: rgb(255 255 255 / 0.1);
-  border: 1.5px solid rgb(255 255 255 / 0.22);
-}
-:root[data-surface='liquid'] .water-switch[aria-checked='true'] {
-  background: color-mix(in srgb, var(--color-accent) 78%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 40%, transparent);
-}
-:root[data-surface='liquid'] .water-knob {
-  background: rgb(255 255 255 / 0.3);
-  border: 1.5px solid rgb(255 255 255 / 0.75);
-  box-shadow: inset 0 -2px 4px rgb(255 255 255 / 0.4), 0 3px 8px rgb(0 0 0 / 0.4);
-}
 
 /* ---------- Chart motion ---------- */
 @keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -633,9 +374,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a0b;
-  color: #f5f5f3;
-  transition: opacity 320ms ease;
+  background: #0c0d0f;
+  color: #f6f7f8;
+  transition: opacity 240ms ease;
 }
 #splash.hide { opacity: 0; pointer-events: none; }
 #splash svg { width: 96px; height: 96px; }
@@ -648,13 +389,12 @@
 /* ---------- Wallpaper layer ---------- */
 #root { position: relative; z-index: 1; }
 
-/* Backdrop layer behind the app: used by the glass themes (Matte, Liquid, Pink, Blue, Star, Silver). */
 #wallpaper {
   position: fixed;
   inset: 0;
   z-index: 0;
   display: none;
-  background-color: #0a0a0b;
+  background-color: #0c0d0f;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

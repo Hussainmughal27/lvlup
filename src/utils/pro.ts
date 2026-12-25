@@ -14,7 +14,7 @@ export type ProFeature =
 export const PRO_PERKS: { title: string; sub: string }[] = [
   { title: 'Every ready-made routine', sub: 'Free includes the first 6' },
   { title: 'Build your plan', sub: 'Goal, days and calories set up for you' },
-  { title: 'All themes and fonts', sub: 'Matte, Liquid, Pink, Blue, Star, Silver' },
+  { title: 'All themes and fonts', sub: 'Blue, Pink, Gold, Space Grotesk and Poppins' },
   { title: 'Choose your start page', sub: 'Open straight into Workout, Analytics and more' },
   { title: 'No ads', sub: 'Small ads show on the free plan' },
 ];
