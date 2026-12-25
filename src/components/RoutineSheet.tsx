@@ -1,3 +1,4 @@
+import { ExerciseThumbnail } from './ExerciseAnimation';
 import React from 'react';
 import { Play, X } from 'lucide-react';
 import { Portal } from './ui/Portal';
@@ -146,14 +147,7 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
                         }`}
                       >
                         <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-elevated">
-                          {pic && (
-                            <img
-                              src={pic}
-                              alt=""
-                              loading="lazy"
-                              className="h-full w-full object-cover"
-                            />
-                          )}
+                          <ExerciseThumbnail src={pic} />
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-bold">{meta?.name ?? e.exerciseId}</p>

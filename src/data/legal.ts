@@ -90,7 +90,7 @@ export const TERMS: LegalSection[] = [
   {
     title: 'Content and credits',
     body: [
-      'The Atrova name, mark and design belong to their owner. Exercise pictures and instructions come from the open Free Exercise DB (public domain), and some images may be added by the app\'s makers.',
+      'The Atrova name, mark and design belong to their owner. Exercise instructions include public domain data from Free Exercise DB. Exercise illustrations by Greg Priday (Everkinetic), https://github.com/everkinetic/data, are reproduced unchanged under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.',
       'Photos you add, such as a wallpaper, are your responsibility. Use only pictures you have the right to use.',
     ],
   },

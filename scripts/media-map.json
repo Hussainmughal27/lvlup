@@ -1,398 +1,165 @@
 {
-  "incline_dumbbell_press": {
-    "dbId": null,
-    "search": "incline dumbbell press"
-  },
-  "lat_pulldown": {
-    "dbId": "Wide-Grip_Lat_Pulldown",
-    "search": "lat pulldown"
-  },
-  "seated_cable_row": {
-    "dbId": null,
-    "search": "seated cable rows"
-  },
-  "lateral_raise": {
-    "dbId": null,
-    "search": "side lateral raise"
-  },
-  "biceps_curl": {
-    "dbId": null,
-    "search": "dumbbell bicep curl"
-  },
-  "triceps_pushdown": {
-    "dbId": null,
-    "search": "triceps pushdown"
-  },
-  "squat": {
-    "dbId": null,
-    "search": "barbell squat"
-  },
-  "romanian_deadlift": {
-    "dbId": null,
-    "search": "romanian deadlift"
-  },
-  "leg_curl": {
-    "dbId": null,
-    "search": "lying leg curls"
-  },
-  "calf_raise": {
-    "dbId": null,
-    "search": "standing calf raises"
-  },
-  "plank": {
-    "dbId": null,
-    "search": "plank"
-  },
-  "dumbbell_shoulder_press": {
-    "dbId": null,
-    "search": "dumbbell shoulder press"
-  },
-  "flat_chest_press": {
-    "dbId": null,
-    "search": "dumbbell bench press"
-  },
-  "assisted_pull_up": {
-    "dbId": "Band_Assisted_Pull-Up",
-    "search": "assisted pull-up"
-  },
-  "chest_supported_row": {
-    "dbId": null,
-    "search": "incline bench pull"
-  },
-  "hammer_curl": {
-    "dbId": null,
-    "search": "hammer curls"
-  },
-  "overhead_triceps_extension": {
-    "dbId": "Triceps_Overhead_Extension_with_Rope",
-    "search": "overhead triceps extension"
-  },
-  "leg_press": {
-    "dbId": null,
-    "search": "leg press"
-  },
-  "walking_lunge": {
-    "dbId": "Bodyweight_Walking_Lunge",
-    "search": "walking lunge"
-  },
-  "hanging_knee_raise": {
-    "dbId": null,
-    "search": "hanging leg raise"
-  },
-  "cable_fly": {
-    "dbId": null,
-    "search": "cable crossover"
-  },
-  "face_pull": {
-    "dbId": null,
-    "search": "face pull"
-  },
-  "one_arm_dumbbell_row": {
-    "dbId": null,
-    "search": "one arm dumbbell row"
-  },
-  "barbell_bench_press": {
-    "dbId": null,
-    "search": "barbell bench press"
-  },
-  "machine_chest_press": {
-    "dbId": null,
-    "search": "machine bench press"
-  },
-  "pec_deck": {
-    "dbId": null,
-    "search": "butterfly"
-  },
-  "dips": {
-    "dbId": null,
-    "search": "dips chest"
-  },
-  "push_up": {
-    "dbId": null,
-    "search": "pushups"
-  },
-  "pull_up": {
-    "dbId": null,
-    "search": "pullups"
-  },
-  "barbell_row": {
-    "dbId": null,
-    "search": "bent over barbell row"
-  },
-  "straight_arm_pulldown": {
-    "dbId": null,
-    "search": "straight arm pulldown"
-  },
-  "cable_lateral_raise": {
-    "dbId": null,
-    "search": "cable lateral raise"
-  },
-  "rear_delt_fly": {
-    "dbId": null,
-    "search": "reverse flyes"
-  },
-  "arnold_press": {
-    "dbId": null,
-    "search": "arnold dumbbell press"
-  },
-  "dumbbell_shrug": {
-    "dbId": null,
-    "search": "dumbbell shrug"
-  },
-  "preacher_curl": {
-    "dbId": null,
-    "search": "preacher curl"
-  },
-  "incline_dumbbell_curl": {
-    "dbId": null,
-    "search": "incline dumbbell curl"
-  },
-  "cable_curl": {
-    "dbId": null,
-    "search": "cable curl"
-  },
-  "skull_crusher": {
-    "dbId": null,
-    "search": "skullcrusher"
-  },
-  "rope_pushdown": {
-    "dbId": null,
-    "search": "triceps pushdown rope attachment"
-  },
-  "hack_squat": {
-    "dbId": null,
-    "search": "hack squat"
-  },
-  "bulgarian_split_squat": {
-    "dbId": null,
-    "search": "split squat"
-  },
-  "hip_thrust": {
-    "dbId": null,
-    "search": "hip thrust"
-  },
-  "leg_extension": {
-    "dbId": null,
-    "search": "leg extensions"
-  },
-  "seated_calf_raise": {
-    "dbId": null,
-    "search": "seated calf raise"
-  },
-  "goblet_squat": {
-    "dbId": null,
-    "search": "goblet squat"
-  },
-  "cable_crunch": {
-    "dbId": null,
-    "search": "cable crunch"
-  },
-  "ab_wheel": {
-    "dbId": null,
-    "search": "ab roller"
-  },
-  "back_extension": {
-    "dbId": null,
-    "search": "hyperextensions"
-  },
-  "glute_bridge": {
-    "dbId": null,
-    "search": "glute bridge"
-  },
-  "single_leg_glute_bridge": {
-    "dbId": null,
-    "search": "single leg glute bridge"
-  },
-  "donkey_kick": {
-    "dbId": "Glute_Kickback",
-    "search": "donkey kicks"
-  },
-  "fire_hydrant": {
-    "dbId": null,
-    "search": "fire hydrant"
-  },
-  "cable_glute_kickback": {
-    "dbId": null,
-    "search": "glute kickback"
-  },
-  "hip_abduction_machine": {
-    "dbId": null,
-    "search": "thigh abductor"
-  },
-  "hip_adduction_machine": {
-    "dbId": null,
-    "search": "thigh adductor"
-  },
-  "dumbbell_sumo_squat": {
-    "dbId": null,
-    "search": "plie dumbbell squat"
-  },
-  "sumo_deadlift": {
-    "dbId": null,
-    "search": "sumo deadlift"
-  },
-  "dumbbell_step_up": {
-    "dbId": null,
-    "search": "dumbbell step ups"
-  },
-  "dumbbell_reverse_lunge": {
-    "dbId": null,
-    "search": "dumbbell lunges"
-  },
-  "bodyweight_squat": {
-    "dbId": null,
-    "search": "bodyweight squat"
-  },
-  "wall_sit": {
-    "dbId": null,
-    "search": "wall sit"
-  },
-  "kettlebell_swing": {
-    "dbId": null,
-    "search": "kettlebell swing"
-  },
-  "kettlebell_sumo_squat": {
-    "dbId": null,
-    "search": "sumo squat kettlebell"
-  },
-  "cable_pull_through": {
-    "dbId": null,
-    "search": "pull through"
-  },
-  "seated_leg_curl": {
-    "dbId": null,
-    "search": "seated leg curl"
-  },
-  "dumbbell_romanian_deadlift": {
-    "dbId": null,
-    "search": "stiff legged dumbbell deadlift"
-  },
-  "banded_glute_bridge": {
-    "dbId": null,
-    "search": "glute bridge"
-  },
-  "banded_lateral_walk": {
-    "dbId": null,
-    "search": "lateral band walk"
-  },
-  "smith_squat": {
-    "dbId": null,
-    "search": "smith machine squat"
-  },
-  "leg_press_high_feet": {
-    "dbId": null,
-    "search": "leg press"
-  },
-  "dumbbell_bench_press": {
-    "dbId": null,
-    "search": "dumbbell bench press"
-  },
-  "incline_push_up": {
-    "dbId": null,
-    "search": "incline push up"
-  },
-  "knee_push_up": {
-    "dbId": null,
-    "search": "push ups"
-  },
-  "machine_shoulder_press": {
-    "dbId": null,
-    "search": "machine shoulder press"
-  },
-  "dumbbell_front_raise": {
-    "dbId": null,
-    "search": "front dumbbell raise"
-  },
-  "overhead_press": {
-    "dbId": null,
-    "search": "standing military press"
-  },
-  "triceps_kickback": {
-    "dbId": null,
-    "search": "tricep dumbbell kickback"
-  },
-  "bench_dip": {
-    "dbId": null,
-    "search": "bench dips"
-  },
-  "deadlift": {
-    "dbId": null,
-    "search": "barbell deadlift"
-  },
-  "inverted_row": {
-    "dbId": null,
-    "search": "inverted row"
-  },
-  "band_pull_apart": {
-    "dbId": null,
-    "search": "band pull apart"
-  },
-  "close_grip_pulldown": {
-    "dbId": null,
-    "search": "close grip lat pulldown"
-  },
-  "crunch": {
-    "dbId": null,
-    "search": "crunches"
-  },
-  "bicycle_crunch": {
-    "dbId": "Air_Bike",
-    "search": "bicycle crunch"
-  },
-  "russian_twist": {
-    "dbId": null,
-    "search": "russian twist"
-  },
-  "reverse_crunch": {
-    "dbId": null,
-    "search": "reverse crunch"
-  },
-  "lying_leg_raise": {
-    "dbId": null,
-    "search": "leg raise"
-  },
-  "side_plank": {
-    "dbId": null,
-    "search": "side bridge"
-  },
-  "dead_bug": {
-    "dbId": null,
-    "search": "dead bug"
-  },
-  "cable_wood_chop": {
-    "dbId": null,
-    "search": "wood chop"
-  },
-  "jumping_jacks": {
-    "dbId": null,
-    "search": "jumping jacks"
-  },
-  "mountain_climber": {
-    "dbId": null,
-    "search": "mountain climbers"
-  },
-  "burpee": {
-    "dbId": null,
-    "search": "burpee"
-  },
-  "jump_rope": {
-    "dbId": null,
-    "search": "rope jumping"
-  },
-  "incline_treadmill_walk": {
-    "dbId": null,
-    "search": "treadmill"
-  },
-  "stationary_bike": {
-    "dbId": "Recumbent_Bike",
-    "search": "stationary bike"
-  },
-  "rowing_machine": {
-    "dbId": null,
-    "search": "rowing stationary"
-  },
-  "squat_jump": {
-    "dbId": null,
-    "search": "jump squat"
-  }
+  "incline_dumbbell_press": [
+    "0080-relaxation.png",
+    "0080-tension.png"
+  ],
+  "seated_cable_row": [
+    "0025-relaxation.png",
+    "0025-tension.png"
+  ],
+  "lateral_raise": [
+    "0018-relaxation.png",
+    "0018-tension.png"
+  ],
+  "biceps_curl": [
+    "0224-relaxation.png",
+    "0224-tension.png"
+  ],
+  "triceps_pushdown": [
+    "0205-relaxation.png",
+    "0205-tension.png"
+  ],
+  "romanian_deadlift": [
+    "0118-tension.png",
+    "0118-relaxation.png"
+  ],
+  "leg_curl": [
+    "0117-relaxation.png",
+    "0117-tension.png"
+  ],
+  "flat_chest_press": [
+    "0055-relaxation.png",
+    "0055-tension.png"
+  ],
+  "hammer_curl": [
+    "0227-relaxation.png",
+    "0227-tension.png"
+  ],
+  "leg_press": [
+    "0127-tension.png",
+    "0127-relaxation.png"
+  ],
+  "barbell_bench_press": [
+    "0042-tension.png",
+    "0042-relaxation.png"
+  ],
+  "machine_chest_press": [
+    "0066-relaxation.png",
+    "0066-tension.png"
+  ],
+  "dips": [
+    "0054-tension.png",
+    "0054-relaxation.png"
+  ],
+  "push_up": [
+    "0077-tension.png",
+    "0077-relaxation.png"
+  ],
+  "pull_up": [
+    "0087-relaxation.png",
+    "0087-tension.png"
+  ],
+  "straight_arm_pulldown": [
+    "0092-relaxation.png",
+    "0092-tension.png"
+  ],
+  "dumbbell_shrug": [
+    "0005-relaxation.png",
+    "0005-tension.png"
+  ],
+  "preacher_curl": [
+    "0239-relaxation.png",
+    "0239-tension.png"
+  ],
+  "cable_curl": [
+    "0212-relaxation.png",
+    "0212-tension.png"
+  ],
+  "rope_pushdown": [
+    "0206-relaxation.png",
+    "0206-tension.png"
+  ],
+  "leg_extension": [
+    "0142-relaxation.png",
+    "0142-tension.png"
+  ],
+  "seated_calf_raise": [
+    "0279-relaxation.png",
+    "0279-tension.png"
+  ],
+  "back_extension": [
+    "0103-tension.png",
+    "0103-relaxation.png"
+  ],
+  "glute_bridge": [
+    "0109-relaxation.png",
+    "0109-tension.png"
+  ],
+  "cable_glute_kickback": [
+    "0112-relaxation.png",
+    "0112-tension.png"
+  ],
+  "hip_abduction_machine": [
+    "0156-relaxation.png",
+    "0156-tension.png"
+  ],
+  "hip_adduction_machine": [
+    "0157-relaxation.png",
+    "0157-tension.png"
+  ],
+  "dumbbell_sumo_squat": [
+    "0152-tension.png",
+    "0152-relaxation.png"
+  ],
+  "seated_leg_curl": [
+    "0119-relaxation.png",
+    "0119-tension.png"
+  ],
+  "dumbbell_bench_press": [
+    "0055-relaxation.png",
+    "0055-tension.png"
+  ],
+  "dumbbell_front_raise": [
+    "0033-relaxation.png",
+    "0033-tension.png"
+  ],
+  "triceps_kickback": [
+    "0197-relaxation.png",
+    "0197-tension.png"
+  ],
+  "bench_dip": [
+    "0162-tension.png",
+    "0162-relaxation.png"
+  ],
+  "deadlift": [
+    "0099-relaxation.png",
+    "0099-tension.png"
+  ],
+  "inverted_row": [
+    "0086-relaxation.png",
+    "0086-tension.png"
+  ],
+  "close_grip_pulldown": [
+    "0096-relaxation.png",
+    "0096-tension.png"
+  ],
+  "crunch": [
+    "0291-relaxation.png",
+    "0291-tension.png"
+  ],
+  "bicycle_crunch": [
+    "0284-relaxation.png",
+    "0284-tension.png"
+  ],
+  "reverse_crunch": [
+    "0287-relaxation.png",
+    "0287-tension.png"
+  ],
+  "lying_leg_raise": [
+    "0021-relaxation.png",
+    "0021-tension.png"
+  ],
+  "side_plank": [
+    "0113-tension.png"
+  ]
 }

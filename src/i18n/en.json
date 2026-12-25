@@ -168,7 +168,7 @@
     "showLess": "Show fewer steps",
     "tapToPause": "Tap to pause",
     "tapToPlay": "Tap to play",
-    "noMedia": "No photos for this exercise yet"
+    "noMedia": "Written guide · Follow the steps below"
   },
   "progress": {
     "title": "Progress",
@@ -276,7 +276,7 @@
     "aboutTitle": "About",
     "version": "Version",
     "versionValue": "Foundation build",
-    "credit": "Exercise photos and instructions: Free Exercise DB (Unlicense).",
+    "credit": "Illustrations by Everkinetic (CC BY-SA 4.0). Instructions adapted from Free Exercise DB (Unlicense).",
     "youTitle": "You",
     "name": "Name",
     "age": "Age",

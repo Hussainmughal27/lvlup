@@ -29,8 +29,7 @@
         "/audio/lateral_raise-cue-1.mp3",
         "/audio/lateral_raise-cue-2.mp3",
         "/audio/lateral_raise-cue-3.mp3"
-      ],
-      "howto": "/audio/lateral_raise-howto.mp3"
+      ]
     },
     "biceps_curl": {
       "cue": [
@@ -53,16 +52,14 @@
         "/audio/squat-cue-1.mp3",
         "/audio/squat-cue-2.mp3",
         "/audio/squat-cue-3.mp3"
-      ],
-      "howto": "/audio/squat-howto.mp3"
+      ]
     },
     "romanian_deadlift": {
       "cue": [
         "/audio/romanian_deadlift-cue-1.mp3",
         "/audio/romanian_deadlift-cue-2.mp3",
         "/audio/romanian_deadlift-cue-3.mp3"
-      ],
-      "howto": "/audio/romanian_deadlift-howto.mp3"
+      ]
     },
     "leg_curl": {
       "cue": [
@@ -85,8 +82,7 @@
         "/audio/plank-cue-1.mp3",
         "/audio/plank-cue-2.mp3",
         "/audio/plank-cue-3.mp3"
-      ],
-      "howto": "/audio/plank-howto.mp3"
+      ]
     },
     "dumbbell_shoulder_press": {
       "cue": [
@@ -109,16 +105,14 @@
         "/audio/assisted_pull_up-cue-1.mp3",
         "/audio/assisted_pull_up-cue-2.mp3",
         "/audio/assisted_pull_up-cue-3.mp3"
-      ],
-      "howto": "/audio/assisted_pull_up-howto.mp3"
+      ]
     },
     "chest_supported_row": {
       "cue": [
         "/audio/chest_supported_row-cue-1.mp3",
         "/audio/chest_supported_row-cue-2.mp3",
         "/audio/chest_supported_row-cue-3.mp3"
-      ],
-      "howto": "/audio/chest_supported_row-howto.mp3"
+      ]
     },
     "hammer_curl": {
       "cue": [
@@ -149,24 +143,21 @@
         "/audio/walking_lunge-cue-1.mp3",
         "/audio/walking_lunge-cue-2.mp3",
         "/audio/walking_lunge-cue-3.mp3"
-      ],
-      "howto": "/audio/walking_lunge-howto.mp3"
+      ]
     },
     "hanging_knee_raise": {
       "cue": [
         "/audio/hanging_knee_raise-cue-1.mp3",
         "/audio/hanging_knee_raise-cue-2.mp3",
         "/audio/hanging_knee_raise-cue-3.mp3"
-      ],
-      "howto": "/audio/hanging_knee_raise-howto.mp3"
+      ]
     },
     "cable_fly": {
       "cue": [
         "/audio/cable_fly-cue-1.mp3",
         "/audio/cable_fly-cue-2.mp3",
         "/audio/cable_fly-cue-3.mp3"
-      ],
-      "howto": "/audio/cable_fly-howto.mp3"
+      ]
     },
     "face_pull": {
       "cue": [
@@ -189,8 +180,7 @@
         "/audio/barbell_bench_press-cue-1.mp3",
         "/audio/barbell_bench_press-cue-2.mp3",
         "/audio/barbell_bench_press-cue-3.mp3"
-      ],
-      "howto": "/audio/barbell_bench_press-howto.mp3"
+      ]
     },
     "machine_chest_press": {
       "cue": [
@@ -221,8 +211,7 @@
         "/audio/push_up-cue-1.mp3",
         "/audio/push_up-cue-2.mp3",
         "/audio/push_up-cue-3.mp3"
-      ],
-      "howto": "/audio/push_up-howto.mp3"
+      ]
     },
     "pull_up": {
       "cue": [
@@ -253,16 +242,14 @@
         "/audio/cable_lateral_raise-cue-1.mp3",
         "/audio/cable_lateral_raise-cue-2.mp3",
         "/audio/cable_lateral_raise-cue-3.mp3"
-      ],
-      "howto": "/audio/cable_lateral_raise-howto.mp3"
+      ]
     },
     "rear_delt_fly": {
       "cue": [
         "/audio/rear_delt_fly-cue-1.mp3",
         "/audio/rear_delt_fly-cue-2.mp3",
         "/audio/rear_delt_fly-cue-3.mp3"
-      ],
-      "howto": "/audio/rear_delt_fly-howto.mp3"
+      ]
     },
     "arnold_press": {
       "cue": [
@@ -301,8 +288,7 @@
         "/audio/cable_curl-cue-1.mp3",
         "/audio/cable_curl-cue-2.mp3",
         "/audio/cable_curl-cue-3.mp3"
-      ],
-      "howto": "/audio/cable_curl-howto.mp3"
+      ]
     },
     "skull_crusher": {
       "cue": [
@@ -325,16 +311,14 @@
         "/audio/hack_squat-cue-1.mp3",
         "/audio/hack_squat-cue-2.mp3",
         "/audio/hack_squat-cue-3.mp3"
-      ],
-      "howto": "/audio/hack_squat-howto.mp3"
+      ]
     },
     "bulgarian_split_squat": {
       "cue": [
         "/audio/bulgarian_split_squat-cue-1.mp3",
         "/audio/bulgarian_split_squat-cue-2.mp3",
         "/audio/bulgarian_split_squat-cue-3.mp3"
-      ],
-      "howto": "/audio/bulgarian_split_squat-howto.mp3"
+      ]
     },
     "hip_thrust": {
       "cue": [
@@ -349,8 +333,7 @@
         "/audio/leg_extension-cue-1.mp3",
         "/audio/leg_extension-cue-2.mp3",
         "/audio/leg_extension-cue-3.mp3"
-      ],
-      "howto": "/audio/leg_extension-howto.mp3"
+      ]
     },
     "seated_calf_raise": {
       "cue": [
@@ -365,16 +348,14 @@
         "/audio/goblet_squat-cue-1.mp3",
         "/audio/goblet_squat-cue-2.mp3",
         "/audio/goblet_squat-cue-3.mp3"
-      ],
-      "howto": "/audio/goblet_squat-howto.mp3"
+      ]
     },
     "cable_crunch": {
       "cue": [
         "/audio/cable_crunch-cue-1.mp3",
         "/audio/cable_crunch-cue-2.mp3",
         "/audio/cable_crunch-cue-3.mp3"
-      ],
-      "howto": "/audio/cable_crunch-howto.mp3"
+      ]
     },
     "ab_wheel": {
       "cue": [
