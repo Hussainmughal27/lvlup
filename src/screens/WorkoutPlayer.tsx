@@ -9,6 +9,7 @@ import { PlateCalculatorSheet } from '../components/player/PlateCalculatorSheet'
 import { RestBar } from '../components/player/RestBar';
 import { CameraSheet, CapturedMedia } from '../components/creator/CameraSheet';
 import { ClipsSheet } from '../components/creator/ClipsSheet';
+import { Sheet } from '../components/ui/Sheet';
 import { Button } from '../components/ui/Button';
 import { sessionName } from '../utils/sessionName';
 import { t } from '../i18n';
@@ -26,6 +27,8 @@ import {
 } from '../types/fitness';
 import { pickInputRoast, pickMessage, pickZeroRoast } from '../utils/messages';
 import {
+  computeSessionVolumeKg,
+  formatVolume,
   getExerciseById,
   getExerciseLoadType,
   getWeightIncrementKg,
@@ -60,7 +63,7 @@ const Elapsed: React.FC<{ since: number }> = ({ since }) => {
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
   const text = h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
-  return <span className="font-mono">{text}</span>;
+  return <span>{text.padStart(5, '0')}</span>;
 };
 
 export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
@@ -472,6 +475,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
   const totalSets = session.exercises.reduce((acc, ex) => acc + ex.sets.length, 0);
   const doneSets = session.exercises.reduce((acc, ex) => acc + ex.sets.filter((s) => s.done).length, 0);
   const remainingUndone = totalSets - doneSets;
+  const volume = formatVolume(computeSessionVolumeKg(session), weightUnit).split(' ')[0];
   const progressPct = Math.round((doneSets / Math.max(1, totalSets)) * 100);
 
   const finalizeWorkout = async () => {
@@ -506,33 +510,28 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg text-ink" onPointerDown={unlockAudio}>
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/95 px-3 pt-3 pb-2.5 backdrop-blur">
-        <div className="flex items-center gap-2">
+      <header className="sticky top-[env(safe-area-inset-top)] z-20 bg-bg px-4 pt-1">
+        <div className="-mx-2 flex items-center">
           <button
             type="button"
             onClick={() => setShowExit(true)}
             aria-label={t('player.exitTitle')}
-            className="flex h-11 w-11 shrink-0 items-center justify-center liquid-ctl"
+            className="flex h-11 w-11 shrink-0 items-center justify-center"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
 
-          <div className="min-w-0 flex-1 px-1">
-            <p className="truncate text-sm font-extrabold">{sessionName(session)}</p>
-            <p className="text-xs font-semibold text-muted">
-              <Elapsed since={session.startedAt} /> · {doneSets}/{totalSets} sets
-            </p>
-          </div>
+          <h1 className="min-w-0 flex-1 truncate font-body text-[15px] font-semibold">{sessionName(session)}</h1>
 
           <button
             type="button"
             onClick={() => setCameraFor(firstOpen())}
             aria-label="Record your workout"
-            className="relative flex h-11 w-11 shrink-0 items-center justify-center liquid-ctl"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center"
           >
             <Camera className="h-5 w-5" />
             {clips.length > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 font-mono text-[11px] font-black text-accent-ink">
+              <span className="absolute top-0 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 font-mono text-xs font-black text-accent-ink">
                 {clips.length}
               </span>
             )}
@@ -541,19 +540,34 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
           <button
             type="button"
             onClick={handleFinishClick}
-            className="h-11 shrink-0 rounded-2xl bg-accent px-4 text-sm font-extrabold text-accent-ink active:scale-95"
+            className="h-11 shrink-0 px-2 text-sm font-bold text-accent"
           >
             Finish
           </button>
         </div>
+        <dl className="player-stats my-2 grid grid-cols-3 divide-x divide-line">
+          <div>
+            <dt>Time</dt>
+            <dd><Elapsed since={session.startedAt} /></dd>
+          </div>
+          <div className="text-center">
+            <dt>Sets</dt>
+            <dd>{doneSets}<span className="text-xl text-muted"> / {totalSets}</span></dd>
+          </div>
+          <div className="text-right">
+            <dt>{weightUnit} lifted</dt>
+            <dd>{volume}</dd>
+          </div>
+        </dl>
         <div
-          className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-surface"
+          aria-label="Workout progress"
+          className="h-1 w-full overflow-hidden rounded-full bg-line"
           role="progressbar"
           aria-valuenow={progressPct}
           aria-valuemin={0}
           aria-valuemax={100}
         >
-          <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${progressPct}%` }} />
+          <div className="h-full origin-left rounded-full bg-signal motion-safe:transition-transform motion-safe:duration-200" style={{ transform: `scaleX(${progressPct / 100})` }} />
         </div>
       </header>
 
@@ -567,7 +581,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-[480px] flex-1 space-y-3 px-3 pt-3 pb-44">
+      <main className="mx-auto w-full max-w-[480px] flex-1 px-4 pb-[calc(9rem+env(safe-area-inset-bottom))]">
         {session.exercises.map((ex, i) => {
           const { meta, loadType, lastSets, hint } = infoFor(ex);
           return (
@@ -600,7 +614,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
         <button
           type="button"
           onClick={() => setPicker({ mode: 'add', idx: session.exercises.length })}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line text-sm font-extrabold text-accent active:bg-elevated"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-sm font-bold text-ink active:bg-elevated"
         >
           <Plus className="h-4 w-4" strokeWidth={2.6} /> Add exercise
         </button>
@@ -738,27 +752,25 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
       )}
 
       {showExit && (
-        <div className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-5 backdrop-blur-xs" onClick={() => setShowExit(false)}>
-          <div className="anim-pop w-full max-w-[350px] rounded-3xl border border-line bg-surface p-5" onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-lg font-black">{t('player.exitTitle')}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{t('player.exitBody')}</p>
-            <div className="mt-5 space-y-2.5">
-              <Button full onClick={handleSaveAndExit}>
-                {t('player.saveAndExit')}
-              </Button>
-              <button
-                type="button"
-                onClick={handleDiscard}
-                className="min-h-12 w-full rounded-2xl border border-danger/40 bg-danger/10 text-sm font-bold text-danger"
-              >
-                {t('player.discardSession')}
-              </button>
-              <Button variant="secondary" full onClick={() => setShowExit(false)}>
-                {t('player.cancel')}
-              </Button>
-            </div>
+        <Sheet label={t('player.exitTitle')} onClose={() => setShowExit(false)}>
+          <h2 className="text-lg font-black">{t('player.exitTitle')}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{t('player.exitBody')}</p>
+          <div className="mt-5 space-y-2.5">
+            <Button full onClick={handleSaveAndExit}>
+              {t('player.saveAndExit')}
+            </Button>
+            <button
+              type="button"
+              onClick={handleDiscard}
+              className="min-h-12 w-full rounded-2xl border border-line text-sm font-bold text-danger"
+            >
+              {t('player.discardSession')}
+            </button>
+            <Button variant="ghost" full onClick={() => setShowExit(false)}>
+              {t('player.cancel')}
+            </Button>
           </div>
-        </div>
+        </Sheet>
       )}
 
       {showFinishConfirm && (

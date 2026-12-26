@@ -80,7 +80,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           loading="lazy"
           draggable={false}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full bg-white object-contain p-1 [[data-theme=dark]_&]:invert motion-safe:transition-opacity motion-safe:duration-200 ${
+          className={`absolute inset-0 h-full w-full bg-white object-contain p-1 ${variant === 'thumb' ? 'exercise-thumb' : '[[data-theme=dark]_&]:invert'} motion-safe:transition-opacity motion-safe:duration-200 ${
             i === frameIdx ? 'opacity-100' : 'opacity-0'
           }`}
         />

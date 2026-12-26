@@ -34,7 +34,7 @@ const Row: React.FC<{ icon: React.ReactNode; label: string; onClick: () => void;
   <button
     type="button"
     onClick={onClick}
-    className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-bold active:bg-elevated ${
+    className={`flex min-h-12 w-full items-center gap-2 rounded-xl bg-elevated px-3 text-left text-sm font-semibold active:opacity-80 ${
       danger ? 'text-danger' : 'text-ink'
     }`}
   >
@@ -62,7 +62,7 @@ export const ExerciseMenuSheet: React.FC<Props> = ({
   onRest,
   onRemove,
 }) => (
-  <div className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs" onClick={onClose}>
+  <div className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/60" onClick={onClose}>
     <div
       role="dialog"
       aria-label={name}
@@ -72,23 +72,24 @@ export const ExerciseMenuSheet: React.FC<Props> = ({
       <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" />
       <div className="flex items-center justify-between gap-3 px-1">
         <h2 className="truncate text-lg font-extrabold">{name}</h2>
-        <button type="button" onClick={onClose} aria-label={t('player.close')} className="flex h-11 w-11 shrink-0 items-center justify-center liquid-ctl">
+        <button type="button" onClick={onClose} aria-label={t('player.close')} className="flex h-11 w-11 shrink-0 items-center justify-center">
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <div className="mt-2">
-        {hasForm && <Row icon={<BookOpen className="h-5 w-5" />} label={t('player.formCues')} onClick={onForm} />}
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {hasForm && <Row icon={<BookOpen className="h-5 w-5" />} label="Form guide" onClick={onForm} />}
         <Row icon={<History className="h-5 w-5" />} label={t('player.historyBtn')} onClick={onHistory} />
-        <Row icon={<NotebookPen className="h-5 w-5" />} label={t('player.noteLabel')} onClick={onNote} />
-        {hasPlates && <Row icon={<Disc className="h-5 w-5" />} label={t('player.plateCalcTitle')} onClick={onPlates} />}
+        <Row icon={<NotebookPen className="h-5 w-5" />} label="Notes" onClick={onNote} />
+        {hasPlates && <Row icon={<Disc className="h-5 w-5" />} label="Plates" onClick={onPlates} />}
         <Row icon={<Camera className="h-5 w-5" />} label="Record a set" onClick={onRecord} />
         {clipCount > 0 && <Row icon={<Film className="h-5 w-5" />} label="Clips" hint={String(clipCount)} onClick={onClips} />}
         <Row icon={<Repeat2 className="h-5 w-5" />} label={t('player.swapBtn')} onClick={onSwap} />
+        {canRemove && <Row icon={<Trash2 className="h-5 w-5" />} label="Remove" danger onClick={onRemove} />}
       </div>
 
-      <div className="mt-3 px-1">
-        <p className="text-[11px] font-bold tracking-wider text-muted uppercase">Rest timer</p>
+      <div className="mt-4">
+        <p className="text-sm font-semibold">Rest after each set</p>
         <div className="mt-2 grid grid-cols-5 gap-1.5">
           {REST_OPTIONS.map((s) => (
             <button
@@ -106,11 +107,6 @@ export const ExerciseMenuSheet: React.FC<Props> = ({
         </div>
       </div>
 
-      {canRemove && (
-        <div className="mt-3 border-t border-line pt-2">
-          <Row icon={<Trash2 className="h-5 w-5" />} label="Remove exercise" danger onClick={onRemove} />
-        </div>
-      )}
     </div>
   </div>
 );

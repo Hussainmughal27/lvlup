@@ -265,8 +265,7 @@ export const Home: React.FC<HomeProps> = ({
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
-          <div className="grid grid-cols-3 gap-3">
-            <StatTile Icon={FlameIcon} color="var(--macro-fat)" value={String(eatenToday)} label="Calories" onClick={() => navigate('/nutrition')} />
+          <div className="grid grid-cols-2 gap-3">
             <StatTile Icon={Dumbbell} color="var(--color-accent)" value={String(completed.length)} label="Workouts" onClick={() => navigate('/analytics')} />
             <StatTile
               Icon={Star}

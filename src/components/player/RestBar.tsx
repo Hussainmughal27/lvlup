@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { Timer, SkipForward } from 'lucide-react';
 import { playRestDoneSound } from '../../utils/sound';
 
 interface RestBarProps {
@@ -67,33 +67,34 @@ export const RestBar: React.FC<RestBarProps> = ({ endAt, totalMs, message, onAdj
     <div
       role="timer"
       aria-live="off"
-      className="anim-sheet fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgb(0_0_0/0.35)]"
+      className="anim-sheet fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-line bg-surface px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-line">
-        <div
-          className="h-full transition-[width] duration-300 ease-linear"
-          style={{ width: `${pct}%`, background: urgent ? '#fbbf24' : 'var(--color-accent)' }}
-        />
-      </div>
-      <div className="flex items-center gap-3">
-        <button type="button" onClick={() => onAdjust(-15)} aria-label="15 seconds less" className="flex h-11 w-14 items-center justify-center rounded-xl border border-line bg-bg active:bg-elevated">
-          <Minus className="mr-0.5 h-4 w-4" />
-          <span className="font-mono text-xs font-bold">15</span>
-        </button>
-        <div className="min-w-0 flex-1 text-center">
-          <p className={`num-display text-[28px] leading-none font-black ${finished ? 'text-accent' : urgent ? 'text-amber-300' : ''}`}>
+      <div className="flex items-center gap-2">
+        <div className="relative grid h-10 w-10 place-items-center text-accent" aria-hidden>
+          <svg viewBox="0 0 40 40" className="absolute inset-0 -rotate-90 fill-none stroke-[3]">
+            <circle cx="20" cy="20" r="18" className="stroke-line" />
+            <circle cx="20" cy="20" r="18" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - pct} className="stroke-current" />
+          </svg>
+          <Timer size={18} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium text-muted uppercase">Rest</p>
+          <p className={`num-display text-[28px] leading-none font-bold ${finished || urgent ? 'text-accent' : ''}`}>
             {finished ? 'Go' : clock}
           </p>
-          <p className="mt-1 truncate text-[11px] font-semibold text-muted">{message ?? 'Rest'}</p>
         </div>
-        <button type="button" onClick={() => onAdjust(15)} aria-label="15 seconds more" className="flex h-11 w-14 items-center justify-center rounded-xl border border-line bg-bg active:bg-elevated">
-          <Plus className="mr-0.5 h-4 w-4" />
-          <span className="font-mono text-xs font-bold">15</span>
-        </button>
-        <button type="button" onClick={onDone} className="flex h-11 items-center rounded-xl bg-accent px-4 text-sm font-extrabold text-accent-ink active:opacity-80">
-          Skip
+        {[-15, 15].map(delta => (
+          <button key={delta} type="button" onClick={() => onAdjust(delta)}
+            aria-label={delta < 0 ? '15 seconds less' : '15 seconds more'}
+            className="h-11 min-w-14 rounded-xl border border-line text-sm font-semibold active:bg-elevated">
+            {delta < 0 ? '−15 s' : '+15 s'}
+          </button>
+        ))}
+        <button type="button" onClick={onDone} className="flex h-11 items-center gap-1 px-1 text-sm font-bold text-accent">
+          Skip <SkipForward size={16} />
         </button>
       </div>
+      {message && <p className="mt-1 truncate text-xs text-muted">{message}</p>}
     </div>
   );
 };

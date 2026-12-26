@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
-import { Check, EllipsisVertical, Plus, Trophy } from 'lucide-react';
+import { Check, ChevronDown, Ellipsis, Plus, Trophy, X } from 'lucide-react';
 import { ExerciseAnimation } from '../ExerciseAnimation';
 import { t } from '../../i18n';
 import { Exercise, ExerciseBest, ExerciseLog, LoadType, SetLog, SetType, WeightUnit } from '../../types/fitness';
 import { fromDisplayWeight, isSetPR, toDisplayWeight } from '../../utils/planHelpers';
 import { INPUT_LIMITS } from '../../utils/messages';
+import { Sheet } from '../ui/Sheet';
 import { NumField } from './NumField';
 
-const SET_TYPES: { type: SetType; short: string; labelKey: string }[] = [
-  { type: 'working', short: '', labelKey: 'player.setTypeWorking' },
-  { type: 'warmup', short: 'W', labelKey: 'player.setTypeWarmup' },
-  { type: 'drop', short: 'D', labelKey: 'player.setTypeDrop' },
-  { type: 'failure', short: 'F', labelKey: 'player.setTypeFailure' },
+const SET_TYPES: { type: SetType; short: string; labelKey: string; hint: string }[] = [
+  { type: 'working', short: '', labelKey: 'player.setTypeWorking', hint: 'A regular set' },
+  { type: 'warmup', short: 'W', labelKey: 'player.setTypeWarmup', hint: 'A lighter set to get ready' },
+  { type: 'drop', short: 'D', labelKey: 'player.setTypeDrop', hint: 'Reduce the weight and continue' },
+  { type: 'failure', short: 'F', labelKey: 'player.setTypeFailure', hint: 'Last repetition possible with good form' },
 ];
 
 const restText = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s}s`);
@@ -75,22 +76,22 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
   const frames = meta?.media?.frames ?? [];
   const allDone = log.sets.length > 0 && log.sets.every((s) => s.done);
   const weightHead = loadType === 'assist' ? 'ASSIST' : loadType === 'bodyweight' ? `+${weightUnit.toUpperCase()}` : weightUnit.toUpperCase();
-  const cols = showWeight ? 'grid-cols-[40px_1fr_68px_68px_44px]' : 'grid-cols-[40px_1fr_96px_44px]';
+  const cols = showWeight ? 'grid-cols-[44px_minmax(0,1.25fr)_1fr_1fr_44px]' : 'grid-cols-[44px_1fr_96px_44px]';
   const doneCount = log.sets.filter((s) => s.done).length;
 
   return (
-    <section id={id} className="soft-glass scroll-mt-28 rounded-2xl border pb-3">
-      <div className="flex items-center gap-3 px-3 pt-3">
+    <section id={id} className="scroll-mt-36 border-line pb-3 not-first:border-t">
+      <div className="flex items-center gap-3 pt-2">
         <button
           type="button"
           onClick={onOpenDetail}
           aria-label={`${t('player.formCues')}: ${name}`}
-          className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line"
+          className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-surface"
         >
           <ExerciseAnimation key={frames[0]} variant="thumb" frames={frames} alt="" />
         </button>
         <button type="button" onClick={onOpenDetail} className="min-w-0 flex-1 text-left">
-          <span className="block truncate text-[16px] leading-tight font-extrabold text-accent">{name}</span>
+          <span className="block text-[17px] leading-tight font-bold">{name}</span>
           <span className="mt-0.5 block truncate text-xs text-muted">
             {doneCount}/{log.sets.length} sets · Rest {restText(restSeconds)}
           </span>
@@ -101,11 +102,11 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
           aria-label={`More for ${name}`}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted active:bg-elevated"
         >
-          <EllipsisVertical className="h-5 w-5" />
+          <Ellipsis className="h-5 w-5" />
         </button>
       </div>
 
-      {hint && !allDone && <p className="px-3 pt-2 text-xs font-semibold text-accent">{hint}</p>}
+      {hint && !allDone && <p className="pt-2 text-xs font-semibold text-accent">{hint}</p>}
       {(log.note || lastNote || noteOpen) && (
         <input
           type="text"
@@ -118,15 +119,15 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
       )}
 
       {/* Header row */}
-      <div className={`mt-3 grid ${cols} items-center gap-2 px-3 text-center text-[11px] font-bold tracking-wider text-muted`}>
+      <div className={`mt-2 grid ${cols} items-center gap-1 text-center text-xs font-medium tracking-wide text-muted`}>
         <span>SET</span>
-        <span>PREVIOUS</span>
+        <span>LAST TIME</span>
         {showWeight && <span>{weightHead}</span>}
         <span>{isTime ? 'SEC' : 'REPS'}</span>
-        <span aria-hidden="true" />
+        <span>DONE</span>
       </div>
 
-      <div className="mt-1.5 space-y-1.5">
+      <div className="mt-1 space-y-1">
         {log.sets.map((s, i) => {
           const st = SET_TYPES.find((x) => x.type === (s.setType ?? 'working'));
           const prev = lastSets ? (lastSets[i] ?? lastSets[lastSets.length - 1]) : undefined;
@@ -134,17 +135,18 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
           const typeNote = st?.short;
           return (
             <div key={i}>
-              <div className={`grid ${cols} items-center gap-2 px-3 py-1 transition-colors ${s.done ? 'bg-accent/12' : ''}`}>
+              <div className={`grid ${cols} items-center gap-1 rounded-xl scroll-mt-36 scroll-mb-32 ${s.done ? 'bg-accent/12' : ''}`}>
                 <button
                   type="button"
                   onClick={() => setTypeOpen(typeOpen === i ? null : i)}
                   aria-label={`Set ${i + 1}, ${t(st?.labelKey ?? 'player.setTypeWorking')}. Change type`}
                   aria-expanded={typeOpen === i}
-                  className={`relative mx-auto flex h-10 w-10 items-center justify-center rounded-lg font-mono text-[15px] font-black ${
-                    typeNote === 'W' ? 'text-amber-300' : typeNote === 'D' ? 'text-sky-300' : typeNote === 'F' ? 'text-danger' : 'text-ink'
-                  } ${typeOpen === i ? 'bg-elevated' : ''}`}
+                  className={`relative mx-auto flex h-11 w-11 items-center justify-center rounded-lg font-mono text-[15px] font-black ${
+                    typeNote || s.done ? 'text-accent' : 'text-ink'
+                  }`}
                 >
                   {typeNote || i + 1}
+                  <ChevronDown size={12} aria-hidden />
                   {pr && (
                     <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-400 text-black" aria-label="Personal record">
                       <Trophy className="h-2.5 w-2.5" strokeWidth={3} />
@@ -185,15 +187,21 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
                   onClick={() => onToggleDone(i)}
                   aria-label={s.done ? `Set ${i + 1} done. Tap to undo` : `Mark set ${i + 1} done`}
                   aria-pressed={s.done}
-                  className={`mx-auto flex h-11 w-11 items-center justify-center rounded-lg border transition-all active:scale-90 ${
-                    s.done ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-elevated text-muted'
-                  }`}
+                  className="flex h-11 w-11 items-center justify-center"
                 >
-                  <Check className="h-5 w-5" strokeWidth={3} />
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-[10px] border ${s.done ? 'border-transparent bg-signal text-signal-ink' : 'border-muted'}`}>
+                    {s.done && <Check className="anim-pop h-5 w-5" strokeWidth={2.5} />}
+                  </span>
                 </button>
               </div>
               {typeOpen === i && (
-                <div className="anim-fade mx-3 mt-1 grid grid-cols-4 gap-1.5">
+                <Sheet label={`Set ${i + 1} type`} onClose={() => setTypeOpen(null)}>
+                  <div className="mb-2 flex items-center justify-between">
+                    <h2 className="heading">Set {i + 1} type</h2>
+                    <button type="button" aria-label="Close" className="grid h-11 w-11 place-items-center" onClick={() => setTypeOpen(null)}>
+                      <X size={20} />
+                    </button>
+                  </div>
                   {SET_TYPES.map((x) => (
                     <button
                       key={x.type}
@@ -202,25 +210,31 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
                         onChangeSet(i, { setType: x.type });
                         setTypeOpen(null);
                       }}
-                      className={`min-h-10 rounded-lg border text-[11px] font-extrabold ${
-                        (s.setType ?? 'working') === x.type ? 'border-accent bg-accent/15 text-accent' : 'border-line bg-bg text-muted'
+                      aria-pressed={(s.setType ?? 'working') === x.type}
+                      className={`flex min-h-16 w-full items-center gap-3 rounded-xl border px-3 text-left text-sm font-semibold ${
+                        (s.setType ?? 'working') === x.type ? 'border-accent bg-accent/15 text-accent' : 'border-transparent text-ink'
                       }`}
                     >
-                      {t(x.labelKey)}
+                      <span className="grid h-9 w-9 place-items-center rounded-lg bg-bg">{x.short || i + 1}</span>
+                      <span className="flex-1">
+                        <span className="block">{t(x.labelKey)}</span>
+                        <span className="text-xs font-medium text-muted">{x.hint}</span>
+                      </span>
+                      {(s.setType ?? 'working') === x.type && <Check size={18} />}
                     </button>
                   ))}
-                </div>
+                </Sheet>
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="px-3 pt-2">
+      <div className="pt-2">
         <button
           type="button"
           onClick={onAddSet}
-          className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-elevated text-sm font-bold text-ink active:opacity-70"
+          className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-line text-sm font-semibold text-ink active:opacity-70"
         >
           <Plus className="h-4 w-4" strokeWidth={2.6} /> Add set
         </button>
