@@ -67,7 +67,7 @@ export const RestBar: React.FC<RestBarProps> = ({ endAt, totalMs, message, onAdj
     <div
       role="timer"
       aria-live="off"
-      className="anim-sheet fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-line bg-surface px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="anim-sheet rest-strip fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-line bg-surface px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-center gap-2">
         <div className="relative grid h-10 w-10 place-items-center text-accent" aria-hidden>

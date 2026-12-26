@@ -1,3 +1,4 @@
+import { MiniPlayer } from './components/MiniPlayer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ExerciseDetailSheet } from './components/ExerciseDetailSheet';
 import { TAB_PATHS, TabBar } from './components/TabBar';
@@ -515,6 +516,10 @@ export function App() {
           </main>
           {isTab && <TabBar current={path} />}
         </>
+      )}
+
+      {path !== '/welcome' && path !== '/summary' && path !== '/music' && (
+        <MiniPlayer key={path} aboveTabs={isTab} />
       )}
 
       <ExercisePickerModal

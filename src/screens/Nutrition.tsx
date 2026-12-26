@@ -242,7 +242,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
     'min-h-12 w-full rounded-2xl border border-line bg-bg px-4 text-base outline-none focus:border-accent';
 
   return (
-    <div className="space-y-4 px-4 pt-5 pb-10">
+    <div className="space-y-4 px-4 pt-5 pb-[calc(2.5rem+var(--music-height,0px)+env(safe-area-inset-bottom))]">
       <header className="flex items-center gap-3">
         <button
           type="button"

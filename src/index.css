@@ -36,10 +36,10 @@
 :root {
   /* Reserve the actual bar footprint, including the phone's home indicator. */
   --page-gap: 16px;
-  --tab-bar-height: 61px;
+  --tab-bar-height: 56px;
   --tab-bar-offset: 0px;
   --tab-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tab-bar-offset));
-  --tab-clearance: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--page-gap));
+  --tab-clearance: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px) + var(--page-gap));
   --workout-action-height: 56px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
@@ -329,7 +329,6 @@
   background: var(--color-bg);
   border-top: 1px solid var(--color-line);
 }
-.tab-ind { transition: opacity 200ms ease; }
 .water-switch { background: var(--color-line); }
 .water-switch[aria-checked='true'] { background: var(--color-accent); }
 .water-knob {
@@ -486,4 +485,36 @@ h1, h2 { letter-spacing: -0.02em; }
 }
 :root:is([data-font="modern"], [data-font="friendly"]) .player-stats dd {
   font-size: clamp(20px, 5.8vw, 26px);
+}
+
+/* Home's floating action is portalled outside the app shell. */
+:root:has(.music-strip) { --music-height: 54px; }
+.transport { display: flex; align-items: center; }
+.transport button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.music-strip {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  margin-inline: auto;
+  max-width: 480px;
+  bottom: 0;
+  height: calc(var(--music-height) + env(safe-area-inset-bottom));
+  padding: 0 8px env(safe-area-inset-bottom) 16px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+}
+.music-strip.above-tabs {
+  bottom: calc(var(--tab-bar-height) + var(--tab-bottom));
+  height: var(--music-height);
+  padding-bottom: 0;
+}
+:root:has(.music-strip) .rest-strip {
+  bottom: calc(var(--music-height) + env(safe-area-inset-bottom));
+  padding-bottom: 8px;
 }
