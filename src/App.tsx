@@ -429,6 +429,7 @@ export function App() {
             )}
             {path === '/train' && (
               <Train
+                activeSession={inProgressSession}
                 settings={settings}
                 sessions={sessions}
                 achievements={achievements}
