@@ -14,15 +14,17 @@
   --color-signal: var(--color-amber-signal);
   --color-signal-ink: #121418;
   --color-accent: var(--color-signal);
-  --color-accent-ink: #121418;
+  /* Existing bg-accent controls share the same bright fill as primary buttons. */
+  --background-color-accent: var(--color-signal);
+  --color-accent-ink: var(--color-signal-ink);
   --color-ink: #f6f7f8;
   --color-muted: #a2a6ae;
   --color-danger: #ff5c5c;
 
-  /* Type: Barlow Condensed for titles and every number, Inter for reading */
+  /* Type: Barlow Condensed for titles and large figures, Inter for text and small figures */
   --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; /* font-mono = the number font */
+  --font-mono: var(--font-body); /* Legacy tabular labels and set fields */
 
   /* Radius: few steps, none above 20px. rounded-xl 12 = buttons and inputs, rounded-2xl 12, rounded-3xl 16 = cards */
   --radius-lg: 8px;
@@ -64,7 +66,6 @@
   --color-muted: #585e68;
   --color-danger: #bc2424;
   --color-accent: #925100;
-  --color-accent-ink: #ffffff;
 }
 :root[data-theme='light'][data-accent='pink'] { --color-accent: #a22f5f; }
 :root[data-theme='light'][data-accent='blue'] { --color-accent: #1658ae; }
@@ -73,11 +74,9 @@
 /* ---------- Font sets (Pro): Athletic is the default ---------- */
 :root[data-font='modern'] {
   --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "Space Grotesk", system-ui, sans-serif;
 }
 :root[data-font='friendly'] {
   --font-display: "Poppins", system-ui, sans-serif;
-  --font-mono: "Poppins", system-ui, sans-serif;
 }
 /* These two are wider than the condensed default, so the big numbers step down to fit their tiles */
 :root[data-font='modern'] .num-lg { font-size: 34px; }
@@ -120,6 +119,10 @@
 
 /* ---------- Type scale ---------- */
 /* num-xl: weight, reps, rest timer. num-lg: stats and XP. title: screen titles. */
+@utility num-display {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
 @utility num-xl {
   font-family: var(--font-display);
   font-weight: 700;

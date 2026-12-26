@@ -31,13 +31,13 @@ export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
       <div className="flex items-center justify-between gap-3">
         <div>
           <SectionTitle>XP earned</SectionTitle>
-          <p className="mt-1 flex items-center gap-1.5 font-mono text-3xl leading-none font-black text-accent">
+          <p className="mt-1 flex items-center gap-1.5 num-display text-3xl leading-none font-black text-accent">
             <Zap className="h-6 w-6" />+{award.earnedXP}
           </p>
         </div>
         <span className="rounded-2xl bg-accent px-3 py-2 text-center text-accent-ink">
           <span className="block text-[9px] leading-none font-black tracking-wider uppercase">Level</span>
-          <span className="block font-mono text-2xl leading-none font-black">{award.after.level}</span>
+          <span className="block num-display text-2xl leading-none font-black">{award.after.level}</span>
         </span>
       </div>
 

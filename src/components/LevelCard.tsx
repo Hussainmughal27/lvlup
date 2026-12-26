@@ -54,7 +54,7 @@ export const LevelCard: React.FC<LevelCardProps> = ({ info, compact = false }) =
       <div className="flex items-center gap-4">
         <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-elevated text-ink">
           <span className="text-[9px] text-muted leading-none font-black tracking-wider uppercase">Lvl</span>
-          <span className="font-mono text-3xl leading-none font-extrabold">{info.level}</span>
+          <span className="num-display text-3xl leading-none font-extrabold">{info.level}</span>
         </span>
         <div className="min-w-0 flex-1">
           <p className="heading truncate">{info.title}</p>

@@ -118,7 +118,7 @@ export const StreakSheet: React.FC<StreakSheetProps> = ({
           <div className="anim-pop">
             <Flame tier={flameTier(streak.current, lit)} className="h-36 w-32" />
           </div>
-          <p className="mt-1 font-mono text-6xl leading-none font-black tabular-nums" aria-label={`${streak.current} day streak`}>
+          <p className="mt-1 num-display text-6xl leading-none font-black tabular-nums" aria-label={`${streak.current} day streak`}>
             {count}
           </p>
           <p className="mt-1 text-lg font-extrabold">{t('streak.short')}</p>
