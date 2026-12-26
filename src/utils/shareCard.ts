@@ -1,4 +1,5 @@
-/** Draws the "workout done" picture people can share. No imports, so it is easy to test on its own. */
+import { letters, mark } from '../config/brand';
+
 export interface ShareCardData {
   title: string;
   dateLabel: string;
@@ -74,11 +75,21 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
 
   // Top row: brand and date.
   ctx.textAlign = 'left';
-  ctx.fillStyle = d.accent;
-  ctx.font = `900 40px ${FONT}`;
-  if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '8px';
-  ctx.fillText('ATROVA', PAD, 128);
-  if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '0px';
+  ctx.save();
+  ctx.translate(PAD, 88);
+  ctx.scale(0.5, 0.5);
+  ctx.fillStyle = '#FFB339';
+  ctx.fill(new Path2D(mark));
+  ctx.translate(182, 4);
+  ctx.scale(0.95, 0.95);
+  ctx.fillStyle = '#FAFAF8';
+  for (const { x, path } of letters) {
+    ctx.save();
+    ctx.translate(x, 0);
+    ctx.fill(new Path2D(path), 'evenodd');
+    ctx.restore();
+  }
+  ctx.restore();
   ctx.textAlign = 'right';
   ctx.fillStyle = '#9a9aa3';
   ctx.font = `600 32px ${FONT}`;

@@ -73,13 +73,3 @@ export const HeroArt: React.FC<IconProps> = ({ className }) => (
     <path d="M100 38l9 12h-18z" fill="currentColor" fillOpacity="0.7" />
   </svg>
 );
-
-/** The Atrova mark: an A with a V cut into it. Draws in the current text colour. */
-export const AtrovaMark: React.FC<IconProps> = ({ className }) => (
-  <svg viewBox="200 240 624 540" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M512 263 L605 425 L567 487 L512 395 L457 487 L419 425 Z" />
-    <path d="M279 365 L382 408 L512 628 L641 408 L745 365 L512 762 Z" />
-    <path d="M353 540 L390 603 L347 680 L245 722 Z" />
-    <path d="M671 540 L633 603 L677 680 L779 722 Z" />
-  </svg>
-);
