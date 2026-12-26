@@ -1,3 +1,4 @@
+import { ROUTINES, routineIsFree } from '../utils/routines';
 import { generateId } from '../storage';
 import React, { useState } from 'react';
 import { CalendarDays, X, CalendarPlus, ChevronRight, ClipboardList, Clock3, Compass, Dumbbell, Flame, Play, Plus, Trophy } from 'lucide-react';
@@ -20,6 +21,7 @@ import { navigate } from '../router';
 import { AchievementState, Exercise, Routine, UserSettings, WorkoutSession } from '../types/fitness';
 
 interface TrainProps {
+  onUseAsProgram: (routine: Routine) => void;
   onSelectExercise: (exercise: Exercise) => void;
   activeSession?: WorkoutSession;
   settings: UserSettings;
@@ -59,6 +61,7 @@ function routineInfo(routine: Routine) {
 
 /** The Workout tab: start a workout, then your routines. Everything else is one tap away. */
 export const Train: React.FC<TrainProps> = ({
+  onUseAsProgram,
   onSelectExercise,
   settings,
   sessions,
@@ -80,10 +83,11 @@ export const Train: React.FC<TrainProps> = ({
     template: weekTemplate(settings),
   });
 
+  const [library, setLibrary] = useState<Routine | null>(null);
   const [tab, setTab] = useState('Routines');
   const [creating, setCreating] = useState(false);
   const [days, setDays] = useState<number[] | null>(null);
-  const [now] = useState(() => new Date());
+  const now = new Date();
   const hasPlan = settings.program !== null;
   const todayKey = PLAN.week_template[getTodayWeekdayKey(now)];
   const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -135,6 +139,7 @@ export const Train: React.FC<TrainProps> = ({
         <>
           <button type="button" onClick={startFeatured}
             className="relative flex min-h-36 w-full flex-col justify-end overflow-hidden rounded-xl bg-black p-4 text-left text-white">
+            {planToday && !activeSession && <span className="absolute top-3 right-3 z-10 flex items-center gap-1 text-sm font-semibold"><Play size={16} />Start workout</span>}
             <img className="absolute inset-0 h-full w-full object-cover opacity-60" alt="" src={assetUrl('media/routines/full_body.webp')} />
             <span className="relative text-xs font-bold tracking-wider text-signal uppercase">
               {activeSession ? 'In progress' : planToday ? `Today · Week ${weekNumber}` : featured ? 'Saved routine' : 'Quick start'}
@@ -170,13 +175,15 @@ export const Train: React.FC<TrainProps> = ({
             <button className="min-h-11 text-sm font-semibold text-accent" onClick={() => navigate('/discover')}>All guides</button>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            {(['ppl', 'bodyweight'] as const).map(id => (
-              <button key={id} className="relative flex h-32 items-end overflow-hidden rounded-xl bg-black p-3 text-left" onClick={() => navigate('/routines')}>
-                <img alt="" src={assetUrl(`media/routines/${id}.webp`)} className="absolute inset-0 h-full w-full object-cover opacity-70" />
-                <span className="relative font-display text-2xl font-bold text-white">{id === 'ppl' ? 'Push Pull Legs' : 'Bodyweight Home'}</span>
+            {ROUTINES.filter(r => r.id === 'ppl' || r.id === 'bodyweight').map(r => (
+              <button key={r.id} className="relative flex h-32 items-end overflow-hidden rounded-xl bg-black p-3 text-left"
+                onClick={() => routineIsFree(r.id) || settings.isPro ? setLibrary(r) : openPaywall(r.name)}>
+                <img alt="" src={assetUrl(`media/routines/${r.id}.webp`)} className="absolute inset-0 h-full w-full object-cover opacity-70" />
+                <span className="relative font-display text-2xl font-bold text-white">{r.name}</span>
               </button>
             ))}
           </div>
+          {doneToday && featured && <Action Icon={Play} label="Train again" detail="Start empty" onClick={onStartEmpty} />}
           <Action Icon={Compass} label="Routine library" onClick={() => navigate('/routines')} />
           <div className="flex items-center justify-between border-t border-line text-sm">
             <span className="flex items-center gap-2"><Flame size={18} className="text-accent" />Streak · {streak.current}</span>
@@ -185,7 +192,10 @@ export const Train: React.FC<TrainProps> = ({
         </>
       )}
       {tab === 'Exercises' && (
-        <Exercises compact embedded unavailable={settings.unavailableExercises} onSelectExercise={onSelectExercise} />
+        <>
+          <Action Icon={Dumbbell} label="Browse muscle groups" onClick={() => navigate('/exercises')} />
+          <Exercises compact embedded unavailable={settings.unavailableExercises} onSelectExercise={onSelectExercise} />
+        </>
       )}
       {tab === 'Plans' && (
         <>
@@ -236,6 +246,20 @@ export const Train: React.FC<TrainProps> = ({
             <Action Icon={ClipboardList} label="Browse routine library" onClick={() => navigate('/routines')} />
           </div>
         </Sheet></Portal>
+      )}
+      {library && (
+        <RoutineSheet routine={library} restSeconds={settings.restSeconds} unavailable={settings.unavailableExercises}
+          onClose={() => setLibrary(null)}
+          onStart={(routine, index) => {
+            setLibrary(null);
+            onStartRoutine(routine, index);
+          }}
+          onUseAsProgram={routine => {
+            setLibrary(null);
+            if (settings.isPro) onUseAsProgram(routine);
+            else openPaywall('Weekly plan');
+          }}
+        />
       )}
       {opened && (
         <RoutineSheet

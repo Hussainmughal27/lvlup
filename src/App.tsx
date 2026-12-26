@@ -430,6 +430,7 @@ export function App() {
             )}
             {path === '/train' && (
               <Train
+                onUseAsProgram={handleUseAsProgram}
                 onSelectExercise={setSelectedExercise}
                 activeSession={inProgressSession}
                 settings={settings}
