@@ -1,3 +1,4 @@
+import { mark } from '../config/brand';
 import React from 'react';
 import { t } from '../i18n';
 
@@ -23,13 +24,7 @@ export const BrandHero: React.FC<BrandHeroProps> = ({ className = '' }) => (
     <circle cx="160" cy="135" r="104" className="fill-none stroke-line" strokeWidth="1.5" strokeDasharray="3 9" strokeLinecap="round" />
     <circle cx="160" cy="135" r="74" className="fill-none stroke-line" strokeWidth="1.5" />
 
-    {/* the mark, scaled from its 1024 design grid */}
-    <g transform="translate(160 135) scale(0.19) translate(-512 -512)" className="fill-ink">
-      <path d="M512 263 L605 425 L567 487 L512 395 L457 487 L419 425 Z" />
-      <path d="M279 365 L382 408 L512 628 L641 408 L745 365 L512 762 Z" />
-      <path d="M353 540 L390 603 L347 680 L245 722 Z" />
-      <path d="M671 540 L633 603 L677 680 L779 722 Z" />
-    </g>
+    <path d={mark} transform="translate(108 106.5) scale(.68)" fill="#FFB339" />
 
     {/* XP bar */}
     <rect x="80" y="252" width="160" height="12" rx="6" className="fill-elevated" />
