@@ -39,7 +39,7 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
     <Card className="space-y-3">
       <div className="flex items-center justify-between">
         <SectionTitle>History</SectionTitle>
-        <span className="font-mono text-xs font-bold text-muted">{monthCount} days trained</span>
+        <span className="font-mono text-xs font-bold text-muted">{monthCount} {monthCount === 1 ? 'day' : 'days'} trained</span>
       </div>
 
       <div className="flex items-center justify-between">
@@ -115,7 +115,7 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
               {chosen.map((s) => (
                 <li key={s.id} className="flex justify-between gap-3 text-sm">
                   <span className="truncate font-extrabold">{sessionName(s)}</span>
-                  <span className="shrink-0 font-mono text-xs text-muted">{countDoneSets(s).done} sets</span>
+                  <span className="shrink-0 font-mono text-xs text-muted">{countDoneSets(s).done} {countDoneSets(s).done === 1 ? 'set' : 'sets'}</span>
                 </li>
               ))}
             </ul>

@@ -175,6 +175,7 @@
     "phase4Note": "Charts and streaks: Phase 4",
     "recentWorkoutsTitle": "Recent Workouts",
     "noWorkouts": "No completed workouts yet. Start your first session from Today.",
+    "setLabel": "{count} set",
     "setsLabel": "{count} sets",
     "restTimerTitle": "Rest Timer Default",
     "secondsOption": "{sec}s",

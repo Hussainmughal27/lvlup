@@ -46,7 +46,7 @@ export const PersonalRecordsCard: React.FC<{ sessions: WorkoutSession[]; unit: W
     <Card className="space-y-3">
       <div className="flex items-center justify-between">
         <SectionTitle>Personal records</SectionTitle>
-        <span className="font-mono text-xs font-bold text-muted">{records.length} lifts</span>
+        <span className="font-mono text-xs font-bold text-muted">{records.length} {records.length === 1 ? 'lift' : 'lifts'}</span>
       </div>
       {records.length === 0 ? (
         <p className="flex items-center gap-3 rounded-2xl bg-bg p-4 text-sm text-muted">

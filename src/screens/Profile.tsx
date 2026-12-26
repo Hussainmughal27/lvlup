@@ -257,37 +257,48 @@ export const Profile: React.FC<ProfileProps> = ({
   };
 
   return (
-    <div className="space-y-5 px-4 pt-6 tab-page">
+    <div className={view === 'overview' ? 'tab-page px-4' : 'space-y-5 px-4 pt-6 tab-page'}>
       {view === 'overview' && (
-        <div className="anim-page space-y-5">
-          <header className="flex flex-col items-center text-center">
-            <span
-              aria-hidden="true"
-              className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-accent bg-surface font-display text-5xl font-bold text-ink shadow-[0_0_28px_color-mix(in_srgb,var(--color-accent)_28%,transparent)]"
-            >
-              {(settings.displayName.trim()[0] ?? 'A').toUpperCase()}
-            </span>
-            <h1 className="title mt-3 max-w-full truncate">{settings.displayName.trim() || t('profile.title')}</h1>
-            <p className="caption mt-1 font-mono">
-              Level {levelInfo.level} · {levelInfo.totalXP.toLocaleString()} XP
-            </p>
+        <div className="anim-page">
+          <h1 className="title flex min-h-16 items-center">{t('profile.title')}</h1>
+          <header className="rounded-2xl border border-line bg-surface p-4">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-signal font-display text-3xl font-bold text-signal-ink"
+              >
+                {(Array.from(settings.displayName.trim())[0] ?? 'A').toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-xl font-bold">{settings.displayName.trim() || t('profile.title')}</h2>
+                <p className="mt-1 text-sm font-semibold text-accent">Level {levelInfo.level} · {levelInfo.title}</p>
+              </div>
+            </div>
+            <div className="mt-4 flex justify-between gap-2 text-xs font-medium">
+              <span>{levelInfo.totalXP.toLocaleString()} XP</span>
+              <span className="text-right text-muted">
+                {levelInfo.level < 200
+                  ? `${(levelInfo.xpForNextLevel - levelInfo.xpIntoLevel).toLocaleString()} XP to level ${levelInfo.level + 1}`
+                  : 'Maximum level'}
+              </span>
+            </div>
             <div
-              className="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-elevated"
+              className="mt-2 h-1.5 overflow-hidden rounded-full bg-elevated"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={levelInfo.xpForNextLevel}
-              aria-valuenow={levelInfo.xpIntoLevel}
+              aria-valuenow={Math.min(levelInfo.xpForNextLevel, levelInfo.xpIntoLevel)}
               aria-label="Progress to next level"
             >
-              <div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
+              <div className="h-full rounded-full bg-accent" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
             </div>
           </header>
 
-          <section className="soft-glass grid grid-cols-3 divide-x divide-line rounded-2xl border py-4">
+          <section className="my-5 grid grid-cols-3 divide-x divide-line py-1">
             {[
               { label: 'Workouts', value: String(doneSessions.length) },
               { label: 'Active time', value: activeTime },
-              { label: 'XP', value: levelInfo.totalXP >= 10000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP) },
+              { label: 'Total XP', value: levelInfo.totalXP >= 10000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP) },
             ].map((x) => (
               <div key={x.label} className="px-2 text-center">
                 <p className="num-lg truncate">{x.value}</p>
@@ -296,7 +307,7 @@ export const Profile: React.FC<ProfileProps> = ({
             ))}
           </section>
 
-          <section className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border" aria-label="Profile menu">
+          <section className="divide-y divide-line border-y border-line [&>button]:px-0" aria-label="Profile menu">
             <MenuRow
               Icon={Trophy}
               label="My achievements"
