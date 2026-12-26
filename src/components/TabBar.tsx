@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChartNoAxesCombined, Dumbbell, House, UserRound } from 'lucide-react';
+import { ChartNoAxesColumn, Dumbbell, House, UserRound } from 'lucide-react';
 import { t } from '../i18n';
 import { navigate, RoutePath } from '../router';
 
@@ -10,7 +10,7 @@ const TABS: {
 }[] = [
   { path: '/', labelKey: 'nav.home', Icon: House },
   { path: '/train', labelKey: 'nav.train', Icon: Dumbbell },
-  { path: '/analytics', labelKey: 'nav.analytics', Icon: ChartNoAxesCombined },
+  { path: '/analytics', labelKey: 'nav.analytics', Icon: ChartNoAxesColumn },
   { path: '/profile', labelKey: 'nav.profile', Icon: UserRound },
 ];
 
@@ -39,13 +39,9 @@ export const TabBar: React.FC<{ current: RoutePath }> = ({ current: route }) => 
               onClick={() => navigate(path)}
               className="relative z-10 flex min-h-11 flex-col items-center justify-center gap-1"
             >
-              <span
-                aria-hidden="true"
-                className={`tab-ind absolute top-0 h-0.5 w-8 rounded-full bg-accent ${active ? 'opacity-100' : 'opacity-0'}`}
-              />
               <Icon
-                strokeWidth={active ? 2.25 : 1.75}
-                className={`h-[22px] w-[22px] ${active ? 'text-accent' : 'text-muted'}`}
+                strokeWidth={active ? 2 : 1.65}
+                className={`h-5 w-5 ${active ? 'text-accent' : 'text-muted'}`}
               />
               <span className={`text-xs leading-none font-semibold ${active ? 'text-accent' : 'text-muted'}`}>
                 {t(labelKey)}

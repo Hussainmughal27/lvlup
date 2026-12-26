@@ -8,6 +8,7 @@ import { Song } from './musicStore';
 export interface PlayerState {
   queue: Song[];
   index: number;
+  started: boolean;
   playing: boolean;
   time: number;
   duration: number;
@@ -16,7 +17,7 @@ export interface PlayerState {
 
 let audio: HTMLAudioElement | null = null;
 let url: string | null = null;
-let state: PlayerState = { queue: [], index: -1, playing: false, time: 0, duration: 0, error: false };
+let state: PlayerState = { queue: [], index: -1, started: false, playing: false, time: 0, duration: 0, error: false };
 const listeners = new Set<() => void>();
 
 const emit = (patch: Partial<PlayerState>) => {
@@ -28,23 +29,100 @@ const el = (): HTMLAudioElement => {
   if (audio) return audio;
   audio = new Audio();
   audio.preload = 'auto';
-  audio.addEventListener('play', () => emit({ playing: true }));
-  audio.addEventListener('pause', () => emit({ playing: false }));
-  audio.addEventListener('timeupdate', () => emit({ time: audio?.currentTime ?? 0 }));
-  audio.addEventListener('loadedmetadata', () => emit({ duration: audio?.duration || 0 }));
-  audio.addEventListener('ended', () => next(true));
-  audio.addEventListener('error', () => emit({ error: true, playing: false }));
-  return audio;
+  const player = audio;
+  player.addEventListener('playing', () => {
+    if (!player.paused && url) {
+      emit({ started: true, playing: true, error: false });
+      updateSession();
+    }
+  });
+  player.addEventListener('pause', () => {
+    if (!player.paused) return;
+    emit({ playing: false });
+    updateSession();
+  });
+  player.addEventListener('timeupdate', () => emit({ time: player.currentTime }));
+  player.addEventListener('loadedmetadata', () => {
+    emit({ duration: player.duration || 0 });
+    updateSession();
+  });
+  player.addEventListener('seeked', updateSession);
+  player.addEventListener('ended', () => next(true));
+  player.addEventListener('error', () => {
+    if (player.error && url) playbackFailed();
+  });
+  return player;
 };
 
-const setMediaSession = (song: Song) => {
-  if (!('mediaSession' in navigator)) return;
-  navigator.mediaSession.metadata = new MediaMetadata({ title: song.name, artist: 'ATROVA' });
-  navigator.mediaSession.setActionHandler('play', () => void toggle());
-  navigator.mediaSession.setActionHandler('pause', () => void toggle());
-  navigator.mediaSession.setActionHandler('previoustrack', () => prev());
-  navigator.mediaSession.setActionHandler('nexttrack', () => next(false));
+// Support varies by browser. One unsupported action must not disable the rest.
+const actions: Partial<Record<MediaSessionAction, MediaSessionActionHandler>> = {
+  play: () => void resume(),
+  pause: () => audio?.pause(),
+  previoustrack: () => prev(),
+  nexttrack: () => next(false),
+  seekto: ({ seekTime }) => { if (seekTime !== undefined) seek(seekTime); },
+  stop: () => stop(),
 };
+
+function setMediaSession(song?: Song) {
+  const session = navigator.mediaSession;
+  if (!session) return;
+  if (typeof MediaMetadata !== 'undefined') {
+    session.metadata = song ? new MediaMetadata({
+      title: song.name,
+      artist: 'ATROVA',
+      artwork: [192, 512].map(size => ({
+        src: import.meta.env.BASE_URL + 'icon-' + size + '.png',
+        sizes: size + 'x' + size,
+        type: 'image/png',
+      })),
+    }) : null;
+  }
+  for (const action of Object.keys(actions) as MediaSessionAction[]) {
+    try {
+      session.setActionHandler(action, song ? actions[action]! : null);
+    } catch { /* Unsupported action */ }
+  }
+  updateSession();
+}
+
+function updateSession() {
+  const session = navigator.mediaSession;
+  if (!session) return;
+  const active = state.started && !state.error;
+  session.playbackState = !active ? 'none' : state.playing ? 'playing' : 'paused';
+  // Android advances the clock itself between play, pause and seek events.
+  const duration = state.duration;
+  if (active && audio && Number.isFinite(duration) && duration > 0) {
+    session.setPositionState?.({
+      duration, playbackRate: audio.playbackRate,
+      position: Math.max(0, Math.min(duration, audio.currentTime)),
+    });
+  } else {
+    session.setPositionState?.();
+  }
+}
+
+function playbackFailed() {
+  emit({ error: true, playing: false });
+  setMediaSession();
+}
+
+async function resume() {
+  if (!audio || !url || !audio.paused) return;
+  if (state.error) {
+    load(state.index, true);
+    return;
+  }
+  const source = url;
+  try {
+    await audio.play();
+  } catch (error) {
+    if (source === url && !(error instanceof DOMException && error.name === 'AbortError')) {
+      playbackFailed();
+    }
+  }
+}
 
 function load(index: number, autoplay: boolean) {
   const song = state.queue[index];
@@ -53,9 +131,9 @@ function load(index: number, autoplay: boolean) {
   if (url) URL.revokeObjectURL(url);
   url = URL.createObjectURL(song.blob);
   a.src = url;
-  emit({ index, time: 0, duration: 0, error: false });
-  setMediaSession(song);
-  if (autoplay) void a.play().catch(() => emit({ playing: false }));
+  emit({ index, started: autoplay && state.started, playing: false, time: 0, duration: 0, error: false });
+  setMediaSession(autoplay ? song : undefined);
+  if (autoplay) void resume();
 }
 
 /** Play a song from a list. The list becomes the queue. */
@@ -64,7 +142,7 @@ export function play(queue: Song[], id: string) {
   if (index < 0) return;
   const current = state.queue[state.index];
   if (current?.id === id && audio) {
-    state = { ...state, queue };
+    emit({ queue, index });
     void toggle();
     return;
   }
@@ -75,8 +153,10 @@ export function play(queue: Song[], id: string) {
 export async function toggle() {
   const a = el();
   if (!a.src) return;
-  if (a.paused) await a.play().catch(() => emit({ playing: false }));
-  else a.pause();
+  if (a.paused) {
+    if (!state.started) setMediaSession(state.queue[state.index]);
+    await resume();
+  } else a.pause();
 }
 
 export function next(fromEnd: boolean) {
@@ -133,7 +213,8 @@ export function stop() {
   }
   if (url) URL.revokeObjectURL(url);
   url = null;
-  emit({ index: -1, playing: false, time: 0, duration: 0, error: false });
+  emit({ index: -1, started: false, playing: false, time: 0, duration: 0, error: false });
+  setMediaSession();
 }
 
 const subscribe = (l: () => void) => {
