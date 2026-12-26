@@ -92,6 +92,7 @@ export const TERMS: LegalSection[] = [
     body: [
       'The Atrova name, mark and design belong to their owner. Exercise instructions include public domain data from Free Exercise DB.',
       'Exercise illustrations by Greg Priday (Everkinetic), https://github.com/everkinetic/data. Atrova adjusts thumbnail contrast and inverts drawings in dark mode with added brightness for thumbnails. Originals and adaptations are licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.',
+      'Welcome photo by cottonbro studio, https://www.pexels.com/photo/4753987/. Cropped and displayed in black and white under the Pexels License (https://www.pexels.com/license/).',
       'Home photography under the Pexels License (https://www.pexels.com/license/). Barbell photos by Victor Freitas, https://www.pexels.com/photo/841130/ and https://www.pexels.com/photo/703012/. Kettlebells by Pixabay, https://www.pexels.com/photo/416717/.',
       'Routine covers cropped and adjusted in black and white. Pixabay (CC0, https://creativecommons.org/publicdomain/zero/1.0/) — Push Pull Legs https://www.pexels.com/photo/416754/ and Bodyweight Home https://www.pexels.com/photo/416778/.',
       'Routine covers under the Pexels License (https://www.pexels.com/license/). Leon Mart — Upper / Lower https://www.pexels.com/photo/1552108/, Full Body Starter https://www.pexels.com/photo/1552252/ and Glute Focus https://www.pexels.com/photo/1552249/. Victor Freitas — Classic 5 Day Split https://www.pexels.com/photo/949126/.',

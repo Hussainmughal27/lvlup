@@ -4,7 +4,7 @@ import { navigate } from '../router';
 import { Exercise, WorkoutSession } from '../types/fitness';
 import { estimateSessionMinutes, getExerciseById, getProgramProgress, getSessionPlan, getTodayWeekdayKey, PLAN, sessionLabel } from '../utils/planHelpers';
 import { sessionName } from '../utils/sessionName';
-import { ExerciseThumbnail } from './ExerciseAnimation';
+import { ExerciseRow } from './ExerciseRow';
 
 function Elapsed({ start }: { start: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -37,7 +37,7 @@ function NextWorkout({ today, startDate, restSeconds }: Pick<Props, 'today' | 's
     if (!key || key === 'rest') continue;
     return (
       <button type="button" className="home-row" onClick={() => navigate('/plan')}>
-        <Dumbbell size={18} />
+        <Dumbbell size={20} />
         <span className="flex-1">{sessionLabel(key)}</span>
         <span className="text-xs text-muted">
           {i === 1 ? 'Tomorrow' : date.toLocaleDateString('en', { weekday: 'short' })} · {estimateSessionMinutes(key, restSeconds, getProgramProgress(startDate, date).weekNumber)} min
@@ -83,18 +83,18 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
         </div>
       </section>
       {children}
-      <section className="home-lineup">
+      <section className="mt-2">
         <div className="flex min-h-11 items-center justify-between">
           <h2 className="heading">{fresh ? 'Ways to begin' : rest ? 'Up next' : active ? 'Session progress' : 'Session plan'}</h2>
           {planKey && <button type="button" className="flex min-h-11 items-center gap-1 text-sm font-semibold text-accent" onClick={() => navigate('/plan')}>
-            My plan <ArrowUpRight size={16} />
+            My week <ArrowUpRight size={16} />
           </button>}
         </div>
         {fresh ? (
           <>
-            <button type="button" className="home-row" onClick={() => navigate('/routines')}><ClipboardList size={18} />Try a routine<ChevronRight className="ml-auto" size={16} /></button>
-            <button type="button" className="home-row" onClick={() => navigate('/build')}><CalendarDays size={18} />Build a plan<ChevronRight className="ml-auto" size={16} /></button>
-            <button type="button" className="home-row" aria-expanded={help} onClick={() => setHelp(!help)}><BookOpen size={18} />Learn to log a set<ChevronRight className={help ? 'ml-auto rotate-90' : 'ml-auto'} size={16} /></button>
+            <button type="button" className="home-row" onClick={() => navigate('/routines')}><ClipboardList size={20} /><span>Try a routine<span className="block text-xs font-medium text-muted">Choose from the library</span></span><ChevronRight className="ml-auto" size={16} /></button>
+            <button type="button" className="home-row" onClick={() => navigate('/build')}><CalendarDays size={20} /><span>Build a plan<span className="block text-xs font-medium text-muted">Choose your goal and training days</span></span><ChevronRight className="ml-auto" size={16} /></button>
+            <button type="button" className="home-row" aria-expanded={help} onClick={() => setHelp(!help)}><BookOpen size={20} />Learn to log a set<ChevronRight className={help ? 'ml-auto rotate-90' : 'ml-auto'} size={16} /></button>
             {help && <p className="py-3 text-sm text-muted">A set is one group of repetitions. Enter the weight if needed and how many repetitions you did, then tap the check mark. For timed exercises, enter seconds instead.</p>}
           </>
         ) : rest ? (
@@ -102,12 +102,7 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
         ) : rows.length ? rows.map(({ id, name, detail }, index) => {
           const ex = getExerciseById(id);
           return (
-            <button type="button" key={index} className="home-row exercise-row" disabled={!ex} onClick={() => ex && onExercise(ex)}>
-              <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-surface"><ExerciseThumbnail src={ex?.media?.frames?.[0]} /></span>
-              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{name ?? ex?.name ?? id}</span>
-              <span className="shrink-0 text-xs font-medium text-muted">{detail}</span>
-              {ex && <ChevronRight size={14} />}
-            </button>
+            <ExerciseRow key={index} exercise={ex} name={name ?? ex?.name ?? id} detail={detail} onSelect={onExercise} />
           );
         }) : <p className="text-sm text-muted">{active ? 'Resume to add an exercise.' : 'No exercises scheduled. Check your plan.'}</p>}
       </section>

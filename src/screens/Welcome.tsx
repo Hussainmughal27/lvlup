@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Check } from 'lucide-react';
-import { APP_CONFIG } from '../config/app';
-import { BrandHero } from '../components/BrandHero';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, Dumbbell } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
+import { PracticeSet } from '../components/PracticeSet';
+import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/ui/Button';
 import { t } from '../i18n';
 import { Experience, Goal, Sex, UserSettings } from '../types/fitness';
@@ -58,6 +59,7 @@ const inputClass =
 
 export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
   // 0 intro, 1 name, 2 about you, 3 your body, 4 goal, 5 level and days, 6 gym, 7 your plan
+  const [practice, setPractice] = useState(false);
   const [step, setStep] = useState(0);
   const [name, setName] = useState(initial.displayName);
   const [age, setAge] = useState(initial.ageYears?.toString() ?? '');
@@ -129,20 +131,27 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
   if (step === 0) {
     return (
-      <div className="flex min-h-dvh flex-col justify-between px-6 pt-16 pb-10">
-        <div key="intro" className="anim-page">
-          <h1 className="text-6xl font-black tracking-tight text-accent">
-            {APP_CONFIG.name}
-          </h1>
-          <p className="mt-3 text-lg font-semibold text-muted">
-            {APP_CONFIG.tagline}
-          </p>
+      <div className="flex min-h-dvh flex-col pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="px-4 py-3"><BrandHeader /></div>
+        <div className="relative flex h-[clamp(160px,30dvh,212px)] items-end overflow-hidden bg-black p-4 text-white">
+          <img src={assetUrl('media/home/4753987.jpg')} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70 grayscale" />
+          <h1 className="relative text-5xl leading-[0.95] font-bold">Your first<br />workout</h1>
         </div>
-        <BrandHero className="anim-pop mx-auto w-full max-w-[300px]" />
-        <div className="space-y-3">
-          <Button size="lg" full onClick={next}>
-            {t('welcome.getStarted')}
-          </Button>
+        <div className="flex-1 px-4 py-4">
+          <h2 className="text-xl font-bold">Learn by logging one set</h2>
+          <p className="mt-1 mb-4 text-sm text-muted">Try the controls before setup. No equipment or account needed.</p>
+          <button className="home-row" onClick={next}><Dumbbell size={20} />
+            <span>I know what to do<span className="block text-xs font-medium text-muted">Go straight to setup</span></span>
+            <ChevronRight className="ml-auto" size={16} />
+          </button>
+          <details className="group border-b border-line">
+            <summary className="home-row cursor-pointer list-none"><BookOpen size={20} />What is a set?<ChevronRight className="ml-auto group-open:rotate-90" size={16} /></summary>
+            <p className="pb-3 text-sm text-muted">A repetition is one movement. A set is a group of repetitions you do before taking a break.</p>
+          </details>
+        </div>
+        {practice && <Portal><PracticeSet onClose={() => setPractice(false)} onContinue={() => { setPractice(false); next(); }} /></Portal>}
+        <div className="space-y-2 px-4">
+          <Button size="lg" full onClick={() => setPractice(true)}>Try a practice set <ArrowRight size={18} /></Button>
           <p className="text-center text-xs leading-snug text-muted">
             By continuing you accept the{' '}
             <button type="button" onClick={() => setLegalOpen(true)} className="font-bold text-accent underline">
@@ -175,7 +184,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
   if (step === FINAL_STEP) {
     return (
-      <div className="flex min-h-dvh flex-col justify-between px-6 pt-24 pb-10">
+      <div className="flex min-h-dvh flex-col justify-between px-4 pt-12 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div key="final" className="anim-page">
           <span className="anim-pop flex h-16 w-16 items-center justify-center rounded-3xl bg-accent text-accent-ink">
             <Check className="h-9 w-9 stroke-[3]" />
@@ -186,7 +195,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           <p className="mt-3 text-base leading-relaxed text-muted">
             {t('welcome.finalBody')}
           </p>
-          <div className="soft-glass mt-6 rounded-2xl border p-4">
+          <div className="mt-6 border-y border-line py-4">
             <p className="text-xs font-bold tracking-wider text-muted uppercase">{goalLabel(goal, sex)}</p>
             {targets ? (
               <div className="mt-3 grid grid-cols-3 divide-x divide-line text-center">
@@ -216,7 +225,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col px-6 pt-8 pb-10">
+    <div className="flex min-h-dvh flex-col px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-between">
         <button
           type="button"
@@ -230,7 +239,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           {Array.from({ length: INPUT_STEPS }, (_, i) => (
             <span
               key={i}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              className={`h-1 rounded-full ${
                 i + 1 === step
                   ? 'w-8 bg-accent'
                   : i + 1 < step
@@ -240,15 +249,15 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
             />
           ))}
         </div>
-        <span className="w-12 text-right text-xs font-semibold text-muted">
+        <span className="shrink-0 whitespace-nowrap text-right text-xs font-semibold text-muted">
           {t('welcome.stepLabel', { current: step, total: INPUT_STEPS })}
         </span>
       </div>
 
-      <div key={step} className="anim-page mt-10 flex-1">
+      <div key={step} className="anim-page mt-5 flex-1 pb-5">
         {step === 1 && (
           <>
-            <h1 className="text-3xl font-black">{t('welcome.nameTitle')}</h1>
+            <h1 className="text-4xl leading-tight font-bold">{t('welcome.nameTitle')}</h1>
             <p className="mt-2 text-sm text-muted">{t('welcome.nameHint')}</p>
             <input
               type="text"
@@ -269,7 +278,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 2 && (
           <>
-            <h1 className="text-3xl font-black">About you</h1>
+            <h1 className="text-4xl leading-tight font-bold">About you</h1>
             <p className="mt-2 text-sm text-muted">
               This helps us pick exercises and calorie targets that fit you.
             </p>
@@ -287,8 +296,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
                   }}
                   className={`min-h-14 rounded-2xl border text-base font-bold ${
                     sex === o.id
-                      ? 'soft-glass is-selected'
-                      : 'soft-glass text-ink'
+                      ? 'text-accent'
+                      : 'text-ink'
                   }`}
                 >
                   {o.label}
@@ -313,7 +322,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 3 && (
           <>
-            <h1 className="text-3xl font-black">Your body</h1>
+            <h1 className="text-4xl leading-tight font-bold">Your body</h1>
             <p className="mt-2 text-sm text-muted">Height and weight are needed. The rest is optional.</p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <label className="block">
@@ -358,22 +367,22 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 4 && (
           <>
-            <h1 className="text-3xl font-black">{t('welcome.goalTitle')}</h1>
-            <div className="mt-6 space-y-2.5">
+            <h1 className="text-4xl leading-tight font-bold">{t('welcome.goalTitle')}</h1>
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {GOALS_BY_SEX[sex ?? 'other'].map((g) => (
                 <button
                   key={g}
                   type="button"
                   onClick={() => setGoal(g)}
-                  className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left ${
+                  className={`flex min-h-16 w-full items-center justify-between gap-3 py-3 text-left ${
                     goal === g
-                      ? 'soft-glass is-selected'
-                      : 'soft-glass text-ink'
+                      ? 'text-accent'
+                      : 'text-ink'
                   }`}
                 >
                   <span>
                     <span className="block text-base font-bold">{goalLabel(g, sex)}</span>
-                    <span className="block text-xs font-medium text-muted">{goalHint(g, sex)}</span>
+                    <span className="block text-sm font-normal text-muted">{goalHint(g, sex)}</span>
                   </span>
                   {goal === g && <Check className="h-5 w-5 shrink-0" />}
                 </button>
@@ -384,23 +393,23 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 5 && (
           <>
-            <h1 className="text-3xl font-black">Your training</h1>
+            <h1 className="text-4xl leading-tight font-bold">Your training</h1>
             <p className="mt-2 text-sm text-muted">This sets how many days a week you plan to train.</p>
-            <div className="mt-6 space-y-2.5">
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {EXPERIENCE_OPTIONS.map((o) => (
                 <button
                   key={o.id}
                   type="button"
                   onClick={() => setExperience(o.id)}
-                  className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left ${
+                  className={`flex min-h-16 w-full items-center justify-between gap-3 py-3 text-left ${
                     experience === o.id
-                      ? 'soft-glass is-selected'
-                      : 'soft-glass text-ink'
+                      ? 'text-accent'
+                      : 'text-ink'
                   }`}
                 >
                   <span>
                     <span className="block text-base font-bold">{o.label}</span>
-                    <span className="block text-xs font-medium text-muted">{o.hint}</span>
+                    <span className="block text-sm font-normal text-muted">{o.hint}</span>
                   </span>
                   {experience === o.id && <Check className="h-5 w-5 shrink-0" />}
                 </button>
@@ -428,25 +437,25 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 6 && (
           <>
-            <h1 className="text-3xl font-black">Where do you train?</h1>
+            <h1 className="text-4xl leading-tight font-bold">Where do you train?</h1>
             <p className="mt-2 text-sm text-muted">
               Routines only use what you have. You can switch single machines on or off later in Profile.
             </p>
-            <div className="mt-6 space-y-2.5">
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {GYM_PRESETS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => setGym(p.id)}
-                  className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left ${
+                  className={`flex min-h-16 w-full items-center justify-between gap-3 py-3 text-left ${
                     gym === p.id
-                      ? 'soft-glass is-selected'
-                      : 'soft-glass text-ink'
+                      ? 'text-accent'
+                      : 'text-ink'
                   }`}
                 >
                   <span>
                     <span className="block text-base font-bold">{p.label}</span>
-                    <span className="block text-xs font-medium text-muted">{p.hint}</span>
+                    <span className="block text-sm font-normal text-muted">{p.hint}</span>
                   </span>
                   {gym === p.id && <Check className="h-5 w-5 shrink-0" />}
                 </button>
