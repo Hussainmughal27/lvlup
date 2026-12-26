@@ -24,7 +24,6 @@ export const Analytics: React.FC<AnalyticsProps> = ({
   sessions,
   achievements,
   onUpdateProfile,
-  onStorageError,
 }) => {
   const [achOpen, setAchOpen] = useState(false);
   const streak = computeStreak({
@@ -44,52 +43,42 @@ export const Analytics: React.FC<AnalyticsProps> = ({
   });
 
   return (
-    <div className="space-y-5 px-4 pt-5 tab-page">
-      <div className="flex items-center justify-between">
+    <div className="px-4 tab-page">
+      <div className="flex min-h-16 items-center justify-between">
         <h1 className="title">Analytics</h1>
         <button
           type="button"
           onClick={() => setAchOpen(true)}
           aria-label={`Achievements, ${achievements.length} of ${ACHIEVEMENTS.length} unlocked`}
-          className="btn-glass relative flex h-11 w-11 items-center justify-center rounded-full"
+          className="flex min-h-11 min-w-11 items-center justify-end gap-2 text-sm font-semibold"
         >
-          <Trophy className="h-5 w-5 text-accent" />
-          {achievements.length > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 font-mono text-[10px] font-extrabold text-accent-ink">
-              {achievements.length}
-            </span>
-          )}
+          <Trophy size={18} className="text-accent" />
+          {achievements.length}
         </button>
       </div>
 
-      {/* Streak banner: matte glass over the backdrop */}
-      <section className="soft-glass anim-rise relative overflow-hidden rounded-3xl border p-5">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 -right-10 h-44 w-44 rounded-full opacity-60 blur-2xl"
-          style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 70%)' }}
-        />
-        <div className="relative flex items-center gap-4">
-          <Flame tier={flameTier(streak.current, lit)} className="h-16 w-14 shrink-0" />
-          <div className="min-w-0 flex-1">
-            <p className="section-label">Streak</p>
-            <p className="mt-1 flex items-baseline gap-2">
+      <section className="mb-4 rounded-2xl border border-line bg-surface p-4">
+        <div className="flex items-center gap-3">
+          <Flame tier={flameTier(streak.current, lit)} className="h-9 w-8 shrink-0" />
+          <div className="flex-1">
+            <p className="section-label">Workout streak</p>
+            <p className="flex items-baseline gap-2">
               <span className="num-lg">{streak.current}</span>
-              <span className="text-sm font-semibold text-muted">{streak.current === 1 ? 'workout' : 'workouts'} in a row</span>
+              <span className="text-sm text-muted">{streak.current === 1 ? 'workout' : 'workouts'} in a row</span>
             </p>
           </div>
-          <div className="shrink-0 text-right">
-            <p className="font-mono text-xl leading-none font-extrabold">{streak.best}</p>
-            <p className="caption mt-1">Best</p>
+          <div className="border-l border-line pl-4 text-right">
+            <p className="section-label">Best</p>
+            <p className="num-lg">{streak.best}</p>
           </div>
         </div>
-        <div className="relative mt-4 grid grid-cols-7 gap-1.5">
+        <div className="mt-3 grid grid-cols-7 gap-2">
           {days.map((d) => (
-            <div key={d.iso} className="flex flex-col items-center gap-1.5">
+            <div key={d.iso} aria-label={`${d.iso}: ${d.done ? 'Workout completed' : 'No workout'}`} className="flex flex-col items-center gap-1.5">
               <span
-                className={`h-2 w-full rounded-full ${d.done ? 'bg-accent' : 'bg-elevated'} ${d.today ? 'ring-1 ring-accent/60' : ''}`}
+                className={`h-1.5 w-full rounded-full ${d.done ? 'bg-accent' : 'bg-elevated'} ${d.today ? 'ring-1 ring-accent/60' : ''}`}
               />
-              <span className={`text-[10px] font-bold ${d.today ? 'text-accent' : 'text-muted'}`}>{d.label}</span>
+              <span className={`text-xs font-bold ${d.today ? 'text-accent' : 'text-muted'}`}>{d.label}</span>
             </div>
           ))}
         </div>
@@ -98,7 +87,7 @@ export const Analytics: React.FC<AnalyticsProps> = ({
       <Progress
         weightUnit={settings.weightUnit}
         sickDays={settings.sickDays}
-        onStorageError={onStorageError}
+        sessions={sessions}
         middle={<BodyCard settings={settings} onUpdate={onUpdateProfile} />}
       />
 
