@@ -179,16 +179,16 @@ export const Home: React.FC<HomeProps> = ({
             </button>
           </>
         } />
-        <div className="home-week">
+        <button type="button" className="home-week" aria-label="This week and streak" onClick={() => setStreakOpen(true)}>
           {week.map(day => (
-            <div key={day.key} className="flex flex-col items-center gap-1 text-xs text-muted" aria-current={day.iso === todayISO ? 'date' : undefined}>
+            <span key={day.key} className="flex flex-col items-center gap-1 text-xs text-muted" aria-current={day.iso === todayISO ? 'date' : undefined}>
               {t(`days.${day.key}`).slice(0, 1)}
-              <span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${day.iso === todayISO ? 'bg-signal text-signal-ink' : doneDates.has(day.iso) ? 'bg-accent/10 text-accent' : 'text-ink'}`}>
+              <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${day.iso === todayISO ? 'bg-signal text-signal-ink' : doneDates.has(day.iso) ? 'bg-accent/10 text-accent' : 'text-ink'}`}>
                 {doneDates.has(day.iso) ? <Check size={16} aria-label="Completed" /> : day.date.getDate()}
               </span>
-            </div>
+            </span>
           ))}
-        </div>
+        </button>
         <HomeSession startDate={settings.startDate} hasHistory={completed.length > 0} today={now} week={weekNumber} planKey={hasPlan ? todaySessionKey : null} restSeconds={settings.restSeconds}
           active={inProgressSession} completed={completedToday} onExercise={setDetail}>
           <div className="home-links grid grid-cols-3 border-b border-line">
@@ -285,10 +285,10 @@ export const Home: React.FC<HomeProps> = ({
           <button
             type="button"
             onClick={startShortcut}
-            className="workout-action pointer-events-auto absolute inset-x-4 flex items-center justify-center gap-2 rounded-3xl bg-signal text-base font-bold text-signal-ink"
+            className="workout-action pointer-events-auto absolute inset-x-4 flex items-center justify-center gap-2 rounded-xl bg-signal text-base font-bold text-signal-ink"
           >
             <Play className="h-5 w-5" fill="currentColor" />
-            {inProgressSession ? 'Resume workout' : 'Start workout'}
+            {inProgressSession ? 'Resume workout' : hasPlan && (isRestDay || completedToday) ? 'Choose a workout' : 'Start workout'}
           </button>
         </div>,
         document.body,
