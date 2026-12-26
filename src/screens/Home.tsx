@@ -121,7 +121,8 @@ export const Home: React.FC<HomeProps> = ({
   const yesterdayISO = getLocalDateISO(yesterday);
   const missedYesterday =
     !isPreStart &&
-    completed.length > 0 &&
+    // The program can start before onboarding. Require a workout before the missed day.
+    completed.some((session) => session.date < yesterdayISO) &&
     template[getTodayWeekdayKey(yesterday)] !== 'rest' &&
     yesterdayISO >= settings.startDate &&
     !doneDates.has(yesterdayISO) &&

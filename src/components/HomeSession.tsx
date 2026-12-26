@@ -62,7 +62,7 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
   const photo = fresh ? '703012' : rest ? '416717' : '841130';
   const label = active ? 'In progress' : fresh ? 'No plan yet' : rest
     ? today.toLocaleDateString('en', { weekday: 'long', month: 'short', day: 'numeric' }) : 'Today’s workout';
-  const title = active ? sessionName(active) : fresh ? (hasHistory ? 'Start a workout' : 'Your first workout') : rest
+  const title = active ? sessionName(active) : fresh ? (hasHistory ? 'Your next workout' : 'Your first workout') : rest
     ? completed ? 'Workout complete' : 'Rest day' : sessionLabel(planKey!);
 
   return (

@@ -1,9 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ChevronRight, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload } from 'lucide-react';
+import { ArrowLeft, Bell, ChevronRight, Database, Dumbbell, Info, Smartphone, UserRound, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload } from 'lucide-react';
 import { SpeakButton } from '../components/SpeakButton';
 import { SpokenText } from '../components/SpokenText';
 import { Button } from '../components/ui/Button';
-import { Card, SectionTitle } from '../components/ui/Card';
+import { SectionTitle } from '../components/ui/Card';
 import { AchievementsSheet } from '../components/AchievementsSheet';
 import { Row } from '../components/ui/Row';
 import { ThemeCard } from '../components/ThemeCard';
@@ -101,6 +101,25 @@ const MenuRow: React.FC<{
     {sub && <span className="shrink-0 font-mono text-xs text-muted">{sub}</span>}
     <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
   </Row>
+);
+
+const SettingsGroup: React.FC<{
+  Icon: typeof SettingsIcon;
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}> = ({ Icon, label, hint, children }) => (
+  <details className="group">
+    <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+      <Icon className="h-5 w-5 shrink-0 text-accent" />
+      <span className="flex-1">{label}</span>
+      {hint && <span className="text-xs font-normal text-muted">{hint}</span>}
+      <ChevronRight className="h-4 w-4 text-muted group-open:rotate-90" />
+    </summary>
+    <div className="divide-y divide-line [&>section]:rounded-none [&>section]:border-x-0 [&>section]:border-t-0 [&>section:first-child]:pt-0 [&>section]:bg-transparent! [&>section]:px-0 [&>section:last-child]:border-b-0">
+      {children}
+    </div>
+  </details>
 );
 
 export type ProfileView = 'overview' | 'settings';
@@ -257,7 +276,7 @@ export const Profile: React.FC<ProfileProps> = ({
   };
 
   return (
-    <div className={view === 'overview' ? 'tab-page px-4' : 'space-y-5 px-4 pt-6 tab-page'}>
+    <div className={(view === 'overview' || (!appearanceOpen && !legalOpen)) ? 'tab-page px-4' : 'space-y-5 px-4 pt-6 tab-page'}>
       {view === 'overview' && (
         <div className="anim-page">
           <h1 className="title flex min-h-16 items-center">{t('profile.title')}</h1>
@@ -342,17 +361,17 @@ export const Profile: React.FC<ProfileProps> = ({
       )}
 
       {view === 'settings' && !appearanceOpen && !legalOpen && (
-        <div className="anim-page">
+        <header className="flex min-h-16 items-center gap-2">
           <button
             type="button"
+            aria-label="Back to Profile"
             onClick={() => setView('overview')}
-            className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
+            className="-ml-3 flex h-11 w-11 items-center justify-center"
           >
-            <ArrowLeft className="h-5 w-5" />
-            Profile
+            <ArrowLeft size={22} />
           </button>
-          <h1 className="title mt-1">Settings</h1>
-        </div>
+          <h1 className="title">Settings</h1>
+        </header>
       )}
 
       {view === 'settings' && appearanceOpen && (
@@ -385,213 +404,392 @@ export const Profile: React.FC<ProfileProps> = ({
       )}
 
       {view === 'settings' && !appearanceOpen && !legalOpen && (
-        <div className="anim-page space-y-5">
-      <section className="soft-glass space-y-4 rounded-3xl border p-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-base font-extrabold">ATROVA Pro</p>
-            <p className="mt-0.5 text-xs text-muted">
-              {settings.isPro ? (PRO_PREVIEW ? 'Preview on. Billing is not connected yet.' : 'Active') : 'Themes, fonts, startup page and more'}
-            </p>
-          </div>
-          {settings.isPro ? (
-            PRO_PREVIEW && (
-              <button
-                type="button"
-                onClick={() => onUpdateProfile({ isPro: false })}
-                className="btn-glass min-h-10 shrink-0 rounded-full px-4 text-sm font-bold"
-              >
-                Turn off
-              </button>
-            )
-          ) : (
-            <button
-              type="button"
-              onClick={() => openPaywall()}
-              className="min-h-10 shrink-0 rounded-full bg-accent px-4 text-sm font-bold text-accent-ink"
-            >
-              Get Pro
-            </button>
-          )}
-        </div>
-
-        <div>
-          <p className="flex items-center gap-2 text-sm font-bold">
-            Open the app on {!settings.isPro && <ProBadge />}
-          </p>
-          <div className="mt-2 grid grid-cols-4 gap-2">
-            {START_PAGES.map((p) => {
-              const on = (settings.isPro ? settings.startPage : 'home') === p.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => (settings.isPro ? onUpdateProfile({ startPage: p.id }) : openPaywall('Startup page'))}
-                  className={`min-h-11 rounded-xl border text-xs font-extrabold ${
-                    on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-bg text-ink active:bg-elevated'
-                  }`}
-                >
-                  {p.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-sm font-bold">
-            App icon <ProBadge />
-          </p>
-          <span className="text-xs font-semibold text-muted">Soon</span>
-        </div>
-      </section>
-
-      <div className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border">
-        <MenuRow
-          Icon={Palette}
-          label="Appearance"
-          sub={(() => {
-            const th = getTheme();
-            return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${themeInfo(th.theme).label}`;
-          })()}
-          onClick={() => setAppearanceOpen(true)}
-        />
-        <MenuRow Icon={ShieldCheck} label="Privacy, terms and health" onClick={() => setLegalOpen(true)} />
-      </div>
-
-      <h2 className="section-label pt-1">Workout</h2>
-      <Card className="space-y-3">
-        <SectionTitle>Units and rest</SectionTitle>
-        <p className="text-sm font-bold">{t('profile.unitTitle')}</p>
-        <div className="grid grid-cols-2 gap-2">
-          {WEIGHT_UNITS.map((unit) => (
-            <button
-              key={unit}
-              type="button"
-              onClick={() => onUpdateProfile({ weightUnit: unit })}
-              className={`min-h-12 rounded-2xl border text-sm font-extrabold uppercase ${settings.weightUnit === unit
-                ? 'border-accent bg-accent text-accent-ink'
-                : 'border-line bg-bg text-ink active:bg-elevated'
-                }`}
-            >
-              {unit}
-            </button>
-          ))}
-        </div>
-        <p className="text-xs text-muted">{t('profile.unitHint')}</p>
-        <p className="pt-1 text-sm font-bold">{t('progress.restTimerTitle')}</p>
-        <div className="grid grid-cols-3 gap-2">
-          {REST_OPTIONS.map((sec) => {
-            const active = settings.restSeconds === sec;
-            return (
-              <button
-                key={sec}
-                type="button"
-                onClick={() => onUpdateRestSeconds(sec)}
-                className={`min-h-12 rounded-2xl border text-sm font-extrabold ${active
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-line bg-bg text-ink active:bg-elevated'
-                  }`}
-              >
-                {t('progress.secondsOption', { sec })}
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-xs text-muted">{t('profile.restHint')}</p>
-      </Card>
-
-      <Card className="space-y-3">
-        <SectionTitle>Hype messages</SectionTitle>
-        <p className="text-xs text-muted">{t('profile.toneHint')}</p>
-        <div className="grid grid-cols-2 gap-2">
-          {TONES.map((tone) => (
-            <button
-              key={tone}
-              type="button"
-              onClick={() => onUpdateProfile({ tone })}
-              className={`min-h-12 rounded-2xl border text-sm font-extrabold ${settings.tone === tone
-                ? 'border-accent bg-accent text-accent-ink'
-                : 'border-line bg-bg text-ink active:bg-elevated'
-                }`}
-            >
-              {tone === 'hype'
-                ? 'Hype'
-                : t(`profile.tone${tone.charAt(0).toUpperCase()}${tone.slice(1)}`)}
-            </button>
-          ))}
-        </div>
-        {settings.tone === 'spicy' && (
-          <p className="text-xs text-muted">{t('profile.toneSpicyNote')}</p>
-        )}
-        <div className="rounded-2xl border border-line bg-bg p-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold tracking-wider text-muted uppercase">
-              {t('profile.tonePreviewLabel')}
-            </span>
-            {settings.tone !== 'off' && (
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setPreviewSeed((n) => n + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-accent active:bg-elevated"
-                >
-                  <RefreshCw className="h-3 w-3" />
-                  {t('profile.tonePreviewRefresh')}
-                </button>
-                <SpeakButton clips={[messageClip(previewMessage)]} />
+        <div className="anim-page divide-y divide-line border-y border-line [&>button]:px-0">
+          <MenuRow
+            Icon={Palette}
+            label="Appearance"
+            sub={(() => {
+              const th = getTheme();
+              return `${th.mode === 'dark' ? 'Dark' : 'Light'} · ${themeInfo(th.theme).label}`;
+            })()}
+            onClick={() => setAppearanceOpen(true)}
+          />
+          <SettingsGroup Icon={Smartphone} label="Startup and app icon">
+            <section className="space-y-4 pb-4">
+              <div>
+                <p className="flex items-center gap-2 text-sm font-bold">
+                  Open the app on {!settings.isPro && <ProBadge />}
+                </p>
+                <div className="mt-2 grid grid-cols-4 gap-2">
+                  {START_PAGES.map((p) => {
+                    const on = (settings.isPro ? settings.startPage : 'home') === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => (settings.isPro ? onUpdateProfile({ startPage: p.id }) : openPaywall('Startup page'))}
+                        className={`min-h-11 rounded-xl border text-xs font-semibold ${
+                          on ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-bg text-ink active:bg-elevated'
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+
+              <div className="flex items-center justify-between gap-3">
+                <p className="flex items-center gap-2 text-sm font-bold">
+                  App icon <ProBadge />
+                </p>
+                <span className="text-xs font-semibold text-muted">Soon</span>
+              </div>
+            </section>
+          </SettingsGroup>
+          <SettingsGroup Icon={Dumbbell} label="Workout" hint={`${settings.weightUnit} · ${settings.restSeconds}s rest`}>
+            <section className="py-4 space-y-3">
+              <p className="text-sm font-bold">{t('profile.unitTitle')}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {WEIGHT_UNITS.map((unit) => (
+                  <button
+                    key={unit}
+                    type="button"
+                    onClick={() => onUpdateProfile({ weightUnit: unit })}
+                    className={`min-h-11 rounded-xl border text-sm font-semibold uppercase ${settings.weightUnit === unit
+                      ? 'border-accent bg-accent text-accent-ink'
+                      : 'border-line bg-bg text-ink active:bg-elevated'
+                      }`}
+                  >
+                    {unit}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-muted">{t('profile.unitHint')}</p>
+              <p className="pt-1 text-sm font-bold">{t('progress.restTimerTitle')}</p>
+              <div className="grid grid-cols-3 gap-2">
+                {REST_OPTIONS.map((sec) => {
+                  const active = settings.restSeconds === sec;
+                  return (
+                    <button
+                      key={sec}
+                      type="button"
+                      onClick={() => onUpdateRestSeconds(sec)}
+                      className={`min-h-11 rounded-xl border text-sm font-semibold ${active
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-line bg-bg text-ink active:bg-elevated'
+                        }`}
+                    >
+                      {t('progress.secondsOption', { sec })}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-xs text-muted">{t('profile.restHint')}</p>
+            </section>
+
+            <section className="py-4 space-y-3">
+              <SectionTitle>Hype messages</SectionTitle>
+              <p className="text-xs text-muted">{t('profile.toneHint')}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {TONES.map((tone) => (
+                  <button
+                    key={tone}
+                    type="button"
+                    onClick={() => onUpdateProfile({ tone })}
+                    className={`min-h-11 rounded-xl border text-sm font-semibold ${settings.tone === tone
+                      ? 'border-accent bg-accent text-accent-ink'
+                      : 'border-line bg-bg text-ink active:bg-elevated'
+                      }`}
+                  >
+                    {tone === 'hype'
+                      ? 'Hype'
+                      : t(`profile.tone${tone.charAt(0).toUpperCase()}${tone.slice(1)}`)}
+                  </button>
+                ))}
+              </div>
+              {settings.tone === 'spicy' && (
+                <p className="text-xs text-muted">{t('profile.toneSpicyNote')}</p>
+              )}
+              <div className="border-t border-line pt-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold tracking-wider text-muted uppercase">
+                    {t('profile.tonePreviewLabel')}
+                  </span>
+                  {settings.tone !== 'off' && (
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewSeed((n) => n + 1)}
+                        className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-accent active:bg-elevated"
+                      >
+                        <RefreshCw className="h-3 w-3" />
+                        {t('profile.tonePreviewRefresh')}
+                      </button>
+                      <SpeakButton clips={[messageClip(previewMessage)]} />
+                    </div>
+                  )}
+                </div>
+                {previewMessage ? (
+                  <SpokenText
+                    text={previewMessage}
+                    autoPlay={previewSeed > 0}
+                    force
+                    className="mt-1.5 text-sm leading-relaxed font-bold text-accent"
+                  />
+                ) : (
+                  <p className="mt-1.5 text-sm leading-relaxed font-bold text-muted">
+                    {t('profile.toneOffPreview')}
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {settings.program && (
+              <section className="py-4 space-y-3">
+                <SectionTitle>{t('profile.programTitle')}</SectionTitle>
+                <label className="block">
+                  <span className="text-sm font-bold">{t('profile.startDate')}</span>
+                  <input
+                    type="date"
+                    value={settings.startDate}
+                    onChange={(e) => {
+                      if (e.target.value) onUpdateStartDate(e.target.value);
+                    }}
+                    className="mt-2 min-h-12 w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none"
+                  />
+                  <span className="mt-1.5 block text-xs text-muted">
+                    {t('profile.startDateHint')}
+                  </span>
+                </label>
+              </section>
+            )}
+          </SettingsGroup>
+          <SettingsGroup Icon={Bell} label="Reminders and gym">
+            <ReminderCard settings={settings} onUpdate={onUpdateProfile} />
+
+            <section className="py-4 space-y-3">
+              <SectionTitle>My gym</SectionTitle>
+              <p className="text-sm leading-snug text-muted">
+                {EXERCISES.length - settings.unavailableExercises.length} of {EXERCISES.length}{' '}
+                exercises available. Switch off machines your gym does not have.
+              </p>
+              <Button variant="secondary" full onClick={() => setGymOpen(true)}>
+                Choose what my gym has
+              </Button>
+            </section>
+          </SettingsGroup>
+          <SettingsGroup Icon={UserRound} label="Personal details">
+            <section className="py-4 space-y-4">
+              <label className="block">
+                <span className="text-sm font-bold">{t('profile.name')}</span>
+                <input
+                  type="text"
+                  value={name}
+                  maxLength={30}
+                  autoComplete="given-name"
+                  onChange={(e) => setName(e.target.value)}
+                  onBlur={commitName}
+                  className={fieldClass}
+                />
+              </label>
+              <div className="grid grid-cols-3 gap-2.5">
+                <label className="block">
+                  <span className="text-xs font-bold">{t('profile.age')}</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                    onBlur={() =>
+                      commitNumber(age, LIMITS.age, 'ageYears', settings.ageYears, setAge)
+                    }
+                    className={fieldClass}
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-xs font-bold">{t('profile.height')}</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={height}
+                    onChange={(e) => setHeight(e.target.value)}
+                    onBlur={() =>
+                      commitNumber(height, LIMITS.height, 'heightCm', settings.heightCm, setHeight)
+                    }
+                    className={fieldClass}
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-xs font-bold">{t('profile.weight')}</span>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={weight}
+                    onChange={(e) => setWeight(e.target.value)}
+                    onBlur={() =>
+                      commitNumber(weight, LIMITS.weight, 'weightKg', settings.weightKg, setWeight)
+                    }
+                    className={fieldClass}
+                  />
+                </label>
+              </div>
+              <div>
+                <span className="text-sm font-bold">{t('profile.goal')}</span>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {GOALS.map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => onUpdateProfile({ goal: g })}
+                      className={`min-h-11 rounded-xl border px-2 text-xs font-semibold ${g === 'general' ? 'col-span-2' : ''} ${settings.goal === g
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-line bg-bg text-ink active:bg-elevated'
+                        }`}
+                    >
+                      {goalLabel(g, settings.sex)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <span className="text-sm font-bold">I am</span>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {(['female', 'male', 'other'] as const).map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => onUpdateProfile({ sex: v })}
+                      className={`min-h-11 rounded-xl border px-2 text-xs font-semibold ${settings.sex === v
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-line bg-bg text-ink active:bg-elevated'
+                        }`}
+                    >
+                      {v === 'female' ? 'Woman' : v === 'male' ? 'Man' : 'Other'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <span className="text-sm font-bold">Experience</span>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {(['beginner', 'intermediate', 'advanced'] as const).map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => onUpdateProfile({ experience: v })}
+                      className={`min-h-11 rounded-xl border px-2 text-xs font-semibold capitalize ${settings.experience === v
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-line bg-bg text-ink active:bg-elevated'
+                        }`}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <span className="text-sm font-bold">Training and rest days</span>
+                <div className="mt-2">
+                  <WeekdayPicker selected={pickDays} onChange={changeTrainDays} />
+                </div>
+                {neededDays !== null && pickDays.length !== neededDays && (
+                  <p className="mt-2 text-xs font-semibold text-accent">
+                    Your program has {neededDays} workouts. Pick exactly {neededDays} days ({pickDays.length} picked).
+                  </p>
+                )}
+                <p className="mt-2 text-xs leading-snug text-muted">
+                  Tap a day to switch it between training and rest. To change how many workouts you have, open Workout, Build your plan.
+                </p>
+              </div>
+            </section>
+          </SettingsGroup>
+          <SettingsGroup Icon={Database} label="Data and backup">
+            <ClipStorageCard />
+
+            <section className="py-4 space-y-3">
+              <div>
+                <SectionTitle>{t('progress.backupTitle')}</SectionTitle>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  {t('progress.backupDescription')}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Button onClick={handleExport}>
+                  <Download className="h-4 w-4" />
+                  {t('progress.exportBtn')}
+                </Button>
+                <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
+                  <Upload className="h-4 w-4 text-accent" />
+                  {t('progress.importBtn')}
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+              </div>
+              {statusMessage && (
+                <p className="text-xs font-semibold text-accent">{statusMessage}</p>
+              )}
+            </section>
+
+            <section className="py-4 space-y-3">
+              <SectionTitle>{t('profile.resetTitle')}</SectionTitle>
+              <p className="text-xs leading-relaxed text-muted">
+                {t('profile.resetDescription')}
+              </p>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="min-h-12 w-full rounded-xl border border-danger/40 bg-danger/10 text-sm font-semibold text-danger"
+              >
+                {t('profile.resetButton')}
+              </button>
+            </section>
+          </SettingsGroup>
+          <div className="flex items-center justify-between gap-3 py-3">
+            <div className="min-w-0">
+              <p className="text-[15px] font-semibold">ATROVA Pro</p>
+              <p className="mt-0.5 text-xs text-muted">
+                {settings.isPro ? (PRO_PREVIEW ? 'Preview on · No billing' : 'Active') : 'Themes, fonts and startup page'}
+              </p>
+            </div>
+            {settings.isPro ? (
+              PRO_PREVIEW && (
+                <button
+                  type="button"
+                  onClick={() => onUpdateProfile({ isPro: false })}
+                  className="bg-surface min-h-11 shrink-0 rounded-xl px-4 text-sm font-bold"
+                >
+                  Turn off
+                </button>
+              )
+            ) : (
+              <button
+                type="button"
+                onClick={() => openPaywall()}
+                className="min-h-11 shrink-0 rounded-xl bg-accent px-4 text-sm font-bold text-accent-ink"
+              >
+                Get Pro
+              </button>
             )}
           </div>
-          {previewMessage ? (
-            <SpokenText
-              text={previewMessage}
-              autoPlay={previewSeed > 0}
-              force
-              className="mt-1.5 text-sm leading-relaxed font-bold text-accent"
-            />
-          ) : (
-            <p className="mt-1.5 text-sm leading-relaxed font-bold text-muted">
-              {t('profile.toneOffPreview')}
-            </p>
-          )}
+          <MenuRow Icon={ShieldCheck} label="Privacy, terms and health" onClick={() => setLegalOpen(true)} />
+          <SettingsGroup Icon={Info} label="About">
+            <section className="py-4 space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted">{t('profile.version')}</span>
+                <span className="font-bold">{t('profile.versionValue')}</span>
+              </div>
+              <p className="text-xs leading-relaxed text-muted">{t('profile.credit')}</p>
+            </section>
+          </SettingsGroup>
         </div>
-      </Card>
-
-      {settings.program && (
-      <Card className="space-y-3">
-        <SectionTitle>{t('profile.programTitle')}</SectionTitle>
-        <label className="block">
-          <span className="text-sm font-bold">{t('profile.startDate')}</span>
-          <input
-            type="date"
-            value={settings.startDate}
-            onChange={(e) => {
-              if (e.target.value) onUpdateStartDate(e.target.value);
-            }}
-            className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none"
-          />
-          <span className="mt-1.5 block text-xs text-muted">
-            {t('profile.startDateHint')}
-          </span>
-        </label>
-      </Card>
       )}
-
-      <h2 className="section-label pt-1">Reminders and gym</h2>
-      <ReminderCard settings={settings} onUpdate={onUpdateProfile} />
-
-      <Card className="space-y-3">
-        <SectionTitle>My gym</SectionTitle>
-        <p className="text-sm leading-snug text-muted">
-          {EXERCISES.length - settings.unavailableExercises.length} of {EXERCISES.length}{' '}
-          exercises available. Switch off machines your gym does not have.
-        </p>
-        <Button variant="secondary" full onClick={() => setGymOpen(true)}>
-          Choose what my gym has
-        </Button>
-      </Card>
 
       <MyGymSheet
         open={gymOpen}
@@ -599,189 +797,6 @@ export const Profile: React.FC<ProfileProps> = ({
         onChange={(list) => onUpdateProfile({ unavailableExercises: list })}
         onClose={() => setGymOpen(false)}
       />
-
-      <h2 className="section-label pt-1">You</h2>
-      <Card className="space-y-4">
-        <SectionTitle>{t('profile.youTitle')}</SectionTitle>
-        <label className="block">
-          <span className="text-sm font-bold">{t('profile.name')}</span>
-          <input
-            type="text"
-            value={name}
-            maxLength={30}
-            autoComplete="given-name"
-            onChange={(e) => setName(e.target.value)}
-            onBlur={commitName}
-            className={fieldClass}
-          />
-        </label>
-        <div className="grid grid-cols-3 gap-2.5">
-          <label className="block">
-            <span className="text-xs font-bold">{t('profile.age')}</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={age}
-              onChange={(e) => setAge(e.target.value)}
-              onBlur={() =>
-                commitNumber(age, LIMITS.age, 'ageYears', settings.ageYears, setAge)
-              }
-              className={fieldClass}
-            />
-          </label>
-          <label className="block">
-            <span className="text-xs font-bold">{t('profile.height')}</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={height}
-              onChange={(e) => setHeight(e.target.value)}
-              onBlur={() =>
-                commitNumber(height, LIMITS.height, 'heightCm', settings.heightCm, setHeight)
-              }
-              className={fieldClass}
-            />
-          </label>
-          <label className="block">
-            <span className="text-xs font-bold">{t('profile.weight')}</span>
-            <input
-              type="text"
-              inputMode="decimal"
-              value={weight}
-              onChange={(e) => setWeight(e.target.value)}
-              onBlur={() =>
-                commitNumber(weight, LIMITS.weight, 'weightKg', settings.weightKg, setWeight)
-              }
-              className={fieldClass}
-            />
-          </label>
-        </div>
-        <div>
-          <span className="text-sm font-bold">{t('profile.goal')}</span>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {GOALS.map((g) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => onUpdateProfile({ goal: g })}
-                className={`min-h-12 rounded-2xl border px-2 text-xs font-extrabold ${g === 'general' ? 'col-span-2' : ''} ${settings.goal === g
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-line bg-bg text-ink active:bg-elevated'
-                  }`}
-              >
-                {goalLabel(g, settings.sex)}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <span className="text-sm font-bold">I am</span>
-          <div className="mt-2 grid grid-cols-3 gap-2">
-            {(['female', 'male', 'other'] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => onUpdateProfile({ sex: v })}
-                className={`min-h-12 rounded-2xl border px-2 text-xs font-extrabold ${settings.sex === v
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-line bg-bg text-ink active:bg-elevated'
-                  }`}
-              >
-                {v === 'female' ? 'Woman' : v === 'male' ? 'Man' : 'Other'}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <span className="text-sm font-bold">Experience</span>
-          <div className="mt-2 grid grid-cols-3 gap-2">
-            {(['beginner', 'intermediate', 'advanced'] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => onUpdateProfile({ experience: v })}
-                className={`min-h-12 rounded-2xl border px-2 text-xs font-extrabold capitalize ${settings.experience === v
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-line bg-bg text-ink active:bg-elevated'
-                  }`}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <span className="text-sm font-bold">Training and rest days</span>
-          <div className="mt-2">
-            <WeekdayPicker selected={pickDays} onChange={changeTrainDays} />
-          </div>
-          {neededDays !== null && pickDays.length !== neededDays && (
-            <p className="mt-2 text-xs font-semibold text-accent">
-              Your program has {neededDays} workouts. Pick exactly {neededDays} days ({pickDays.length} picked).
-            </p>
-          )}
-          <p className="mt-2 text-[11px] leading-snug text-muted">
-            Tap a day to switch it between training and rest. To change how many workouts you have, open Workout, Build your plan.
-          </p>
-        </div>
-      </Card>
-
-      <h2 className="section-label pt-1">Data</h2>
-      <ClipStorageCard />
-
-      <Card className="space-y-3">
-        <div>
-          <SectionTitle>{t('progress.backupTitle')}</SectionTitle>
-          <p className="mt-1.5 text-xs leading-relaxed text-muted">
-            {t('progress.backupDescription')}
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          <Button onClick={handleExport}>
-            <Download className="h-4 w-4" />
-            {t('progress.exportBtn')}
-          </Button>
-          <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
-            <Upload className="h-4 w-4 text-accent" />
-            {t('progress.importBtn')}
-          </Button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            onChange={handleFileChange}
-            className="hidden"
-          />
-        </div>
-        {statusMessage && (
-          <p className="text-xs font-semibold text-accent">{statusMessage}</p>
-        )}
-      </Card>
-
-      <Card className="space-y-3">
-        <SectionTitle>{t('profile.resetTitle')}</SectionTitle>
-        <p className="text-xs leading-relaxed text-muted">
-          {t('profile.resetDescription')}
-        </p>
-        <button
-          type="button"
-          onClick={() => setConfirmReset(true)}
-          className="min-h-12 w-full rounded-2xl border border-danger/40 bg-danger/10 text-sm font-extrabold text-danger"
-        >
-          {t('profile.resetButton')}
-        </button>
-      </Card>
-
-      <Card className="space-y-2">
-        <SectionTitle>{t('profile.aboutTitle')}</SectionTitle>
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-muted">{t('profile.version')}</span>
-          <span className="font-bold">{t('profile.versionValue')}</span>
-        </div>
-        <p className="text-xs leading-relaxed text-muted">{t('profile.credit')}</p>
-      </Card>
-        </div>
-      )}
 
       {confirmReset && (
         <div
