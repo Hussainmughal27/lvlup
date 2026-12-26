@@ -60,32 +60,34 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
     detail: `${ex.sets.filter(set => set.done).length} / ${ex.sets.length} sets`,
   })) : planned.map(ex => ({ id: ex.exerciseId, name: undefined, detail: `${ex.sets} × ${ex.reps}` }));
   const photo = fresh ? '703012' : rest ? '416717' : '841130';
+  const date = today.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const label = active ? 'In progress' : fresh ? 'No plan yet' : rest
-    ? today.toLocaleDateString('en', { weekday: 'long', month: 'short', day: 'numeric' }) : 'Today’s workout';
-  const title = active ? sessionName(active) : fresh ? (hasHistory ? 'Your next workout' : 'Your first workout') : rest
+    ? completed ? 'Session saved' : 'Recovery' : `Week ${week}`;
+  const totalSets = planned.reduce((sum, exercise) => sum + exercise.sets, 0);
+  const title = active ? sessionName(active) : fresh ? (hasHistory ? 'Your next workout' : 'Train your way') : rest
     ? completed ? 'Workout complete' : 'Rest day' : sessionLabel(planKey!);
 
   return (
     <>
-      <section className="home-hero relative flex flex-col justify-end overflow-hidden rounded-3xl bg-black p-4 text-white">
+      <section className="home-hero relative flex flex-col justify-end overflow-hidden bg-black px-4 py-3 text-white">
         <img alt="" src={`${import.meta.env.BASE_URL}media/home/${photo}.jpg`} className="absolute inset-0 h-full w-full object-cover" />
         <div className="relative">
-          <p className="text-xs font-bold tracking-wider text-signal uppercase">{label}</p>
-          <h1 className="mt-1 text-4xl font-bold [overflow-wrap:anywhere]">{title}</h1>
-          <div className="mt-1 flex items-center gap-1 text-sm">
+          <p className="text-xs font-bold tracking-wider text-signal uppercase">{date} &nbsp; / &nbsp; {label}</p>
+          <h1 className="mt-1 font-display text-[38px] leading-none font-bold [overflow-wrap:anywhere]">{title}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-1 text-sm [overflow-wrap:anywhere]">
             {active ? <><Clock3 size={16} /><Elapsed start={active.startedAt} /> · {sets.filter(s => s.done).length} / {sets.length} sets</>
-              : fresh ? 'Start with a routine or pick exercises.'
+              : fresh ? 'Choose a routine or pick your first exercise.'
               : rest ? completed ? sessionName(completed) : 'No workout scheduled'
-              : <><Clock3 size={16} />{estimateSessionMinutes(planKey!, restSeconds, week)} min · {rows.length} {rows.length === 1 ? 'exercise' : 'exercises'}</>}
+              : <><Clock3 size={16} />{estimateSessionMinutes(planKey!, restSeconds, week)} min · {rows.length} {rows.length === 1 ? 'exercise' : 'exercises'} · {totalSets} {totalSets === 1 ? 'set' : 'sets'}</>}
           </div>
         </div>
       </section>
       {children}
       <section className="home-lineup">
         <div className="flex min-h-11 items-center justify-between">
-          <h2 className="heading">{fresh ? 'Ways to begin' : rest ? 'Next workout' : active ? 'Up next' : 'Exercises'}</h2>
+          <h2 className="heading">{fresh ? 'Ways to begin' : rest ? 'Up next' : active ? 'Session progress' : 'Session plan'}</h2>
           {planKey && <button type="button" className="flex min-h-11 items-center gap-1 text-sm font-semibold text-accent" onClick={() => navigate('/plan')}>
-            View plan <ArrowUpRight size={16} />
+            My plan <ArrowUpRight size={16} />
           </button>}
         </div>
         {fresh ? (
@@ -104,9 +106,9 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
           const ex = getExerciseById(id);
           return (
             <button type="button" key={index} className="home-row exercise-row" disabled={!ex} onClick={() => ex && onExercise(ex)}>
-              <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-surface"><ExerciseThumbnail src={ex?.media?.frames?.[0]} /></span>
+              <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-surface"><ExerciseThumbnail src={ex?.media?.frames?.[0]} /></span>
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{name ?? ex?.name ?? id}</span>
-              <span className="text-xs font-medium text-muted">{detail}</span>
+              <span className="shrink-0 text-xs font-medium text-muted">{detail}</span>
               {ex && <ChevronRight size={14} />}
             </button>
           );
