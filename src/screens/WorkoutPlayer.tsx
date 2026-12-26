@@ -257,11 +257,20 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     return { meta, loadType, lastSets, hint };
   };
 
-  const scrollToExercise = (exerciseId: string) => {
-    window.setTimeout(() => {
-      document.getElementById(`ex-${exerciseId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 380);
-  };
+  // View state only. On resume, open the first exercise with work left.
+  const [selectedId, setSelectedId] = useState(() =>
+    initialSession.exercises.find(ex => ex.sets.some(set => !set.done))?.exerciseId
+      ?? initialSession.exercises[0]?.exerciseId
+  );
+  const selected = Math.max(0, session.exercises.findIndex(ex => ex.exerciseId === selectedId));
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = strip.current;
+    const item = list?.children[selected] as HTMLElement | undefined;
+    if (!list || !item) return;
+    list.scrollLeft = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2;
+    window.scrollTo(0, 0);
+  }, [selected, selectedId]);
 
   const changeSet = (i: number, k: number, patch: Partial<SetLog>) =>
     updateExercise(i, (log) => ({
@@ -315,7 +324,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     if (exerciseDone) {
       setDoneMsgs((m) => ({ ...m, [log.exerciseId]: pickMessage('exerciseDone', tone, { name: displayName, exercise: name }) ?? '' }));
       const next = sess.exercises.find((e, n) => n > i && e.sets.some((x) => !x.done));
-      if (next) scrollToExercise(next.exerciseId);
+      if (next) setSelectedId(next.exerciseId);
     }
 
     if (workoutDone) {
@@ -348,13 +357,10 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     showToast(pickInputRoast(kind, attempted, tone, displayName, weightUnit));
 
   /* ---------- clips ---------- */
-  const firstOpen = () => {
-    const ex = session.exercises;
-    let i = ex.findIndex((e) => e.sets.some((s) => !s.done));
-    if (i < 0) i = Math.max(0, ex.length - 1);
-    const k = Math.max(0, ex[i]?.sets.findIndex((s) => !s.done) ?? 0);
-    return { idx: i, setIndex: k };
-  };
+  const cameraTarget = () => ({
+    idx: selected,
+    setIndex: Math.max(0, session.exercises[selected].sets.findIndex(set => !set.done)),
+  });
 
   const saveClip = async (media: CapturedMedia) => {
     if (!cameraFor) return;
@@ -430,12 +436,12 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
         const log = await buildExerciseLog(ex, old.targetSets, old.targetReps);
         updateExercise(p.idx, () => log);
         setRest(null);
-        scrollToExercise(log.exerciseId);
+        setSelectedId(log.exerciseId);
       } else {
         const log = await buildExerciseLog(ex, 3, '8-12');
         const prev = latestSessionRef.current;
         commit({ ...prev, exercises: [...prev.exercises, log] });
-        scrollToExercise(log.exerciseId);
+        setSelectedId(log.exerciseId);
       }
     } catch {
       onStorageError();
@@ -445,6 +451,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
   const removeExercise = (i: number) => {
     const prev = latestSessionRef.current;
     if (prev.exercises.length <= 1) return;
+    setSelectedId(prev.exercises[i + 1]?.exerciseId ?? prev.exercises[i - 1].exerciseId);
     commit({ ...prev, exercises: prev.exercises.filter((_, k) => k !== i) });
     setRest(null);
   };
@@ -521,11 +528,17 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
             <ArrowLeft className="h-5 w-5" />
           </button>
 
-          <h1 className="min-w-0 flex-1 truncate font-body text-[15px] font-semibold">{sessionName(session)}</h1>
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate font-body text-xs font-medium text-muted">{sessionName(session)}</h1>
+            <div className="font-display text-[28px] leading-none font-bold tabular-nums">
+              <Elapsed since={session.startedAt} />
+            </div>
+          </div>
 
           <button
             type="button"
-            onClick={() => setCameraFor(firstOpen())}
+            onClick={() => setCameraFor(cameraTarget())}
+            disabled={!session.exercises.length}
             aria-label="Record your workout"
             className="relative flex h-11 w-11 shrink-0 items-center justify-center"
           >
@@ -545,29 +558,24 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
             Finish
           </button>
         </div>
-        <dl className="player-stats my-2 grid grid-cols-3 divide-x divide-line">
-          <div>
-            <dt>Time</dt>
-            <dd><Elapsed since={session.startedAt} /></dd>
-          </div>
-          <div className="text-center">
-            <dt>Sets</dt>
-            <dd>{doneSets}<span className="text-xl text-muted"> / {totalSets}</span></dd>
-          </div>
-          <div className="text-right">
-            <dt>{weightUnit} lifted</dt>
-            <dd>{volume}</dd>
-          </div>
-        </dl>
-        <div
-          aria-label="Workout progress"
-          className="h-1 w-full overflow-hidden rounded-full bg-line"
-          role="progressbar"
-          aria-valuenow={progressPct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className="h-full origin-left rounded-full bg-signal motion-safe:transition-transform motion-safe:duration-200" style={{ transform: `scaleX(${progressPct / 100})` }} />
+        <div ref={strip} role="group" aria-label="Exercises"
+          className="relative mt-2 flex gap-2 overflow-x-auto [scrollbar-width:none]">
+          {session.exercises.map((exercise, index) => {
+            const count = exercise.sets.filter(set => set.done).length;
+            const total = exercise.sets.length;
+            return (
+              <button key={exercise.exerciseId} type="button" aria-pressed={selected === index}
+                aria-label={`Show ${exName(exercise)}, ${count} of ${total} sets`}
+                onClick={() => setSelectedId(exercise.exerciseId)}
+                className="flex min-h-11 min-w-24 grow shrink-0 flex-col gap-2 text-xs font-semibold text-muted aria-pressed:text-ink">
+                <span className={`h-1 w-full overflow-hidden rounded-full ${selected === index ? 'bg-accent/25' : 'bg-line'}`}>
+                  <span className="block h-full origin-left rounded-full bg-signal motion-safe:transition-transform motion-safe:duration-200"
+                    style={{ transform: `scaleX(${count / Math.max(1, total)})` }} />
+                </span>
+                <span className="max-w-44 truncate text-left">{exName(exercise)}</span>
+              </button>
+            );
+          })}
         </div>
       </header>
 
@@ -583,6 +591,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
 
       <main className="mx-auto w-full max-w-[480px] flex-1 px-4 pb-[calc(9rem+env(safe-area-inset-bottom)+var(--music-height,0px))]">
         {session.exercises.map((ex, i) => {
+          if (i !== selected) return null;
           const { meta, loadType, lastSets, hint } = infoFor(ex);
           return (
             <ExerciseBlock
@@ -601,6 +610,8 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
               doneMessage={doneMsgs[ex.exerciseId] ?? null}
               noteOpen={!!notesOpen[ex.exerciseId]}
               onOpenDetail={() => meta && onOpenExerciseDetail(meta)}
+              onHistory={() => void openHistory(i)}
+              onShowNote={() => setNotesOpen(m => ({ ...m, [ex.exerciseId]: true }))}
               onOpenMenu={() => setMenuIdx(i)}
               onChangeSet={(k, patch) => changeSet(i, k, patch)}
               onToggleDone={(k) => toggleDone(i, k)}
@@ -614,10 +625,15 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
         <button
           type="button"
           onClick={() => setPicker({ mode: 'add', idx: session.exercises.length })}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-sm font-bold text-ink active:bg-elevated"
+          className="flex min-h-12 w-full items-center gap-2 border-b border-line text-sm font-semibold active:bg-elevated"
         >
           <Plus className="h-4 w-4" strokeWidth={2.6} /> Add exercise
         </button>
+        <div className="mt-3 flex justify-between text-xs font-medium text-muted">
+          <span>{doneSets} / {totalSets} sets</span>
+          <span>{volume} {weightUnit} lifted</span>
+        </div>
+        <progress className="sr-only" aria-label="Workout progress" value={progressPct} max={100} />
       </main>
 
       {rest && (

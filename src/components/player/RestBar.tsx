@@ -70,7 +70,7 @@ export const RestBar: React.FC<RestBarProps> = ({ endAt, totalMs, message, onAdj
       className="anim-sheet rest-strip fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-line bg-surface px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-center gap-2">
-        <div className="relative grid h-10 w-10 place-items-center text-accent" aria-hidden>
+        <div className="relative grid h-9 w-9 place-items-center text-accent" aria-hidden>
           <svg viewBox="0 0 40 40" className="absolute inset-0 -rotate-90 fill-none stroke-[3]">
             <circle cx="20" cy="20" r="18" className="stroke-line" />
             <circle cx="20" cy="20" r="18" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - pct} className="stroke-current" />
@@ -78,7 +78,7 @@ export const RestBar: React.FC<RestBarProps> = ({ endAt, totalMs, message, onAdj
           <Timer size={18} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-muted uppercase">Rest</p>
+          <p className="text-xs font-medium text-muted">Rest</p>
           <p className={`num-display text-[28px] leading-none font-bold ${finished || urgent ? 'text-accent' : ''}`}>
             {finished ? 'Go' : clock}
           </p>
@@ -86,7 +86,7 @@ export const RestBar: React.FC<RestBarProps> = ({ endAt, totalMs, message, onAdj
         {[-15, 15].map(delta => (
           <button key={delta} type="button" onClick={() => onAdjust(delta)}
             aria-label={delta < 0 ? '15 seconds less' : '15 seconds more'}
-            className="h-11 min-w-14 rounded-xl border border-line text-sm font-semibold active:bg-elevated">
+            className="h-11 min-w-14 rounded-xl text-sm font-semibold active:bg-elevated">
             {delta < 0 ? '−15 s' : '+15 s'}
           </button>
         ))}
