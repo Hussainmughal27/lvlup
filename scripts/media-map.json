@@ -19,10 +19,6 @@
     "0205-relaxation.png",
     "0205-tension.png"
   ],
-  "romanian_deadlift": [
-    "0118-tension.png",
-    "0118-relaxation.png"
-  ],
   "leg_curl": [
     "0117-relaxation.png",
     "0117-tension.png"
@@ -59,17 +55,9 @@
     "0087-relaxation.png",
     "0087-tension.png"
   ],
-  "straight_arm_pulldown": [
-    "0092-relaxation.png",
-    "0092-tension.png"
-  ],
   "dumbbell_shrug": [
     "0005-relaxation.png",
     "0005-tension.png"
-  ],
-  "preacher_curl": [
-    "0239-relaxation.png",
-    "0239-tension.png"
   ],
   "cable_curl": [
     "0212-relaxation.png",
@@ -86,10 +74,6 @@
   "seated_calf_raise": [
     "0279-relaxation.png",
     "0279-tension.png"
-  ],
-  "back_extension": [
-    "0103-tension.png",
-    "0103-relaxation.png"
   ],
   "glute_bridge": [
     "0109-relaxation.png",
