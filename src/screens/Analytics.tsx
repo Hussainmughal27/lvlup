@@ -1,91 +1,99 @@
-import React, { useState } from 'react';
-import { Trophy } from 'lucide-react';
-import { Flame } from '../components/Flame';
+import { TrainingVolume } from '../components/charts/TrainingVolume';
+import React, { useMemo, useState } from 'react';
+import { navigate } from '../router';
+import { PersonalRecordsCard } from '../components/PersonalRecordsCard';
+import { RadarChart } from '../components/charts/RadarChart';
 import { BodyCard } from '../components/BodyCard';
-import { AchievementsSheet } from '../components/AchievementsSheet';
-import { Progress } from './Progress';
-import { computeStreak, flameTier } from '../utils/streak';
-import { ACHIEVEMENTS } from '../utils/achievements';
-import { PLAN } from '../utils/planHelpers';
-import { getLocalDateISO } from '../storage';
-import { AchievementState, UserSettings, WorkoutSession } from '../types/fitness';
+import { CalendarDays, ChevronRight, Radar, Ruler, X } from 'lucide-react';
+import { RANGES, RangeId, inRange, muscleShare } from '../utils/analytics';
+import { UserSettings, WorkoutSession } from '../types/fitness';
+import { WorkoutHistory } from '../components/WorkoutHistory';
+import { Sheet } from '../components/ui/Sheet';
 
 interface AnalyticsProps {
   settings: UserSettings;
   sessions: WorkoutSession[];
-  achievements: AchievementState[];
   onUpdateProfile: React.ComponentProps<typeof BodyCard>['onUpdate'];
-  onStorageError: () => void;
 }
 
-/** Analytics tab: streak banner on top, then every chart, the weight log and records. */
-export const Analytics: React.FC<AnalyticsProps> = ({
-  settings,
-  sessions,
-  achievements,
-  onUpdateProfile,
-}) => {
-  const [achOpen, setAchOpen] = useState(false);
-  React.useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
-  const streak = computeStreak({
-    startDate: settings.startDate,
-    sessions,
-    sickDays: settings.sickDays,
-    template: PLAN.week_template,
-  });
-  const lit = streak.current > 0 && streak.status !== 'broken';
-  const doneDates = new Set(sessions.filter((s) => s.status === 'completed').map((s) => s.date));
-  // Last 7 days, oldest first, for the dots under the streak number
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const iso = getLocalDateISO(d);
-    return { iso, label: d.toLocaleDateString('en', { weekday: 'narrow' }), done: doneDates.has(iso), today: i === 6 };
-  });
+const sections = [
+  ['Workout history', CalendarDays],
+  ['Training balance', Radar],
+  ['Body measurements', Ruler],
+] as const;
+
+export const Analytics: React.FC<AnalyticsProps> = ({ settings, sessions, onUpdateProfile }) => {
+  const [sheet, show] = useState<typeof sections[number][0]>();
+  const close = () => show(undefined);
+  const { weightUnit } = settings;
+  const done = useMemo(() => sessions.filter((s) => s.status === 'completed'), [sessions]);
+  const [range, setRange] = useState<RangeId>('week');
+  const scoped = useMemo(() => inRange(done, range), [done, range]);
+  const share = useMemo(() => muscleShare(scoped), [scoped]);
 
   return (
-    <div className="px-4 tab-page">
-      <div className="flex min-h-16 items-center justify-between">
+    <div className="tab-page px-4">
+      <header className="flex min-h-16 items-center justify-between">
         <h1 className="title">Analytics</h1>
-        <button
-          type="button"
-          onClick={() => setAchOpen(true)}
-          aria-label={`Achievements, ${achievements.length} of ${ACHIEVEMENTS.length} unlocked`}
-          className="flex min-h-11 min-w-11 items-center justify-end gap-2 text-sm font-semibold"
-        >
-          <Trophy size={18} className="text-accent" />
-          {achievements.length}
+        <button aria-label="Open workout calendar" className="grid size-11 place-items-center" onClick={() => show('Workout history')}>
+          <CalendarDays size={21} />
         </button>
+      </header>
+      <div className="mb-4 grid grid-cols-4 gap-1 rounded-xl bg-surface p-1" role="tablist" aria-label="Range">
+        {RANGES.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            role="tab"
+            aria-selected={range === r.id}
+            onClick={() => setRange(r.id)}
+            className={`min-h-11 rounded-lg text-sm font-semibold ${
+              range === r.id ? 'bg-ink text-bg' : 'text-muted'
+            }`}
+          >
+            {r.label}
+          </button>
+        ))}
       </div>
 
-      <section className="mb-3 flex items-center justify-between gap-2 border-y border-line py-2">
-        <div className="flex items-center gap-1">
-          <Flame tier={flameTier(streak.current, lit)} className="h-5 w-4 shrink-0" />
-          <div className="flex items-center gap-1">
-            <p className="text-xs font-semibold">{streak.current} in a row</p>
-          </div>
-          <p className="ml-1 text-xs text-muted">Best {streak.best}</p>
-        </div>
-        <div className="grid w-36 grid-cols-7 gap-1">
-          {days.map((d) => (
-            <div key={d.iso} aria-label={`${d.iso}: ${d.done ? 'Workout completed' : 'No workout'}`} className="flex flex-col items-center gap-1.5">
-              <span
-                className={`h-1.5 w-full rounded-full ${d.done ? 'bg-accent' : 'bg-elevated'} ${d.today ? 'ring-1 ring-accent/60' : ''}`}
-              />
-              <span className={`text-xs font-bold ${d.today ? 'text-accent' : 'text-muted'}`}>{d.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      {scoped.length === 0 ? (
+        <section className="border-y border-line py-5">
+          <h2 className="heading">{done.length ? 'No workouts in this range' : 'No completed workouts yet'}</h2>
+          <p className="mt-2 text-sm text-muted">
+            {done.length ? 'Choose All-time to see your full history.' : 'Finish a workout to see your sets, volume and muscle distribution here.'}
+          </p>
+          <button
+            type="button"
+            className="mt-3 min-h-11 rounded-xl bg-signal px-4 text-sm font-bold text-black"
+            onClick={() => done.length ? setRange('all') : navigate('/train')}
+          >
+            {done.length ? 'Show all time' : 'Go to Workout'}
+          </button>
+        </section>
+      ) : (
+        <TrainingVolume key={range} sessions={scoped} range={range} unit={weightUnit} />
+      )}
 
-      <Progress
-        weightUnit={settings.weightUnit}
-        sickDays={settings.sickDays}
-        sessions={sessions}
-        middle={<BodyCard settings={settings} onUpdate={onUpdateProfile} />}
-      />
-
-      {achOpen && <AchievementsSheet unlocked={achievements} onClose={() => setAchOpen(false)} />}
+      <PersonalRecordsCard sessions={done} unit={weightUnit} />
+      <div className="mt-3 border-b border-line">
+        {sections.map(([label, Icon]) => (
+          <button key={label} onClick={() => show(label)} className="flex min-h-14 w-full items-center gap-3 border-t border-line text-sm font-semibold">
+            <Icon size={18} />{label}<ChevronRight size={16} className="ml-auto text-muted" />
+          </button>
+        ))}
+      </div>
+      {sheet === 'Workout history' && <WorkoutHistory sessions={done} settings={settings} onClose={close} />}
+      {sheet === 'Body measurements' && <Sheet label={sheet} onClose={close}>
+        <BodyCard onClose={close} settings={settings} onUpdate={onUpdateProfile} />
+      </Sheet>}
+      {sheet === 'Training balance' && <Sheet label={sheet} onClose={close}>
+        <div className="flex items-center justify-between">
+          <h2 className="heading">{sheet}</h2>
+          <button aria-label="Close" className="grid size-11 place-items-center" onClick={close}><X /></button>
+        </div>
+        <p className="mb-3 text-sm text-muted">{RANGES.find(r => r.id === range)?.label} · Share of completed sets</p>
+        {share.some(m => m.sets) ? <RadarChart data={share} /> : <p className="text-sm">No sets with muscle data in this range.</p>}
+      </Sheet>}
     </div>
   );
 };

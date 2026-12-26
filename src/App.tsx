@@ -435,7 +435,6 @@ export function App() {
                 activeSession={inProgressSession}
                 settings={settings}
                 sessions={sessions}
-                achievements={achievements}
                 onStartToday={() => void handleStartWorkout()}
                 onStartEmpty={startEmpty}
                 onStartRoutine={(routine, dayIndex) => void handleStartRoutine(routine, dayIndex)}
@@ -483,9 +482,7 @@ export function App() {
               <Analytics
                 settings={settings}
                 sessions={sessions}
-                achievements={achievements}
                 onUpdateProfile={(patch) => saveSettings({ ...settings, ...patch })}
-                onStorageError={handleStorageError}
               />
             )}
             {path === '/discover' && <Discover />}

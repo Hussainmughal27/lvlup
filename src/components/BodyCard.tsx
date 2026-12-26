@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Minus, Plus, X } from 'lucide-react';
-import { Card, SectionTitle } from './ui/Card';
+import { SectionTitle } from './ui/Card';
 import { Button } from './ui/Button';
 import { Portal } from './ui/Portal';
 import { BodyEntry, UserSettings } from '../types/fitness';
@@ -11,6 +11,7 @@ import { fromDisplayWeight, toDisplayWeight } from '../utils/planHelpers';
 
 interface BodyCardProps {
   settings: UserSettings;
+  onClose: () => void;
   onUpdate: (patch: Partial<Pick<UserSettings, 'bodyLog' | 'weightKg' | 'waistCm'>>) => void;
 }
 
@@ -105,7 +106,7 @@ const WeightChart: React.FC<{ entries: BodyEntry[]; goalKg: number | null; unit:
 };
 
 /** Profile Overview card: log weight and waist, see the trend and BMI. */
-export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
+export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate, onClose }) => {
   const unit = settings.weightUnit;
   const [range, setRange] = useState<(typeof RANGES)[number]['id']>('90');
   const [open, setOpen] = useState(false);
@@ -162,17 +163,18 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
   };
 
   return (
-    <Card className="space-y-4">
+    <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <SectionTitle>Body</SectionTitle>
+        <SectionTitle>Body measurements</SectionTitle>
         <button
           type="button"
           onClick={openForm}
-          className="flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-elevated px-3 text-xs font-bold text-ink active:scale-[0.98]"
+          className="ml-auto flex min-h-11 items-center gap-1 text-sm font-semibold text-accent"
         >
           <Plus className="h-4 w-4" />
           Log weight
         </button>
+        <button className="grid size-11 place-items-center" aria-label="Close" onClick={onClose}><X size={20} /></button>
       </div>
 
       <div className="grid grid-cols-3 divide-x divide-line text-center">
@@ -324,6 +326,6 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate }) => {
           </div>
         </Portal>
       )}
-    </Card>
+    </section>
   );
 };

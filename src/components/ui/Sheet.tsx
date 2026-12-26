@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React from 'react';
 
 interface SheetProps {
@@ -6,7 +7,7 @@ interface SheetProps {
   children: React.ReactNode;
 }
 
-export const Sheet: React.FC<SheetProps> = ({ label, onClose, children }) => (
+export const Sheet: React.FC<SheetProps> = ({ label, onClose, children }) => createPortal(
   <div
     className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/60"
     onClick={onClose}
@@ -20,5 +21,6 @@ export const Sheet: React.FC<SheetProps> = ({ label, onClose, children }) => (
       <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-line" />
       {children}
     </div>
-  </div>
+  </div>,
+  document.body,
 );
