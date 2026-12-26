@@ -36,25 +36,6 @@ interface HomeProps {
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
 }
 
-/** One number in "Your stats": a small icon, the value, a caption. */
-const StatTile: React.FC<{
-  Icon: React.FC<{ className?: string; strokeWidth?: number }>;
-  color: string;
-  value: string;
-  label: string;
-  onClick: () => void;
-}> = ({ Icon, color, value, label, onClick }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="soft-glass flex flex-col items-center rounded-2xl border px-2 py-4 text-center active:scale-[0.97]"
-  >
-    <Icon className="h-6 w-6" strokeWidth={2.2} {...{ style: { color } }} />
-    <span className="num-lg mt-2.5 max-w-full truncate">{value}</span>
-    <span className="caption mt-1">{label}</span>
-  </button>
-);
-
 export const Home: React.FC<HomeProps> = ({
   settings,
   sessions,
@@ -240,6 +221,7 @@ export const Home: React.FC<HomeProps> = ({
                   key={r.id}
                   type="button"
                   onClick={() => navigate('/routines')}
+                  style={{ backgroundColor: '#090909' }}
                   className="glass-photo relative h-36 w-[132px] shrink-0 overflow-hidden rounded-2xl text-left active:scale-[0.98]"
                 >
                   {cover && <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
@@ -253,30 +235,17 @@ export const Home: React.FC<HomeProps> = ({
           </div>
         </section>
 
-        {/* Your stats */}
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="heading">Your stats</h2>
-            <button
-              type="button"
-              onClick={() => navigate('/analytics')}
-              className="flex min-h-11 items-center gap-0.5 text-sm font-semibold text-accent"
-            >
-              View all
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <StatTile Icon={Dumbbell} color="var(--color-accent)" value={String(completed.length)} label="Workouts" onClick={() => navigate('/analytics')} />
-            <StatTile
-              Icon={Star}
-              color="var(--color-accent)"
-              value={levelInfo.totalXP >= 1000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP)}
-              label="XP"
-              onClick={() => navigate('/profile')}
-            />
-          </div>
-        </section>
+        <button
+          type="button"
+          onClick={() => navigate('/profile')}
+          className="flex min-h-14 w-full items-center gap-2 border-t border-line text-sm font-semibold tabular-nums"
+        >
+          <Dumbbell size={18} className="shrink-0 text-accent" />
+          <span>{completed.length.toLocaleString()} {completed.length === 1 ? 'workout' : 'workouts'}</span>
+          <Star size={18} className="ml-auto shrink-0 text-accent" />
+          <span>{levelInfo.totalXP.toLocaleString()} XP</span>
+          <ChevronRight size={16} className="shrink-0 text-muted" />
+        </button>
 
       </div>
       <ExerciseDetailSheet exercise={detail} onClose={() => setDetail(null)} />
