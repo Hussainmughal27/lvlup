@@ -183,12 +183,12 @@ export const Home: React.FC<HomeProps> = ({
           </div>
         </HomeSession>
       </div>
-      <div className="space-y-4 pt-5">
+      <div className="space-y-3 pt-2">
         {nowSong && <button type="button" onClick={() => navigate('/music')} className="home-row">
           <Music2 size={18} /><span className="truncate">{nowSong.name}</span><ChevronRight size={16} className="ml-auto" />
         </button>}
         {showSickPrompt && !inProgressSession && (
-          <div className="soft-glass flex items-center gap-3 rounded-2xl border px-4 py-3">
+          <div className="flex min-h-14 items-center gap-2 border-y border-line">
             <HeartPulse className="h-5 w-5 shrink-0 text-muted" />
             <p className="min-w-0 flex-1 text-sm font-semibold">Were you sick yesterday?</p>
             <button type="button" onClick={markYesterdaySick} className="min-h-11 min-w-11 px-2 text-sm font-bold text-accent">
@@ -201,7 +201,7 @@ export const Home: React.FC<HomeProps> = ({
         )}
 
         {/* Routines for you: the free ones, with their photos */}
-        <section className="space-y-3">
+        <section className="space-y-1">
           <div className="flex items-center justify-between">
             <h2 className="heading">Routines for you</h2>
             <button
