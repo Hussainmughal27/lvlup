@@ -29,9 +29,6 @@ const POOLS: Record<MessageKind, Pools> = {
       'Another exercise murdered. Your muscles hate you. Good.',
       'Weights are just overpriced paperweights until you destroy them. Nice work.',
       'Fear is temporary. Gains are f***ing forever. Good sh*t.',
-      'Look at you, not quitting like everyone else. Beautiful bastard.',
-      'Hell yeah. Pain is just weakness leaving, and it\'s taking its sweet time.',
-      'Somewhere a skinny version of you just cried. Good f***ing riddance.',
     ],
     hype: [
       "Huss Huss. That's one down. Keep moving.",
@@ -99,7 +96,6 @@ const POOLS: Record<MessageKind, Pools> = {
       'Rest now. Suffer later. That\'s the deal.',
       'Your muscles are begging for mercy. Hell no.',
       'Catch your breath, champ. The next set doesn\'t care how you feel.',
-      'Pain is temporary. Regret is a bitch. Go get the set.',
       'Rest. Then absolutely sh*t on the next set.',
       'Almost time. Hell yeah, let\'s go.',
       'Sweat now, flex later, f***ing legend.',
