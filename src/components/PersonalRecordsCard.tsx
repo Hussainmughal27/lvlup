@@ -25,7 +25,7 @@ const Row: React.FC<{ r: RecordEntry; unit: WeightUnit }> = ({ r, unit }) => (
       <span className="flex items-center gap-2">
         <span className="truncate text-sm font-extrabold">{getExerciseById(r.exerciseId)?.name ?? r.exerciseId}</span>
         {isNew(r.date) && (
-          <span className="shrink-0 text-[10px] font-bold tracking-wider text-accent">NEW</span>
+          <span className="shrink-0 text-xs font-bold tracking-wider text-accent">NEW</span>
         )}
       </span>
       <span className="block text-[11px] text-muted">{formatShortDate(r.date)}</span>
