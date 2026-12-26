@@ -56,8 +56,8 @@ export const NumField: React.FC<NumFieldProps> = ({ value, placeholder = '–', 
         focused.current = false;
         setDraft(fmt(value));
       }}
-      className={`h-11 w-full min-w-0 rounded-lg border text-center font-mono text-[17px] font-extrabold outline-none transition-colors focus:border-accent ${
-        done ? 'border-transparent bg-transparent text-ink' : 'border-line bg-bg text-ink'
+      className={`h-11 w-full min-w-0 rounded-lg border text-center font-mono text-[17px] font-semibold outline-none focus:border-accent ${
+        done ? 'border-transparent bg-transparent text-ink' : 'border-transparent bg-elevated text-ink'
       }`}
     />
   );

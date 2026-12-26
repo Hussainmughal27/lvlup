@@ -16,5 +16,4 @@ export const PRO_PERKS: { title: string; sub: string }[] = [
   { title: 'Build your plan', sub: 'Goal, days and calories set up for you' },
   { title: 'All themes and fonts', sub: 'Blue, Pink, Gold, Space Grotesk and Poppins' },
   { title: 'Choose your start page', sub: 'Open straight into Workout, Analytics and more' },
-  { title: 'No ads', sub: 'Small ads show on the free plan' },
 ];

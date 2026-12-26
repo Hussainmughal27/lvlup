@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { ExerciseThumbnail } from '../ExerciseAnimation';
 import { Portal } from '../ui/Portal';
 import { t } from '../../i18n';
 import { Exercise, MuscleGroup } from '../../types/fitness';
@@ -44,7 +45,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
   return (
     <Portal>
     <div
-      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs"
+      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/60"
       onClick={onClose}
     >
       <div
@@ -82,7 +83,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
             <button
               type="button"
               onClick={() => setSameMuscle(true)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${
+              className={`min-h-11 rounded-xl border px-3 py-1.5 text-xs font-bold ${
                 sameMuscle
                   ? 'border-accent bg-accent/15 text-accent'
                   : 'border-line bg-bg text-muted'
@@ -93,7 +94,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
             <button
               type="button"
               onClick={() => setSameMuscle(false)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${
+              className={`min-h-11 rounded-xl border px-3 py-1.5 text-xs font-bold ${
                 !sameMuscle
                   ? 'border-accent bg-accent/15 text-accent'
                   : 'border-line bg-bg text-muted'
@@ -104,7 +105,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
           </div>
         )}
 
-        <ul className="mt-3 flex-1 space-y-2 overflow-y-auto pr-0.5">
+        <ul className="mt-3 flex-1 divide-y divide-line overflow-y-auto">
           {list.length === 0 ? (
             <li className="py-6 text-center text-sm text-muted">
               {t('exercises.noResults')}
@@ -115,8 +116,11 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onPick(ex)}
-                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-bg px-4 py-3 text-left active:bg-elevated"
+                  className="flex w-full items-center gap-3 py-3 text-left active:bg-elevated"
                 >
+                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-elevated">
+                    <ExerciseThumbnail src={ex.media?.frames?.[0]} />
+                  </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-ink">{ex.name}</p>
                     <p className="mt-0.5 text-xs text-muted">
