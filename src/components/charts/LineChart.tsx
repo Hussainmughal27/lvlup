@@ -14,7 +14,7 @@ export const LineChart: React.FC<{ points: { label: string; value: number }[]; h
   const max = Math.max(1, ...points.map((p) => p.value));
   const n = points.length;
   const x = (i: number) => padX + (i * (W - padX * 2)) / Math.max(1, n - 1);
-  const y = (v: number) => padTop + (1 - v / max) * (H - padTop - padBottom);
+  const y = (v: number) => padTop + (1 - Math.max(0, v) / max) * (H - padTop - padBottom);
   const xy = points.map((p, i) => [x(i), y(p.value)] as const);
   // Catmull-Rom to cubic Bezier for a smooth curve
   const path = xy.reduce((d, [px, py], i) => {
@@ -22,10 +22,12 @@ export const LineChart: React.FC<{ points: { label: string; value: number }[]; h
     const [x0, y0] = xy[i - 2] ?? xy[i - 1];
     const [x1, y1] = xy[i - 1];
     const [x3, y3] = xy[i + 1] ?? [px, py];
+    // A cubic stays inside its control points' bounds, including on zero-volume weeks.
+    const boundY = (v: number) => Math.max(Math.min(y1, py), Math.min(Math.max(y1, py), v));
     const c1x = x1 + (px - x0) / 6;
-    const c1y = y1 + (py - y0) / 6;
+    const c1y = boundY(y1 + (py - y0) / 6);
     const c2x = px - (x3 - x1) / 6;
-    const c2y = py - (y3 - y1) / 6;
+    const c2y = boundY(py - (y3 - y1) / 6);
     return `${d} C${c1x},${c1y} ${c2x},${c2y} ${px},${py}`;
   }, '');
   const last = xy[xy.length - 1];

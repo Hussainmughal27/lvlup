@@ -90,7 +90,7 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessio
       ) : (
         <section className="grid grid-cols-3 divide-x divide-line border-y border-line py-3">
           <Stat label="Workouts" value={String(scoped.length)} />
-          <Stat label="Sets" value={String(totalSets)} />
+          <Stat label={totalSets === 1 ? 'Set' : 'Sets'} value={String(totalSets)} />
           <Stat label={`Volume (${weightUnit})`} value={compact(totalVolume, weightUnit)} />
         </section>
       )}
@@ -172,7 +172,7 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessio
                   <p className="truncate text-sm font-extrabold">{sessionName(s)}</p>
                   <p className="mt-0.5 text-xs text-muted">
                     {formatShortDate(s.date)} •{' '}
-                    {t('progress.setsLabel', { count: countDoneSets(s).done })}
+                    {t(countDoneSets(s).done === 1 ? 'progress.setLabel' : 'progress.setsLabel', { count: countDoneSets(s).done })}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-xl bg-bg px-3 py-1.5 text-sm font-extrabold text-accent">

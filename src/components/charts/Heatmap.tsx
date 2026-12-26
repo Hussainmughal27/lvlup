@@ -15,7 +15,7 @@ export const Heatmap: React.FC<{ cols: { iso: string; sets: number; level: 0 | 1
         {col.map((d) => (
           <span
             key={d.iso}
-            title={`${d.iso}: ${d.sets} sets`}
+            title={`${d.iso}: ${d.sets} ${d.sets === 1 ? 'set' : 'sets'}`}
             className="aspect-square rounded-[3px]"
             style={{ background: LEVEL[d.level], opacity: d.future ? 0.35 : 1 }}
           />
