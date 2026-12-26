@@ -17,6 +17,8 @@ function Elapsed({ start }: { start: number }) {
 }
 
 interface Props {
+  onStart: () => void;
+  onHistory: () => void;
   today: Date;
   planKey: string | null;
   week: number;
@@ -49,10 +51,12 @@ function NextWorkout({ today, startDate, restSeconds }: Pick<Props, 'today' | 's
   return null;
 }
 
-export function HomeSession({ today, startDate, hasHistory, planKey, week, restSeconds, active, completed, onExercise, children }: Props) {
+export function HomeSession({ onStart, onHistory, today, startDate, hasHistory, planKey, week, restSeconds, active, completed, onExercise, children }: Props) {
   const [help, setHelp] = useState(false);
-  const fresh = !planKey && !active;
+  const unplanned = !planKey && !active;
+  const fresh = unplanned && !completed;
   const rest = !active && !fresh && (planKey === 'rest' || !!completed);
+  const canStart = active || (planKey && !rest);
   const planned = planKey && !active && !rest ? getSessionPlan(planKey, week) : [];
   const sets = active?.exercises.flatMap(ex => ex.sets) ?? [];
   const rows = active ? active.exercises.map(ex => ({
@@ -81,16 +85,22 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
               : <><Clock3 size={16} />{estimateSessionMinutes(planKey!, restSeconds, week)} min · {rows.length} {rows.length === 1 ? 'exercise' : 'exercises'} · {totalSets} {totalSets === 1 ? 'set' : 'sets'}</>}
           </div>
         </div>
+        {(canStart || hasHistory) && (
+          <button className="absolute inset-0 z-10" onClick={canStart ? onStart : onHistory}
+            aria-label={active ? "Resume workout" : canStart ? "Start workout" : "Workout history"}>
+            <ArrowUpRight size={20} className="absolute right-3 top-3 drop-shadow" />
+          </button>
+        )}
       </section>
       {children}
       <section className="mt-2">
         <div className="flex min-h-11 items-center justify-between">
-          <h2 className="heading">{fresh ? 'Ways to begin' : rest ? 'Up next' : active ? 'Session progress' : 'Session plan'}</h2>
+          <h2 className="heading">{unplanned ? 'Ways to begin' : rest ? 'Up next' : active ? 'Session progress' : 'Session plan'}</h2>
           {planKey && <button type="button" className="flex min-h-11 items-center gap-1 text-sm font-semibold text-accent" onClick={() => navigate('/plan')}>
             My week <ArrowUpRight size={16} />
           </button>}
         </div>
-        {fresh ? (
+        {unplanned ? (
           <>
             <button type="button" className="home-row" onClick={() => navigate('/routines')}><ClipboardList size={20} /><span>Try a routine<span className="block text-xs font-medium text-muted">Choose from the library</span></span><ChevronRight className="ml-auto" size={16} /></button>
             <button type="button" className="home-row" onClick={() => navigate('/build')}><CalendarDays size={20} /><span>Build a plan<span className="block text-xs font-medium text-muted">Choose your goal and training days</span></span><ChevronRight className="ml-auto" size={16} /></button>

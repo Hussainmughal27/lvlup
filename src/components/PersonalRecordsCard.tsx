@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Trophy, X } from 'lucide-react';
-import { Card, SectionTitle } from './ui/Card';
-import { Portal } from './ui/Portal';
+import { SectionTitle } from './ui/Card';
+import { Sheet } from './ui/Sheet';
 import { WeightUnit, WorkoutSession } from '../types/fitness';
 import { computeRecords, recentRecords, RecordEntry } from '../utils/records';
 import { formatShortDate, getExerciseById, toDisplayWeight } from '../utils/planHelpers';
@@ -28,7 +28,7 @@ const Row: React.FC<{ r: RecordEntry; unit: WeightUnit }> = ({ r, unit }) => (
           <span className="shrink-0 text-xs font-bold tracking-wider text-accent">NEW</span>
         )}
       </span>
-      <span className="block text-[11px] text-muted">{formatShortDate(r.date)}</span>
+      <span className="block text-xs text-muted">{formatShortDate(r.date)}</span>
     </span>
     <span className="shrink-0 font-mono text-sm font-black text-accent">{describe(r, unit)}</span>
   </li>
@@ -43,66 +43,26 @@ export const PersonalRecordsCard: React.FC<{ sessions: WorkoutSession[]; unit: W
   const records = useMemo(() => recentRecords(computeRecords(sessions)), [sessions]);
 
   return (
-    <Card className="space-y-3">
-      <div className="flex items-center justify-between">
+    <section>
+      <div className="flex min-h-11 items-center justify-between">
         <SectionTitle>Personal records</SectionTitle>
-        <span className="font-mono text-xs font-bold text-muted">{records.length} {records.length === 1 ? 'lift' : 'lifts'}</span>
+        {!!records.length && <button onClick={() => setOpen(true)} className="min-h-11 text-sm font-semibold text-accent">All lifts</button>}
       </div>
-      {records.length === 0 ? (
-        <p className="flex items-center gap-3 rounded-2xl bg-bg p-4 text-sm text-muted">
-          <Trophy className="h-5 w-5 shrink-0 text-accent" />
-          Finish a workout and your best sets show up here.
-        </p>
-      ) : (
-        <>
-          <ul className="divide-y divide-line">
-            {records.slice(0, 5).map((r) => (
-              <Row key={r.exerciseId} r={r} unit={unit} />
-            ))}
-          </ul>
-          {records.length > 5 && (
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="btn-glass min-h-11 w-full rounded-2xl text-sm font-bold"
-            >
-              See all {records.length} records
-            </button>
-          )}
-        </>
-      )}
-
-      {open && (
-        <Portal>
-          <div
-            className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-xs"
-            onClick={() => setOpen(false)}
-          >
-            <div
-              className="anim-sheet flex max-h-[85dvh] w-full max-w-[480px] flex-col rounded-t-[20px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mx-auto mb-3 h-1.5 w-12 shrink-0 rounded-full bg-line" />
-              <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-xl font-extrabold">All records</h2>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  className="flex h-11 w-11 items-center justify-center liquid-ctl"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <ul className="divide-y divide-line overflow-y-auto">
-                {records.map((r) => (
-                  <Row key={r.exerciseId} r={r} unit={unit} />
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Portal>
-      )}
-    </Card>
+      {!records.length && <p className="flex items-center gap-3 py-2 text-sm text-muted">
+        <Trophy size={18} className="shrink-0 text-accent" />Your best sets will appear here.
+      </p>}
+      <ul className="divide-y divide-line">
+        {records.slice(0, 3).map(r => <Row key={r.exerciseId} r={r} unit={unit} />)}
+      </ul>
+      {open && <Sheet label="All lifts" onClose={() => setOpen(false)}>
+        <div className="flex items-center justify-between">
+          <h2 className="heading">All lifts</h2>
+          <button aria-label="Close" className="grid size-11 place-items-center" onClick={() => setOpen(false)}><X /></button>
+        </div>
+        <ul className="divide-y divide-line">
+          {records.map(r => <Row key={r.exerciseId} r={r} unit={unit} />)}
+        </ul>
+      </Sheet>}
+    </section>
   );
 };

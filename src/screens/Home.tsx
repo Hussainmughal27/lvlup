@@ -1,3 +1,4 @@
+import { WorkoutHistory } from "../components/WorkoutHistory";
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Award, Check, Utensils, ChevronRight, Compass, Dumbbell, Flame as FlameIcon, HeartPulse, Music2, Play, Star } from 'lucide-react';
@@ -47,6 +48,7 @@ export const Home: React.FC<HomeProps> = ({
   onUpdateSettings,
 }) => {
   const player = usePlayer();
+  const [historyOpen, setHistoryOpen] = useState(false);
   const nowSong = currentSong(player);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [sickOpen, setSickOpen] = useState(false);
@@ -170,7 +172,9 @@ export const Home: React.FC<HomeProps> = ({
             </span>
           ))}
         </button>
+        {historyOpen && <WorkoutHistory sessions={completed} settings={settings} onClose={() => setHistoryOpen(false)} />}
         <HomeSession startDate={settings.startDate} hasHistory={completed.length > 0} today={now} week={weekNumber} planKey={hasPlan ? todaySessionKey : null} restSeconds={settings.restSeconds}
+          onStart={startShortcut} onHistory={() => setHistoryOpen(true)}
           active={inProgressSession} completed={completedToday} onExercise={setDetail}>
           <div className="home-links grid grid-cols-3 border-b border-line">
             <button type="button" className="home-link" onClick={() => navigate('/discover')}><Compass size={16} />Discover</button>
@@ -184,9 +188,6 @@ export const Home: React.FC<HomeProps> = ({
         </HomeSession>
       </div>
       <div className="space-y-3 pt-2">
-        {nowSong && <button type="button" onClick={() => navigate('/music')} className="home-row">
-          <Music2 size={18} /><span className="truncate">{nowSong.name}</span><ChevronRight size={16} className="ml-auto" />
-        </button>}
         {showSickPrompt && !inProgressSession && (
           <div className="flex min-h-14 items-center gap-2 border-y border-line">
             <HeartPulse className="h-5 w-5 shrink-0 text-muted" />

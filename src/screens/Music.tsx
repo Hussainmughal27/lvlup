@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { fmt, useSongPicker } from '../components/useSongPicker';
+import React, { useEffect, useState } from 'react';
 import { ExternalLink, Music2, Pause, Play, Plus, SkipBack, SkipForward, Trash2, X } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
-import { Song, addSongs, listSongs, removeSong } from '../utils/musicStore';
+import { Song, listSongs, removeSong } from '../utils/musicStore';
 import { currentSong, next, play, prev, seek, syncQueue, toggle, usePlayer } from '../utils/musicPlayer';
 import {
   SpotifyItem,
@@ -14,11 +15,6 @@ import {
   saveSpotify,
 } from '../utils/spotify';
 
-const fmt = (s: number) => {
-  if (!Number.isFinite(s) || s < 0) return '0:00';
-  const m = Math.floor(s / 60);
-  return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-};
 
 const mb = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
 
@@ -40,9 +36,8 @@ const Bars: React.FC<{ on: boolean }> = ({ on }) => (
 );
 
 const MySongs: React.FC = () => {
-  const [songs, setSongs] = useState<Song[] | null>(null);
-  const [note, setNote] = useState('');
-  const input = useRef<HTMLInputElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const { picker, note, choose } = useSongPicker();
   const player = usePlayer();
   const now = currentSong(player);
 
@@ -50,7 +45,7 @@ const MySongs: React.FC = () => {
     let alive = true;
     void listSongs().then((s) => {
       if (!alive) return;
-      setSongs(s);
+      setLoaded(true);
       syncQueue(s);
     });
     return () => {
@@ -58,42 +53,18 @@ const MySongs: React.FC = () => {
     };
   }, []);
 
-  const onFiles = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
-    setNote('');
-    try {
-      const { added, skipped } = await addSongs(Array.from(files));
-      const all = await listSongs();
-      setSongs(all);
-      syncQueue(all);
-      if (skipped > 0) setNote(`${skipped} file${skipped > 1 ? 's were' : ' was'} not audio and skipped.`);
-      else if (added.length === 0) setNote('No songs were added.');
-    } catch {
-      setNote('Could not save the songs. Your phone may be out of space.');
-    }
-    if (input.current) input.current.value = '';
-  };
-
   const remove = async (s: Song) => {
     if (!window.confirm(`Remove "${s.name}" from ATROVA? The file on your phone is not touched.`)) return;
     await removeSong(s.id);
     const all = await listSongs();
-    setSongs(all);
     syncQueue(all);
   };
 
-  const list = songs ?? [];
+  const list = player.queue;
 
   return (
     <div className="space-y-4">
-      <input
-        ref={input}
-        type="file"
-        accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac"
-        multiple
-        className="hidden"
-        onChange={(e) => void onFiles(e.target.files)}
-      />
+      {picker}
 
       {now && (
         <section className="soft-glass rounded-3xl border p-4">
@@ -132,7 +103,7 @@ const MySongs: React.FC = () => {
         </section>
       )}
 
-      {songs !== null && list.length === 0 ? (
+      {loaded && list.length === 0 ? (
         <section className="soft-glass flex flex-col items-center rounded-3xl border px-6 py-10 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-elevated text-accent">
             <Music2 className="h-7 w-7" />
@@ -141,7 +112,7 @@ const MySongs: React.FC = () => {
           <p className="mt-1.5 max-w-[260px] text-sm text-muted">Add songs from your phone. They stay on this device and play while you train.</p>
           <button
             type="button"
-            onClick={() => input.current?.click()}
+            onClick={choose}
             className="mt-5 flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-bold text-accent-ink active:scale-[0.97]"
           >
             <Plus className="h-5 w-5" strokeWidth={2.6} /> Add songs
@@ -153,7 +124,7 @@ const MySongs: React.FC = () => {
             <h2 className="heading">Songs</h2>
             <button
               type="button"
-              onClick={() => input.current?.click()}
+              onClick={choose}
               className="flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-bold text-accent active:bg-elevated"
             >
               <Plus className="h-4 w-4" strokeWidth={2.6} /> Add

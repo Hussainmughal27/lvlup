@@ -1,7 +1,7 @@
 import { ROUTINES, routineIsFree } from '../utils/routines';
 import { generateId } from '../storage';
 import React, { useState } from 'react';
-import { CalendarDays, X, CalendarPlus, ChevronRight, ClipboardList, Clock3, Compass, Dumbbell, Flame, Play, Plus, Trophy } from 'lucide-react';
+import { CalendarDays, X, CalendarPlus, ChevronRight, ClipboardList, Clock3, Compass, Dumbbell, Play, Plus } from 'lucide-react';
 import { Portal } from '../components/ui/Portal';
 import { Sheet } from '../components/ui/Sheet';
 import { WeekdayPicker } from '../components/WeekdayPicker';
@@ -10,15 +10,13 @@ import { Exercises } from './Exercises';
 import { ProBadge } from '../components/PaywallSheet';
 import { RoutineBuilder } from '../components/RoutineBuilder';
 import { RoutineSheet } from '../components/RoutineSheet';
-import { AchievementsSheet } from '../components/AchievementsSheet';
-import { computeStreak } from '../utils/streak';
 import { weekTemplate } from '../utils/schedule';
 import { assetUrl } from '../utils/assetUrl';
 import { openPaywall } from '../utils/paywall';
 import { countDoneSets, estimateSessionMinutes, getWeekDates, getProgramProgress, getSessionPlan, getTodayWeekdayKey, PLAN, sessionLabel } from '../utils/planHelpers';
 import { sessionName } from '../utils/sessionName';
 import { navigate } from '../router';
-import { AchievementState, Exercise, Routine, UserSettings, WorkoutSession } from '../types/fitness';
+import { Exercise, Routine, UserSettings, WorkoutSession } from '../types/fitness';
 
 interface TrainProps {
   onUseAsProgram: (routine: Routine) => void;
@@ -26,7 +24,6 @@ interface TrainProps {
   activeSession?: WorkoutSession;
   settings: UserSettings;
   sessions: WorkoutSession[];
-  achievements: AchievementState[];
   /** Start today's planned workout. */
   onStartToday: () => void;
   onStartEmpty: () => void;
@@ -65,7 +62,6 @@ export const Train: React.FC<TrainProps> = ({
   onSelectExercise,
   settings,
   sessions,
-  achievements,
   onStartToday,
   activeSession,
   onStartEmpty,
@@ -74,15 +70,6 @@ export const Train: React.FC<TrainProps> = ({
 }) => {
   const [builder, setBuilder] = useState<{ initial?: Routine } | null>(null);
   const [opened, setOpened] = useState<Routine | null>(null);
-  const [achOpen, setAchOpen] = useState(false);
-
-  const streak = computeStreak({
-    startDate: settings.startDate,
-    sessions,
-    sickDays: settings.sickDays,
-    template: weekTemplate(settings),
-  });
-
   const [library, setLibrary] = useState<Routine | null>(null);
   const [tab, setTab] = useState('Routines');
   const [creating, setCreating] = useState(false);
@@ -148,7 +135,7 @@ export const Train: React.FC<TrainProps> = ({
             <span className="relative mt-2 flex items-center gap-1 text-sm">
               {progress ? `${progress.done} of ${progress.total} sets complete` : planToday ? (
                 <><Clock3 size={16} />{estimateSessionMinutes(todayKey, settings.restSeconds, weekNumber)} min · {planned.length} exercises · {planned.reduce((n, p) => n + p.sets, 0)} sets</>
-              ) : featured ? routineInfo(featured) : doneToday ? 'Pick your first exercise' : 'Find a workout for your equipment'}
+              ) : featured ? routineInfo(featured) : doneToday ? 'Start another workout' : 'Find a workout for your equipment'}
             </span>
           </button>
           <button onClick={activeSession ? onStartToday : onStartEmpty}
@@ -185,10 +172,6 @@ export const Train: React.FC<TrainProps> = ({
           </div>
           {doneToday && featured && <Action Icon={Play} label="Train again" detail="Start empty" onClick={onStartEmpty} />}
           <Action Icon={Compass} label="Routine library" onClick={() => navigate('/routines')} />
-          <div className="flex items-center justify-between border-t border-line text-sm">
-            <span className="flex items-center gap-2"><Flame size={18} className="text-accent" />Streak · {streak.current}</span>
-            <button onClick={() => setAchOpen(true)} className="flex min-h-11 items-center gap-1"><Trophy size={18} className="text-accent" />Achievements · {achievements.length}</button>
-          </div>
         </>
       )}
       {tab === 'Exercises' && (
@@ -303,7 +286,6 @@ export const Train: React.FC<TrainProps> = ({
         />
       )}
 
-      {achOpen && <AchievementsSheet unlocked={achievements} onClose={() => setAchOpen(false)} />}
     </div>
   );
 };

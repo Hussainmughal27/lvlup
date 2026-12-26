@@ -10,7 +10,8 @@ const iso = (y: number, m: number, d: number) =>
 const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 /** Month view: days you trained are filled, sick days are blue. Tap a day to see its workouts. */
-export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: string[] }> = ({
+export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: string[]; onSelect?: (session: WorkoutSession) => void }> = ({
+  onSelect,
   sessions,
   sickDays,
 }) => {
@@ -35,10 +36,11 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
   const monthCount = Array.from(byDate.keys()).filter((d) => d.startsWith(iso(year, month, 1).slice(0, 7))).length;
   const chosen = selected ? byDate.get(selected) ?? [] : [];
 
+  const Container = onSelect ? "section" : Card;
   return (
-    <Card className="space-y-3">
+    <Container className="space-y-3">
       <div className="flex items-center justify-between">
-        <SectionTitle>History</SectionTitle>
+        <SectionTitle>{onSelect ? "Calendar" : "History"}</SectionTitle>
         <span className="font-mono text-xs font-bold text-muted">{monthCount} {monthCount === 1 ? 'day' : 'days'} trained</span>
       </div>
 
@@ -71,7 +73,7 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
 
       <div className="grid grid-cols-7 gap-1 text-center">
         {LETTERS.map((l, i) => (
-          <span key={i} className="text-[10px] font-bold text-muted">
+          <span key={i} className="text-xs font-bold text-muted">
             {l}
           </span>
         ))}
@@ -106,22 +108,24 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
       </div>
 
       {selected && (
-        <div className="rounded-2xl bg-bg p-3">
-          <p className="text-[11px] font-bold text-muted">{selected}</p>
+        <div className="border-t border-line pt-2">
+          <p className="text-xs font-bold text-muted">{selected}</p>
           {chosen.length === 0 ? (
             <p className="mt-1 text-sm text-muted">{sick.has(selected) ? 'Sick day. Your streak was safe.' : 'No workout.'}</p>
           ) : (
             <ul className="mt-1 space-y-1">
               {chosen.map((s) => (
-                <li key={s.id} className="flex justify-between gap-3 text-sm">
-                  <span className="truncate font-extrabold">{sessionName(s)}</span>
-                  <span className="shrink-0 font-mono text-xs text-muted">{countDoneSets(s).done} {countDoneSets(s).done === 1 ? 'set' : 'sets'}</span>
+                <li key={s.id}>
+                  <button disabled={!onSelect} onClick={() => onSelect?.(s)} className="flex min-h-11 w-full items-center justify-between gap-3 text-sm">
+                    <span className="truncate font-extrabold">{sessionName(s)}</span>
+                    <span className="shrink-0 font-mono text-xs text-muted">{countDoneSets(s).done} {countDoneSets(s).done === 1 ? 'set' : 'sets'}</span>
+                  </button>
                 </li>
               ))}
             </ul>
           )}
         </div>
       )}
-    </Card>
+    </Container>
   );
 };
