@@ -494,6 +494,23 @@ h1, h2 { letter-spacing: -0.02em; }
 }
 
 
+.player-stats dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+.player-stats dd {
+  margin-top: 4px;
+  font: 700 clamp(28px, 8.8vw, 36px)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+:root:is([data-font="modern"], [data-font="friendly"]) .player-stats dd {
+  font-size: clamp(20px, 5.8vw, 26px);
+}
+
 /* Home's floating action is portalled outside the app shell. */
 :root:has(.music-strip) { --music-height: 54px; }
 .transport { display: flex; align-items: center; }
