@@ -9,7 +9,7 @@ export const MAX_PR_PER_WORKOUT = 3;
 /** A workout must have this many exercises with at least one real done set. */
 export const MIN_EXERCISES = 3;
 
-function realDoneSets(ex: WorkoutSession['exercises'][number]) {
+export function realDoneSets(ex: WorkoutSession['exercises'][number]) {
   return ex.sets.filter((s) => s.done && s.setType !== 'warmup');
 }
 

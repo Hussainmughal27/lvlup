@@ -1,9 +1,9 @@
+import { finishStats } from './finish';
+import { realDoneSets } from './xp';
 import { WeightUnit, WorkoutSession } from '../types/fitness';
 import { sessionName } from './sessionName';
 import {
   computeSessionVolumeKg,
-  countDoneSets,
-  formatDurationMinutes,
   formatVolume,
   formatWeight,
   getExerciseById,
@@ -25,7 +25,7 @@ function readColor(name: string, fallback: string): string {
 /** The heaviest (or longest, or most reps) finished set of an exercise, as short text. */
 function bestSetText(session: WorkoutSession, index: number, unit: WeightUnit): string | null {
   const log = session.exercises[index];
-  const done = log.sets.filter((s) => s.done);
+  const done = realDoneSets(log);
   if (done.length === 0) return null;
   const ex = getExerciseById(log.exerciseId);
   const loadType = log.loadType ?? getExerciseLoadType(ex);
@@ -42,6 +42,7 @@ function bestSetText(session: WorkoutSession, index: number, unit: WeightUnit): 
 }
 
 export function buildShareData(session: WorkoutSession, unit: WeightUnit): ShareCardData {
+  const { sets, duration } = finishStats(session);
   const lines: { name: string; best: string }[] = [];
   let skipped = 0;
   session.exercises.forEach((log, i) => {
@@ -57,13 +58,13 @@ export function buildShareData(session: WorkoutSession, unit: WeightUnit): Share
   return {
     title: sessionName(session),
     dateLabel: when.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
-    sets: String(countDoneSets(session).done),
+    sets: String(sets),
     volume: formatVolume(computeSessionVolumeKg(session), unit),
-    duration: formatDurationMinutes(session.startedAt, session.finishedAt),
+    duration,
     lines,
     more: skipped,
-    accent: readColor('--color-accent', '#f2994a'),
-    accentInk: readColor('--color-accent-ink', '#0a0a0b'),
+    accent: readColor('--color-signal', '#ffb339'),
+    accentInk: readColor('--color-signal-ink', '#0a0a0b'),
   };
 }
 
