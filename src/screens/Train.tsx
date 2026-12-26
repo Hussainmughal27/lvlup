@@ -36,7 +36,7 @@ const Action: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="flex min-h-14 w-full items-center gap-3 py-2 text-left text-sm font-semibold active:bg-surface"
+    className="flex min-h-14 [@media(max-height:680px)]:min-h-12 w-full items-center gap-3 py-2 text-left text-sm font-semibold active:bg-surface"
   >
     <Icon className="h-5 w-5 shrink-0 text-muted" />
     <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -145,7 +145,7 @@ export const Train: React.FC<TrainProps> = ({
         )}
       </section>
 
-      <section className="mt-3">
+      <section className="mt-3 [@media(max-height:680px)]:mt-2">
         <div className="flex min-h-11 items-center justify-between">
           <h2 className="heading">Routines</h2>
           <button type="button" onClick={() => setBuilder({})} className="flex min-h-11 items-center gap-1 text-sm font-semibold text-accent">
