@@ -118,7 +118,7 @@ export const Train: React.FC<TrainProps> = ({
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="relative">
-            <p className="text-xs font-bold tracking-wider text-signal uppercase">
+            <p className="inline-block rounded-md bg-black/85 px-2 py-1 text-xs font-bold tracking-wider text-signal uppercase">
               {activeSession ? 'In progress' : planToday ? `Today · Week ${weekNumber}` : 'Quick start'}
             </p>
             <h2 className="mt-1 font-display text-4xl leading-tight font-bold [overflow-wrap:anywhere]">{title}</h2>

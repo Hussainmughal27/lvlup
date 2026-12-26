@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { t } from '../i18n';
-import { storage } from '../storage';
+import { navigate } from '../router';
 import { WeightUnit, WorkoutSession } from '../types/fitness';
 import {
   computeSessionVolumeKg,
@@ -21,7 +21,7 @@ import { RANGES, RangeId, heatmap, inRange, muscleShare, weeklyVolume } from '..
 interface ProgressProps {
   weightUnit: WeightUnit;
   sickDays: string[];
-  onStorageError: () => void;
+  sessions: WorkoutSession[];
   /** Rendered between the charts and the records, so the page keeps one scroll. */
   middle?: React.ReactNode;
 }
@@ -35,28 +35,14 @@ const compact = (kg: number, unit: WeightUnit) => {
 const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="px-2 text-center">
     <p className="num-lg truncate">{value}</p>
-    <p className="caption mt-1">{label}</p>
+    <p className="mt-1 text-xs font-medium text-muted">{label}</p>
   </div>
 );
 
 /** Totals and recent workouts. Lives inside the Profile tab. */
-export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStorageError, middle }) => {
-  const [done, setDone] = useState<WorkoutSession[]>([]);
+export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessions, middle }) => {
+  const done = useMemo(() => sessions.filter((s) => s.status === 'completed'), [sessions]);
   const [range, setRange] = useState<RangeId>('month');
-
-  useEffect(() => {
-    let active = true;
-    storage
-      .listSessions()
-      .then((all) => {
-        if (active) setDone(all.filter((s) => s.status === 'completed'));
-      })
-      .catch(onStorageError);
-    return () => {
-      active = false;
-    };
-  }, [onStorageError]);
-
   const scoped = useMemo(() => inRange(done, range), [done, range]);
   const totalVolume = scoped.reduce((n, s) => n + computeSessionVolumeKg(s), 0);
   const totalSets = scoped.reduce((n, s) => n + countDoneSets(s).done, 0);
@@ -78,8 +64,8 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStor
             role="tab"
             aria-selected={range === r.id}
             onClick={() => setRange(r.id)}
-            className={`min-h-9 rounded-lg text-xs font-bold transition-colors ${
-              range === r.id ? 'bg-elevated text-ink' : 'text-muted'
+            className={`min-h-11 rounded-lg text-sm font-semibold ${
+              range === r.id ? 'bg-signal text-black' : 'text-muted'
             }`}
           >
             {r.label}
@@ -87,60 +73,83 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStor
         ))}
       </div>
 
-      <section className="grid grid-cols-3 divide-x divide-line py-1">
-        <Stat label="Workouts" value={String(scoped.length)} />
-        <Stat label="Sets" value={String(totalSets)} />
-        <Stat label={`Volume (${weightUnit})`} value={compact(totalVolume, weightUnit)} />
-      </section>
+      {scoped.length === 0 ? (
+        <section className="border-y border-line py-5">
+          <h2 className="heading">{done.length ? 'No workouts in this range' : 'No completed workouts yet'}</h2>
+          <p className="mt-2 text-sm text-muted">
+            {done.length ? 'Choose All-time to see your full history.' : 'Finish a workout to see your sets, volume and muscle distribution here.'}
+          </p>
+          <button
+            type="button"
+            className="mt-3 min-h-11 rounded-xl bg-signal px-4 text-sm font-bold text-black"
+            onClick={() => done.length ? setRange('all') : navigate('/train')}
+          >
+            {done.length ? 'Show all time' : 'Go to Workout'}
+          </button>
+        </section>
+      ) : (
+        <section className="grid grid-cols-3 divide-x divide-line border-y border-line py-3">
+          <Stat label="Workouts" value={String(scoped.length)} />
+          <Stat label="Sets" value={String(totalSets)} />
+          <Stat label={`Volume (${weightUnit})`} value={compact(totalVolume, weightUnit)} />
+        </section>
+      )}
 
-      <Card className="space-y-2">
-        <SectionTitle>Muscle distribution</SectionTitle>
-        <RadarChart data={share} />
-        {share.every((m) => m.sets === 0) && (
-          <p className="text-center text-xs text-muted">Your split shows up after your first workout.</p>
-        )}
-      </Card>
-
-      <Card className="space-y-3">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <SectionTitle>Weekly volume</SectionTitle>
-            <p className="num-lg mt-1">{formatVolume(thisW, weightUnit)}</p>
-          </div>
-          {delta !== null && (
-            <span className={`pb-1 font-mono text-xs font-bold ${delta >= 0 ? 'text-accent' : 'text-muted'}`}>
-              {delta >= 0 ? '+' : ''}
-              {delta}% vs last week
-            </span>
+      {scoped.length > 0 && (
+        <Card className="space-y-2">
+          <SectionTitle>Muscle distribution</SectionTitle>
+          {share.some((m) => m.sets > 0) ? (
+            <RadarChart data={share} />
+          ) : (
+            <p className="text-sm text-muted">No sets with muscle data in this range.</p>
           )}
-        </div>
-        <LineChart points={weeks.map((w) => ({ label: w.label, value: w.kg }))} />
-      </Card>
+        </Card>
+      )}
 
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between">
-          <SectionTitle>Last 16 weeks</SectionTitle>
-          <span className="caption flex items-center gap-1.5">
-            Less
-            {[0, 1, 2, 3, 4].map((l) => (
-              <span
-                key={l}
-                className="h-2.5 w-2.5 rounded-[3px]"
-                style={{
-                  background:
-                    l === 0
-                      ? 'var(--color-elevated)'
-                      : l === 4
-                        ? 'var(--color-accent)'
-                        : `color-mix(in srgb, var(--color-accent) ${[0, 28, 50, 75][l]}%, var(--color-elevated))`,
-                }}
-              />
-            ))}
-            More
-          </span>
-        </div>
-        <Heatmap cols={cells} />
-      </Card>
+      {done.length > 0 && (
+        <>
+          <Card className="space-y-3">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <SectionTitle>Weekly volume</SectionTitle>
+                <p className="num-lg mt-1">{formatVolume(thisW, weightUnit)}</p>
+              </div>
+              {delta !== null && (
+                <span className={`pb-1 text-sm font-bold ${delta >= 0 ? 'text-accent' : 'text-muted'}`}>
+                  {delta >= 0 ? '+' : ''}
+                  {delta}% vs last week
+                </span>
+              )}
+            </div>
+            <LineChart points={weeks.map((w) => ({ label: w.label, value: w.kg }))} />
+          </Card>
+
+          <Card className="space-y-3">
+            <div className="flex items-center justify-between">
+              <SectionTitle>Last 16 weeks</SectionTitle>
+              <span className="caption flex items-center gap-1.5">
+                Less
+                {[0, 1, 2, 3, 4].map((l) => (
+                  <span
+                    key={l}
+                    className="h-2.5 w-2.5 rounded-[3px]"
+                    style={{
+                      background:
+                        l === 0
+                          ? 'var(--color-elevated)'
+                          : l === 4
+                            ? 'var(--color-accent)'
+                            : `color-mix(in srgb, var(--color-accent) ${[0, 28, 50, 75][l]}%, var(--color-elevated))`,
+                    }}
+                  />
+                ))}
+                More
+              </span>
+            </div>
+            <Heatmap cols={cells} />
+          </Card>
+        </>
+      )}
 
       {middle}
 
@@ -153,11 +162,11 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStor
         {recent.length === 0 ? (
           <Card className="text-sm text-muted">{t('progress.noWorkouts')}</Card>
         ) : (
-          <div className="space-y-2">
+          <div className="divide-y divide-line">
             {recent.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3"
+                className="flex items-center justify-between gap-3 py-3"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-extrabold">{sessionName(s)}</p>
@@ -166,7 +175,7 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, onStor
                     {t('progress.setsLabel', { count: countDoneSets(s).done })}
                   </p>
                 </div>
-                <span className="shrink-0 rounded-xl bg-bg px-3 py-1.5 font-mono text-xs font-extrabold text-accent">
+                <span className="shrink-0 rounded-xl bg-bg px-3 py-1.5 text-sm font-extrabold text-accent">
                   {formatVolume(computeSessionVolumeKg(s), weightUnit)}
                 </span>
               </div>
