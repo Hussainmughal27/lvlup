@@ -4,7 +4,7 @@ import { navigate } from '../router';
 import { Exercise, WorkoutSession } from '../types/fitness';
 import { estimateSessionMinutes, getExerciseById, getProgramProgress, getSessionPlan, getTodayWeekdayKey, PLAN, sessionLabel } from '../utils/planHelpers';
 import { sessionName } from '../utils/sessionName';
-import { ExerciseThumbnail } from './ExerciseAnimation';
+import { ExerciseRow } from './ExerciseRow';
 
 function Elapsed({ start }: { start: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -102,12 +102,7 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
         ) : rows.length ? rows.map(({ id, name, detail }, index) => {
           const ex = getExerciseById(id);
           return (
-            <button type="button" key={index} className="home-row exercise-row" disabled={!ex} onClick={() => ex && onExercise(ex)}>
-              <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-surface"><ExerciseThumbnail src={ex?.media?.frames?.[0]} /></span>
-              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{name ?? ex?.name ?? id}</span>
-              <span className="shrink-0 text-xs font-medium text-muted">{detail}</span>
-              {ex && <ChevronRight size={14} />}
-            </button>
+            <ExerciseRow key={index} exercise={ex} name={name ?? ex?.name ?? id} detail={detail} onSelect={onExercise} />
           );
         }) : <p className="text-sm text-muted">{active ? 'Resume to add an exercise.' : 'No exercises scheduled. Check your plan.'}</p>}
       </section>

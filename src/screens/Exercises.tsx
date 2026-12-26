@@ -1,3 +1,4 @@
+import { ExerciseRow } from '../components/ExerciseRow';
 import { ExerciseThumbnail } from '../components/ExerciseAnimation';
 import React, { useMemo, useState } from 'react';
 import { Activity, ArrowLeft, ChevronRight, Search, X } from 'lucide-react';
@@ -30,24 +31,6 @@ const CATEGORIES: Category[] = [
     { id: 'core', label: 'Core', muscles: ['core'], cover: 'crunch' },
     { id: 'cardio', label: 'Cardio', muscles: ['cardio'], cover: 'burpee' },
 ];
-
-const Tile: React.FC<{ ex: Exercise; onClick: () => void }> = ({ ex, onClick }) => (
-    <button
-        type="button"
-        onClick={onClick}
-        className="soft-glass overflow-hidden rounded-2xl border text-left active:scale-[0.98]"
-    >
-        <div className="aspect-[4/3] w-full bg-elevated">
-            <ExerciseThumbnail src={ex.media?.frames?.[0]} />
-        </div>
-        <div className="p-3">
-            <p className="line-clamp-2 min-h-[2.4em] text-[14px] leading-tight font-bold">{ex.name}</p>
-            <p className="caption mt-1.5 truncate">
-                {t(`muscles.${ex.muscle}`)} · {t(`equipment.${ex.equipment}`)}
-            </p>
-        </div>
-    </button>
-);
 
 /** Explore > Exercises: muscle groups with illustrated covers, then the exercises inside one. */
 export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavailable, embedded = false }) => {
@@ -189,9 +172,9 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                         {t('exercises.noResults')}
                     </div>
                 ) : (
-                    <div className="grid grid-cols-2 gap-3">
+                    <div>
                         {list.map((ex) => (
-                            <Tile key={ex.id} ex={ex} onClick={() => onSelectExercise(ex)} />
+                            <ExerciseRow key={ex.id} exercise={ex} name={ex.name} detail={t(`equipment.${ex.equipment}`)} onSelect={onSelectExercise} />
                         ))}
                     </div>
                 ))}

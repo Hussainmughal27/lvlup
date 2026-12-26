@@ -473,7 +473,7 @@ h1, h2 { letter-spacing: -0.02em; }
 }
 .home-links svg, .home-row svg { color: var(--color-muted); flex-shrink: 0; }
 .home-links .text-accent { color: var(--color-accent); }
-.home-lineup .exercise-thumb { padding: 2px; }
+.exercise-row .exercise-thumb { padding: 2px; }
 .home-row {
   display: flex;
   align-items: center;
@@ -486,7 +486,7 @@ h1, h2 { letter-spacing: -0.02em; }
   font-weight: 600;
   text-align: left;
 }
-.home-lineup .exercise-row { padding-block: 4px; }
+
 @media (max-height: 680px) {
   .home-today > :first-child { min-height: 44px; }
   .home-hero { min-height: 116px; }
