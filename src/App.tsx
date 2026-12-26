@@ -97,15 +97,15 @@ export function App() {
   const refreshState = useCallback(async () => {
     try {
       const loadedSettings = await storage.getSettings();
-      const [inProg, recent, xp, unlocked] = await Promise.all([
+      const [inProg, history, xp, unlocked] = await Promise.all([
         storage.getInProgressSession(),
-        storage.listSessions(60),
+        storage.listSessions(),
         storage.listXPEvents(),
         storage.listAchievements(),
       ]);
       setSettings(loadedSettings);
       setInProgressSession(inProg);
-      setSessions(recent);
+      setSessions(history);
       setXpEvents(xp);
       setAchievements(unlocked);
     } catch {
@@ -429,6 +429,7 @@ export function App() {
             )}
             {path === '/train' && (
               <Train
+                activeSession={inProgressSession}
                 settings={settings}
                 sessions={sessions}
                 achievements={achievements}

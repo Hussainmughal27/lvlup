@@ -11,10 +11,12 @@ import { weekTemplate } from '../utils/schedule';
 import { photoForSession, trainPhoto } from '../utils/routines';
 import { openPaywall } from '../utils/paywall';
 import { getExerciseById, getProgramProgress, getSessionPlan, getTodayWeekdayKey, EXERCISES, PLAN, sessionLabel } from '../utils/planHelpers';
+import { sessionName } from '../utils/sessionName';
 import { navigate } from '../router';
 import { AchievementState, Routine, UserSettings, WorkoutSession } from '../types/fitness';
 
 interface TrainProps {
+  activeSession?: WorkoutSession;
   settings: UserSettings;
   sessions: WorkoutSession[];
   achievements: AchievementState[];
@@ -48,6 +50,7 @@ export const Train: React.FC<TrainProps> = ({
   sessions,
   achievements,
   onStartToday,
+  activeSession,
   onStartEmpty,
   onStartRoutine,
   onUpdateSettings,
@@ -114,7 +117,15 @@ export const Train: React.FC<TrainProps> = ({
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20" />
         <div className="relative space-y-3 p-5 text-white">
-          {planToday ? (
+          {activeSession ? (
+            <>
+              <div>
+                <p className="text-xs font-bold tracking-wider text-white/80 uppercase">In progress</p>
+                <h2 className="title mt-1 text-white">{sessionName(activeSession)}</h2>
+              </div>
+              <PillButton onClick={onStartToday}>Resume</PillButton>
+            </>
+          ) : planToday ? (
             <>
               <div>
                 <p className="text-[11px] font-bold tracking-[0.14em] text-white/70 uppercase">Today · Week {weekNumber}</p>

@@ -425,7 +425,6 @@ h1, h2 { letter-spacing: -0.02em; }
 }
 
 /* Home keeps the workout action outside the scrollable list. */
-.home-today { min-height: var(--home-height); }
 .home-today > :first-child { min-height: 64px; }
 .home-week { display: grid; grid-template-columns: repeat(7, 1fr); padding-bottom: 16px; }
 .home-hero { min-height: 198px; }
