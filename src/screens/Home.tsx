@@ -269,7 +269,7 @@ export const Home: React.FC<HomeProps> = ({
             <StatTile Icon={Dumbbell} color="var(--color-accent)" value={String(completed.length)} label="Workouts" onClick={() => navigate('/analytics')} />
             <StatTile
               Icon={Star}
-              color="var(--macro-carbs)"
+              color="var(--color-accent)"
               value={levelInfo.totalXP >= 1000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP)}
               label="XP"
               onClick={() => navigate('/profile')}
