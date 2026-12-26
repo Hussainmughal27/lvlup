@@ -300,7 +300,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
           </>
         ) : (
           <div className="space-y-2">
-            <p className="font-mono text-4xl font-black">{totals.kcal}</p>
+            <p className="num-display text-4xl font-black">{totals.kcal}</p>
             <p className="text-xs font-semibold text-muted">kcal eaten</p>
             <p className="text-sm text-muted">Add your age, height and weight in Profile to get a daily target.</p>
           </div>

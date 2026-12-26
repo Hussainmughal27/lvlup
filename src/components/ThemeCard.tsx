@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Moon, Sun } from 'lucide-react';
+import { Row } from './ui/Row';
+import { Button } from './ui/Button';
 import { Card, SectionTitle } from './ui/Card';
 import { ProBadge } from './PaywallSheet';
 import { openPaywall } from '../utils/paywall';
@@ -9,42 +11,36 @@ interface ThemeCardProps {
   isPro: boolean;
 }
 
-/** One list: a coloured dots row, the name, a check on the chosen one and a thin line under it. */
-const Row: React.FC<{
+const SWATCH = {
+  amber: 'bg-amber-signal',
+  blue: 'bg-blue-signal',
+  pink: 'bg-pink-signal',
+  gold: 'bg-gold-signal',
+};
+
+const ChoiceRow: React.FC<{
   on: boolean;
-  first: boolean;
   label: string;
-  hint: string;
-  pro: boolean;
+  hint?: string;
   locked: boolean;
   lead: React.ReactNode;
   onPick: () => void;
-}> = ({ on, first, label, hint, pro, locked, lead, onPick }) => (
-  <button
-    type="button"
-    role="radio"
-    aria-checked={on}
+}> = ({ on, label, hint, locked, lead, onPick }) => (
+  <Row
+    aria-pressed={on}
     onClick={onPick}
-    className={`relative flex min-h-14 w-full items-center gap-3 px-4 text-left transition-colors active:bg-elevated ${
-      first ? '' : 'border-t border-line'
-    } ${on ? 'bg-accent/10' : ''}`}
+    className={`border-line not-first:border-t ${on ? 'bg-accent/10' : ''}`}
   >
     {lead}
     <span className="min-w-0 flex-1">
-      <span className={`flex items-center gap-2 text-sm font-bold ${on ? 'text-ink' : 'text-muted'}`}>
+      <span className="flex items-center gap-2">
         {label}
-        {pro && locked && <ProBadge />}
+        {locked && <ProBadge />}
       </span>
-      <span className="block text-[11px] text-muted">{hint}</span>
+      {hint && <span className="block text-xs font-medium text-muted">{hint}</span>}
     </span>
-    {on && <Check className="h-4 w-4 shrink-0 text-accent" strokeWidth={3} />}
-    <span
-      aria-hidden="true"
-      className={`absolute inset-x-4 bottom-0 h-0.5 origin-left rounded-full bg-accent transition-transform duration-300 ${
-        on ? 'scale-x-100' : 'scale-x-0'
-      }`}
-    />
-  </button>
+    {on && <Check aria-hidden className="h-5 w-5 shrink-0 text-accent" />}
+  </Row>
 );
 
 /** Profile > Appearance: dark or light, the theme list and the font list. Themes and fonts beyond the first are Pro. */
@@ -63,40 +59,29 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ isPro }) => {
 
       <div className="grid grid-cols-2 gap-2">
         {(['dark', 'light'] as ThemeMode[]).map((m) => (
-          <button
+          <Button
             key={m}
-            type="button"
+            variant={choice.mode === m ? 'primary' : 'secondary'}
             onClick={() => update({ mode: m })}
             aria-pressed={choice.mode === m}
-            className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border text-sm font-bold capitalize ${
-              choice.mode === m ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-bg text-muted'
-            }`}
+            className="capitalize"
           >
             {m === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             {m}
-          </button>
+          </Button>
         ))}
       </div>
 
       <div>
-        <p className="mb-2 text-sm font-bold">Theme</p>
-        <div className="overflow-hidden rounded-xl border border-line" role="radiogroup" aria-label="Theme">
-          {THEMES.map((t, i) => (
-            <Row
+        <p className="mb-2 text-sm font-bold">Accent colour</p>
+        <div className="overflow-hidden rounded-xl border border-line" role="group" aria-label="Accent colour">
+          {THEMES.map((t) => (
+            <ChoiceRow
               key={t.id}
-              first={i === 0}
               on={choice.theme === t.id}
               label={t.label}
-              hint={t.hint}
-              pro={t.pro}
-              locked={!isPro}
-              lead={
-                <span className="flex shrink-0 -space-x-1.5" aria-hidden="true">
-                  {t.dots.map((c, k) => (
-                    <span key={k} className="h-5 w-5 rounded-full border border-black/30" style={{ background: c }} />
-                  ))}
-                </span>
-              }
+              locked={t.pro && !isPro}
+              lead={<span aria-hidden className={`h-5 w-5 rounded-full border border-black/15 ${SWATCH[t.accent]}`} />}
               onPick={() => (t.pro && !isPro ? openPaywall(`${t.label} theme`) : update({ theme: t.id }))}
             />
           ))}
@@ -105,16 +90,14 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ isPro }) => {
 
       <div>
         <p className="mb-2 text-sm font-bold">Font</p>
-        <div className="overflow-hidden rounded-xl border border-line" role="radiogroup" aria-label="Font">
-          {FONTS.map((f, i) => (
-            <Row
+        <div className="overflow-hidden rounded-xl border border-line" role="group" aria-label="Font">
+          {FONTS.map((f) => (
+            <ChoiceRow
               key={f.id}
-              first={i === 0}
               on={choice.font === f.id}
               label={f.label}
               hint={f.hint}
-              pro={f.pro}
-              locked={!isPro}
+              locked={f.pro && !isPro}
               lead={
                 <span
                   className="w-9 shrink-0 text-center text-2xl leading-none font-bold"

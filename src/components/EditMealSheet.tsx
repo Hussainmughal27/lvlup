@@ -74,7 +74,7 @@ export const EditMealSheet: React.FC<EditMealSheetProps> = ({ meal, onSave, onRe
             onChange={(ev) => setText(ev.target.value)}
             inputMode="decimal"
             aria-label="Portions"
-            className="h-14 min-w-0 flex-1 rounded-2xl border border-line bg-bg text-center font-mono text-3xl font-black outline-none focus:border-accent"
+            className="h-14 min-w-0 flex-1 rounded-2xl border border-line bg-bg text-center num-display text-3xl font-black outline-none focus:border-accent"
           />
           <button type="button" aria-label="More" onClick={() => bump(1)} className={stepButton}>
             <Plus className="h-5 w-5" />
@@ -83,7 +83,7 @@ export const EditMealSheet: React.FC<EditMealSheetProps> = ({ meal, onSave, onRe
         {qty === 0 && <p className="mt-2 text-center text-xs font-semibold text-danger">0 takes it out of today.</p>}
 
         <div className="mt-4 rounded-2xl bg-bg px-4 py-3">
-          <p className="font-mono text-3xl font-black text-accent">
+          <p className="num-display text-3xl font-black text-accent">
             {kcal}
             <span className="text-base text-muted"> kcal</span>
             {qty > 0 && <span className="ml-2 text-sm text-muted">· ×{quantityLabel(qty)}</span>}

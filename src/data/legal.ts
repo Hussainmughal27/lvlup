@@ -90,7 +90,9 @@ export const TERMS: LegalSection[] = [
   {
     title: 'Content and credits',
     body: [
-      'The Atrova name, mark and design belong to their owner. Exercise instructions include public domain data from Free Exercise DB. Exercise illustrations by Greg Priday (Everkinetic), https://github.com/everkinetic/data, are reproduced unchanged under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.',
+      'The Atrova name, mark and design belong to their owner. Exercise instructions include public domain data from Free Exercise DB.',
+      'Exercise illustrations by Greg Priday (Everkinetic), https://github.com/everkinetic/data. Atrova adjusts thumbnail contrast and inverts drawings in dark mode with added brightness for thumbnails. Originals and adaptations are licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.',
+      'Design preview photography under the Pexels License (https://www.pexels.com/license/). Barbell photos by Victor Freitas, https://www.pexels.com/photo/841130/ and https://www.pexels.com/photo/703012/. Kettlebells by Pixabay, https://www.pexels.com/photo/416717/.',
       'Photos you add, such as a wallpaper, are your responsibility. Use only pictures you have the right to use.',
     ],
   },

@@ -332,7 +332,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
               <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4">
                 <div>
                   <p className="text-xs font-bold tracking-wider text-muted uppercase">BMI</p>
-                  <p className="font-mono text-2xl font-black text-accent">{bmiValue}</p>
+                  <p className="num-display text-2xl font-black text-accent">{bmiValue}</p>
                 </div>
                 <p className="max-w-[60%] text-right text-xs leading-snug text-muted">
                   Your BMI is {bmiLabel(bmiValue)}. It is only a rough guide and does not show muscle or body shape.

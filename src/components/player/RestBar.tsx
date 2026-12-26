@@ -81,7 +81,7 @@ export const RestBar: React.FC<RestBarProps> = ({ endAt, totalMs, message, onAdj
           <span className="font-mono text-xs font-bold">15</span>
         </button>
         <div className="min-w-0 flex-1 text-center">
-          <p className={`font-mono text-[28px] leading-none font-black ${finished ? 'text-accent' : urgent ? 'text-amber-300' : ''}`}>
+          <p className={`num-display text-[28px] leading-none font-black ${finished ? 'text-accent' : urgent ? 'text-amber-300' : ''}`}>
             {finished ? 'Go' : clock}
           </p>
           <p className="mt-1 truncate text-[11px] font-semibold text-muted">{message ?? 'Rest'}</p>
