@@ -314,7 +314,8 @@
 
 /* Keep scrolling Home content clear of the floating Start/Resume target. */
 .home-content {
-  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--tab-clearance) - var(--workout-action-height));
+  --home-height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--tab-clearance) - var(--workout-action-height));
+  max-height: var(--home-height);
   overflow-y: auto;
   padding-bottom: var(--page-gap);
 }
@@ -421,4 +422,52 @@ h1, h2 { letter-spacing: -0.02em; }
 }
 @media (prefers-reduced-motion: reduce) {
   [style*='music-bar'] { animation: none !important; }
+}
+
+/* Home keeps the workout action outside the scrollable list. */
+.home-today { min-height: var(--home-height); }
+.home-today > :first-child { min-height: 64px; }
+.home-week { display: grid; grid-template-columns: repeat(7, 1fr); padding-bottom: 16px; }
+.home-hero { min-height: 198px; }
+.home-hero img { mask-image: linear-gradient(170deg, #000c 10%, #0004 90%); }
+.home-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.home-links { min-height: 60px; }
+.home-links button + button { position: relative; }
+.home-links button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 20px;
+  border-left: 1px solid var(--color-line);
+}
+.home-links svg, .home-row svg { color: var(--color-muted); flex-shrink: 0; }
+.home-links .text-accent { color: var(--color-accent); }
+.home-lineup { padding-top: 8px; }
+.home-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  gap: 8px;
+  padding-block: 6px;
+  border-top: 1px solid var(--color-line);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+@media (max-height: 760px) {
+  .home-today > :first-child { min-height: 52px; }
+  .home-week { display: none; }
+  .home-hero { min-height: 144px; }
+  .home-links { min-height: 52px; }
+  .home-lineup { padding-top: 0; }
+  .exercise-row { min-height: 48px; }
 }

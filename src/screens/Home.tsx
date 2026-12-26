@@ -1,22 +1,23 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Award, ChevronRight, Compass, Dumbbell, Flame as FlameIcon, HeartPulse, Music2, Play, Star } from 'lucide-react';
+import { Award, Check, Utensils, ChevronRight, Compass, Dumbbell, Flame as FlameIcon, HeartPulse, Music2, Play, Star } from 'lucide-react';
 import { WorkoutPickerSheet } from '../components/WorkoutPickerSheet';
 import { BrandHeader } from '../components/BrandHeader';
 import { AchievementsSheet } from '../components/AchievementsSheet';
 import { SickSheet } from '../components/SickSheet';
 import { StreakSheet, DayState } from '../components/StreakSheet';
-import { Flame } from '../components/Flame';
+import { HomeSession } from '../components/HomeSession';
+import { ExerciseDetailSheet } from '../components/ExerciseDetailSheet';
 import { LevelInfo } from '../utils/level';
 import { navigate } from '../router';
 import { dayTotals } from '../utils/nutrition';
 import { getLocalDateISO } from '../storage';
-import { computeStreak, flameTier } from '../utils/streak';
+import { computeStreak } from '../utils/streak';
 import { t } from '../i18n';
 import { weekTemplate } from '../utils/schedule';
 import { ROUTINES, routineCover, routineIsFree } from '../utils/routines';
 import { currentSong, usePlayer } from '../utils/musicPlayer';
-import { AchievementState, UserSettings, WorkoutSession } from '../types/fitness';
+import { AchievementState, Exercise, UserSettings, WorkoutSession } from '../types/fitness';
 import {
   getProgramProgress,
   getTodayWeekdayKey,
@@ -34,30 +35,6 @@ interface HomeProps {
   onStartEmpty: () => void;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
 }
-
-/** A square-ish shortcut at the top of Home. */
-const Widget: React.FC<{
-  Icon: React.FC<{ className?: string; strokeWidth?: number }>;
-  title: string;
-  sub: string;
-  live?: boolean;
-  onClick: () => void;
-}> = ({ Icon, title, sub, live, onClick }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="soft-glass flex min-h-[104px] flex-col justify-between rounded-2xl border p-4 text-left active:scale-[0.97]"
-  >
-    <span className="flex items-center justify-between">
-      <Icon className="h-6 w-6 text-accent" strokeWidth={2.2} />
-      {live && <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-accent" />}
-    </span>
-    <span className="min-w-0">
-      <span className="block font-display text-xl leading-none font-extrabold tracking-wide uppercase">{title}</span>
-      <span className="mt-1.5 block truncate text-xs text-muted">{sub}</span>
-    </span>
-  </button>
-);
 
 /** One number in "Your stats": a small icon, the value, a caption. */
 const StatTile: React.FC<{
@@ -102,6 +79,7 @@ export const Home: React.FC<HomeProps> = ({
     }
   });
 
+  const [detail, setDetail] = useState<Exercise | null>(null);
   const streakToday = getLocalDateISO();
   const hasPlan = settings.program !== null;
   const template = weekTemplate(settings);
@@ -161,7 +139,6 @@ export const Home: React.FC<HomeProps> = ({
     onUpdateSettings({ sickDays: [...settings.sickDays, yesterdayISO] });
     dismissSickPrompt();
   };
-  const streakLit = streak.current > 0 && streak.status !== 'broken';
   const streakWeek: { key: string; label: string; state: DayState }[] = week.map((d) => ({
     key: d.key,
     label: t(`days.${d.key}`),
@@ -179,7 +156,7 @@ export const Home: React.FC<HomeProps> = ({
   }));
   const completedToday = completed.find((s) => s.date === todayISO);
 
-  // The bottom-right shortcut: resume, today's plan, a quick pick on a rest day, or an empty workout
+  // The floating shortcut: resume, today's plan, a quick pick on a rest day, or an empty workout
   const startShortcut = () => {
     if (inProgressSession) onStartWorkout();
     else if (hasPlan && !isRestDay && !completedToday) onStartWorkout();
@@ -188,127 +165,130 @@ export const Home: React.FC<HomeProps> = ({
   };
   const eatenToday = dayTotals(settings.mealLog[getLocalDateISO(now)] ?? []).kcal;
   return (
-    <div className="home-content space-y-5 px-4 pt-4">
-      {/* Discover / Music, streak and level on top; ATROVA under them */}
-      <BrandHeader
-        right={
+    <div className="home-content px-4">
+      <div className="home-today">
+        <BrandHeader right={
           <>
-            <button
-              type="button"
-              onClick={() => setStreakOpen(true)}
-              aria-label={`Streak: ${streak.current} days`}
-              className="flex min-h-10 items-center gap-1"
-            >
-              <Flame tier={flameTier(streak.current, streakLit)} className="h-6 w-5" />
-              <span className="font-mono text-[15px] font-extrabold">{streak.current}</span>
+            <button type="button" onClick={() => setStreakOpen(true)} aria-label={`Streak: ${streak.current} days`} className="home-link">
+              <FlameIcon size={18} className="text-accent" />
+              {streak.current ? `${streak.current} ${streak.current === 1 ? 'day' : 'days'}` : 'Streak'}
             </button>
-            <button
-              type="button"
-              onClick={() => setAchOpen(true)}
-              aria-label={`Level ${levelInfo.level}, achievements`}
-              className="flex min-h-10 items-center gap-1.5"
-            >
-              <Award className="h-5 w-5 text-accent" strokeWidth={2.2} />
-              <span className="font-mono text-[15px] font-extrabold">LVL {levelInfo.level}</span>
+            <button type="button" onClick={() => setAchOpen(true)} aria-label={`Level ${levelInfo.level}, achievements`} className="home-link">
+              <Award size={18} className="text-accent" /> Level {levelInfo.level}
             </button>
           </>
-        }
-      />
-
-      {/* Discover and Music */}
-      <div className="grid grid-cols-2 gap-3">
-        <Widget Icon={Compass} title="Discover" sub="Guides and ideas" onClick={() => navigate('/discover')} />
-        <Widget
-          Icon={Music2}
-          title="Music"
-          sub={nowSong ? nowSong.name : 'Your songs, Spotify'}
-          live={player.playing}
-          onClick={() => navigate('/music')}
-        />
+        } />
+        <div className="home-week">
+          {week.map(day => (
+            <div key={day.key} className="flex flex-col items-center gap-1 text-xs text-muted" aria-current={day.iso === todayISO ? 'date' : undefined}>
+              {t(`days.${day.key}`).slice(0, 1)}
+              <span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${day.iso === todayISO ? 'bg-signal text-signal-ink' : doneDates.has(day.iso) ? 'bg-accent/10 text-accent' : 'text-ink'}`}>
+                {doneDates.has(day.iso) ? <Check size={16} aria-label="Completed" /> : day.date.getDate()}
+              </span>
+            </div>
+          ))}
+        </div>
+        <HomeSession startDate={settings.startDate} hasHistory={completed.length > 0} today={now} week={weekNumber} planKey={hasPlan ? todaySessionKey : null} restSeconds={settings.restSeconds}
+          active={inProgressSession} completed={completedToday} onExercise={setDetail}>
+          <div className="home-links grid grid-cols-3 border-b border-line">
+            <button type="button" className="home-link" onClick={() => navigate('/discover')}><Compass size={16} />Discover</button>
+            <button type="button" className="home-link" onClick={() => navigate('/music')} title={nowSong?.name}>
+              <Music2 size={16} className={player.playing ? 'text-accent' : ''} /> Music
+            </button>
+            <button type="button" className="home-link" onClick={() => navigate('/nutrition')} aria-label={`Nutrition, ${eatenToday} calories`}>
+              <Utensils size={16} />{eatenToday ? `${eatenToday.toLocaleString()} kcal` : 'Nutrition'}
+            </button>
+          </div>
+        </HomeSession>
       </div>
+      <div className="space-y-4 pt-5">
+        {nowSong && <button type="button" onClick={() => navigate('/music')} className="home-row">
+          <Music2 size={18} /><span className="truncate">{nowSong.name}</span><ChevronRight size={16} className="ml-auto" />
+        </button>}
+        {showSickPrompt && !inProgressSession && (
+          <div className="soft-glass flex items-center gap-3 rounded-2xl border px-4 py-3">
+            <HeartPulse className="h-5 w-5 shrink-0 text-muted" />
+            <p className="min-w-0 flex-1 text-sm font-semibold">Were you sick yesterday?</p>
+            <button type="button" onClick={markYesterdaySick} className="min-h-11 min-w-11 px-2 text-sm font-bold text-accent">
+              Yes
+            </button>
+            <button type="button" onClick={dismissSickPrompt} className="min-h-11 min-w-11 px-2 text-sm font-bold text-muted">
+              No
+            </button>
+          </div>
+        )}
 
-      {showSickPrompt && !inProgressSession && (
-        <div className="soft-glass flex items-center gap-3 rounded-2xl border px-4 py-3">
-          <HeartPulse className="h-5 w-5 shrink-0 text-muted" />
-          <p className="min-w-0 flex-1 text-sm font-semibold">Were you sick yesterday?</p>
-          <button type="button" onClick={markYesterdaySick} className="min-h-10 px-2 text-sm font-bold text-accent">
-            Yes
-          </button>
-          <button type="button" onClick={dismissSickPrompt} className="min-h-10 px-2 text-sm font-bold text-muted">
-            No
-          </button>
-        </div>
-      )}
+        {/* Routines for you: the free ones, with their photos */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="heading">Routines for you</h2>
+            <button
+              type="button"
+              onClick={() => navigate('/routines')}
+              className="flex min-h-11 items-center gap-0.5 text-sm font-semibold text-accent"
+            >
+              See all
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+            {ROUTINES.filter((r) => routineIsFree(r.id)).map((r) => {
+              const cover = routineCover(r);
+              return (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => navigate('/routines')}
+                  className="glass-photo relative h-36 w-[132px] shrink-0 overflow-hidden rounded-2xl text-left active:scale-[0.98]"
+                >
+                  {cover && <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/25" />
+                  <span className="absolute inset-x-0 bottom-0 block p-3 font-display text-base leading-[1.05] font-extrabold tracking-wide text-white uppercase">
+                    {r.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
-      {/* Routines for you: the free ones, with their photos */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="heading">Routines for you</h2>
-          <button
-            type="button"
-            onClick={() => navigate('/routines')}
-            className="flex min-h-9 items-center gap-0.5 text-sm font-semibold text-accent"
-          >
-            See all
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
-          {ROUTINES.filter((r) => routineIsFree(r.id)).map((r) => {
-            const cover = routineCover(r);
-            return (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => navigate('/routines')}
-                className="glass-photo relative h-36 w-[132px] shrink-0 overflow-hidden rounded-2xl text-left active:scale-[0.98]"
-              >
-                {cover && <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/25" />
-                <span className="absolute inset-x-0 bottom-0 block p-3 font-display text-base leading-[1.05] font-extrabold tracking-wide text-white uppercase">
-                  {r.name}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+        {/* Your stats */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="heading">Your stats</h2>
+            <button
+              type="button"
+              onClick={() => navigate('/analytics')}
+              className="flex min-h-11 items-center gap-0.5 text-sm font-semibold text-accent"
+            >
+              View all
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <StatTile Icon={FlameIcon} color="var(--macro-fat)" value={String(eatenToday)} label="Calories" onClick={() => navigate('/nutrition')} />
+            <StatTile Icon={Dumbbell} color="var(--color-accent)" value={String(completed.length)} label="Workouts" onClick={() => navigate('/analytics')} />
+            <StatTile
+              Icon={Star}
+              color="var(--macro-carbs)"
+              value={levelInfo.totalXP >= 1000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP)}
+              label="XP"
+              onClick={() => navigate('/profile')}
+            />
+          </div>
+        </section>
 
-      {/* Your stats */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="heading">Your stats</h2>
-          <button
-            type="button"
-            onClick={() => navigate('/analytics')}
-            className="flex min-h-9 items-center gap-0.5 text-sm font-semibold text-accent"
-          >
-            View all
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="grid grid-cols-3 gap-3">
-          <StatTile Icon={FlameIcon} color="var(--macro-fat)" value={String(eatenToday)} label="Calories" onClick={() => navigate('/nutrition')} />
-          <StatTile Icon={Dumbbell} color="var(--color-accent)" value={String(completed.length)} label="Workouts" onClick={() => navigate('/analytics')} />
-          <StatTile
-            Icon={Star}
-            color="var(--macro-carbs)"
-            value={levelInfo.totalXP >= 1000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP)}
-            label="XP"
-            onClick={() => navigate('/profile')}
-          />
-        </div>
-      </section>
-
-      {!(streakOpen || achOpen || sickOpen || pickerOpen) && createPortal(
+      </div>
+      <ExerciseDetailSheet exercise={detail} onClose={() => setDetail(null)} />
+      {!(detail || streakOpen || achOpen || sickOpen || pickerOpen) && createPortal(
         <div className="pointer-events-none fixed bottom-0 left-1/2 z-20 w-full max-w-[480px] -translate-x-1/2">
           <button
             type="button"
             onClick={startShortcut}
-            className="workout-action pointer-events-auto absolute right-4 flex items-center gap-2 rounded-full bg-accent pr-6 pl-5 text-[15px] font-extrabold text-accent-ink shadow-[0_8px_24px_rgb(0_0_0/0.35)] active:scale-95"
+            className="workout-action pointer-events-auto absolute inset-x-4 flex items-center justify-center gap-2 rounded-3xl bg-signal text-base font-bold text-signal-ink"
           >
             <Play className="h-5 w-5" fill="currentColor" />
-            {inProgressSession ? 'Resume' : 'Start workout'}
+            {inProgressSession ? 'Resume workout' : 'Start workout'}
           </button>
         </div>,
         document.body,
