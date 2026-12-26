@@ -11,8 +11,8 @@ interface XPEarnedCardProps {
 export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
   if (!award.validWorkout) {
     return (
-      <Card className="text-center">
-        <p className="text-sm font-bold">No XP this time</p>
+      <Card compact>
+        <p className="text-sm font-bold">How to earn XP</p>
         <p className="mt-1 text-xs leading-snug text-muted">
           Complete a set in at least 3 exercises to earn XP. Warm-ups don’t count.
         </p>
@@ -27,7 +27,7 @@ export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
   const pct = Math.round(award.after.progress * 100);
 
   return (
-    <Card className="space-y-4">
+    <Card compact className="space-y-2">
       <div className="flex items-center justify-between gap-3">
         <div>
           <SectionTitle>XP earned</SectionTitle>
@@ -35,14 +35,14 @@ export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
             <Zap className="h-6 w-6" />+{award.earnedXP}
           </p>
         </div>
-        <span className="rounded-2xl bg-accent px-3 py-2 text-center text-accent-ink">
+        <span className="flex items-center gap-2 text-accent">
           <span className="block text-xs leading-none font-black tracking-wider uppercase">Level</span>
           <span className="block num-display text-2xl leading-none font-black">{award.after.level}</span>
         </span>
       </div>
 
       {leveledUp && (
-        <p className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-black text-accent">
+        <p className="border-t border-line pt-2 text-sm font-black text-accent">
           Level up! You reached level {award.after.level}, {award.after.title}.
         </p>
       )}

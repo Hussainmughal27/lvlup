@@ -26,6 +26,7 @@ export const Analytics: React.FC<AnalyticsProps> = ({
   onUpdateProfile,
 }) => {
   const [achOpen, setAchOpen] = useState(false);
+  React.useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   const streak = computeStreak({
     startDate: settings.startDate,
     sessions,
@@ -57,22 +58,15 @@ export const Analytics: React.FC<AnalyticsProps> = ({
         </button>
       </div>
 
-      <section className="mb-4 rounded-2xl border border-line bg-surface p-4">
-        <div className="flex items-center gap-3">
-          <Flame tier={flameTier(streak.current, lit)} className="h-9 w-8 shrink-0" />
-          <div className="flex-1">
-            <p className="section-label">Workout streak</p>
-            <p className="flex items-baseline gap-2">
-              <span className="num-lg">{streak.current}</span>
-              <span className="text-sm text-muted">{streak.current === 1 ? 'workout' : 'workouts'} in a row</span>
-            </p>
+      <section className="mb-3 flex items-center justify-between gap-2 border-y border-line py-2">
+        <div className="flex items-center gap-1">
+          <Flame tier={flameTier(streak.current, lit)} className="h-5 w-4 shrink-0" />
+          <div className="flex items-center gap-1">
+            <p className="text-xs font-semibold">{streak.current} in a row</p>
           </div>
-          <div className="border-l border-line pl-4 text-right">
-            <p className="section-label">Best</p>
-            <p className="num-lg">{streak.best}</p>
-          </div>
+          <p className="ml-1 text-xs text-muted">Best {streak.best}</p>
         </div>
-        <div className="mt-3 grid grid-cols-7 gap-2">
+        <div className="grid w-36 grid-cols-7 gap-1">
           {days.map((d) => (
             <div key={d.iso} aria-label={`${d.iso}: ${d.done ? 'Workout completed' : 'No workout'}`} className="flex flex-col items-center gap-1.5">
               <span

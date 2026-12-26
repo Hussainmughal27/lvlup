@@ -1,3 +1,4 @@
+import { TrainingVolume } from '../components/charts/TrainingVolume';
 import React, { useMemo, useState } from 'react';
 import { Card, SectionTitle } from '../components/ui/Card';
 import { t } from '../i18n';
@@ -26,26 +27,10 @@ interface ProgressProps {
   middle?: React.ReactNode;
 }
 
-/** 834,500 kg -> 834.5k kg, so it fits one column. */
-const compact = (kg: number, unit: WeightUnit) => {
-  const v = unit === 'lbs' ? kg * 2.20462 : kg;
-  return v >= 10000 ? `${(v / 1000).toFixed(1).replace(/\.0$/, '')}k` : formatVolume(kg, unit).replace(` ${unit}`, '');
-};
-
-const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div className="px-2 text-center">
-    <p className="num-lg truncate">{value}</p>
-    <p className="mt-1 text-xs font-medium text-muted">{label}</p>
-  </div>
-);
-
-/** Totals and recent workouts. Lives inside the Profile tab. */
 export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessions, middle }) => {
   const done = useMemo(() => sessions.filter((s) => s.status === 'completed'), [sessions]);
-  const [range, setRange] = useState<RangeId>('month');
+  const [range, setRange] = useState<RangeId>('week');
   const scoped = useMemo(() => inRange(done, range), [done, range]);
-  const totalVolume = scoped.reduce((n, s) => n + computeSessionVolumeKg(s), 0);
-  const totalSets = scoped.reduce((n, s) => n + countDoneSets(s).done, 0);
   const share = useMemo(() => muscleShare(scoped), [scoped]);
   const weeks = useMemo(() => weeklyVolume(done, 8), [done]);
   const cells = useMemo(() => heatmap(done, 16), [done]);
@@ -65,7 +50,7 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessio
             aria-selected={range === r.id}
             onClick={() => setRange(r.id)}
             className={`min-h-11 rounded-lg text-sm font-semibold ${
-              range === r.id ? 'bg-signal text-black' : 'text-muted'
+              range === r.id ? 'bg-ink text-bg' : 'text-muted'
             }`}
           >
             {r.label}
@@ -88,22 +73,24 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessio
           </button>
         </section>
       ) : (
-        <section className="grid grid-cols-3 divide-x divide-line border-y border-line py-3">
-          <Stat label="Workouts" value={String(scoped.length)} />
-          <Stat label={totalSets === 1 ? 'Set' : 'Sets'} value={String(totalSets)} />
-          <Stat label={`Volume (${weightUnit})`} value={compact(totalVolume, weightUnit)} />
-        </section>
+        <TrainingVolume key={range} sessions={scoped} range={range} unit={weightUnit} />
       )}
 
+      {done.length > 0 && (
+        <div className="flex items-center justify-between border-b border-line">
+          <button className="min-h-11 text-sm font-semibold" onClick={() => document.getElementById('training-records')?.scrollIntoView()}>Personal records</button>
+          <button className="min-h-11 text-sm font-semibold text-accent" onClick={() => document.getElementById('training-history')?.scrollIntoView()}>Workout history</button>
+        </div>
+      )}
       {scoped.length > 0 && (
-        <Card className="space-y-2">
+        <section className="space-y-2">
           <SectionTitle>Muscle distribution</SectionTitle>
           {share.some((m) => m.sets > 0) ? (
             <RadarChart data={share} />
           ) : (
             <p className="text-sm text-muted">No sets with muscle data in this range.</p>
           )}
-        </Card>
+        </section>
       )}
 
       {done.length > 0 && (
@@ -153,9 +140,9 @@ export const Progress: React.FC<ProgressProps> = ({ weightUnit, sickDays, sessio
 
       {middle}
 
-      <PersonalRecordsCard sessions={done} unit={weightUnit} />
+      <div id="training-records"><PersonalRecordsCard sessions={done} unit={weightUnit} /></div>
 
-      <HistoryCalendar sessions={done} sickDays={sickDays} />
+      <div id="training-history"><HistoryCalendar sessions={done} sickDays={sickDays} /></div>
 
       <section className="space-y-2.5">
         <SectionTitle>{t('progress.recentWorkoutsTitle')}</SectionTitle>

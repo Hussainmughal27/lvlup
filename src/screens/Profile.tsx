@@ -18,7 +18,9 @@ import { goalLabel } from '../utils/planGenerator';
 import { defaultWeekdays, rescheduleProgram } from '../utils/program';
 import { WeekdayPicker } from '../components/WeekdayPicker';
 import { MyGymSheet } from '../components/MyGymSheet';
-import { EXERCISES } from '../utils/planHelpers';
+import { HistoryCalendar } from '../components/HistoryCalendar';
+import { computeStreak } from '../utils/streak';
+import { EXERCISES, PLAN } from '../utils/planHelpers';
 import { LevelInfo } from '../utils/level';
 import { t } from '../i18n';
 import { getLocalDateISO, storage } from '../storage';
@@ -171,6 +173,7 @@ export const Profile: React.FC<ProfileProps> = ({
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
   const [view, setViewState] = useState<ProfileView>(lastProfileView);
+  React.useLayoutEffect(() => { window.scrollTo(0, 0); }, [view]);
   const setView = (v: ProfileView) => {
     lastProfileView = v;
     setViewState(v);
@@ -178,6 +181,16 @@ export const Profile: React.FC<ProfileProps> = ({
     setLegalOpen(false);
   };
   const doneSessions = useMemo(() => sessions.filter((x) => x.status === 'completed'), [sessions]);
+  const streak = useMemo(() => computeStreak({
+    startDate: settings.startDate, sessions, sickDays: settings.sickDays, template: PLAN.week_template,
+  }), [sessions, settings.sickDays, settings.startDate]);
+  const [today] = useState(() => new Date());
+  const trained = useMemo(() => new Set(doneSessions.map(session => session.date)), [doneSessions]);
+  const days = Array.from({ length: 14 }, (_, i) => {
+    const day = new Date(today);
+    day.setDate(day.getDate() - 13 + i);
+    return getLocalDateISO(day);
+  });
   const activeTime = useMemo(() => {
     const mins = doneSessions.reduce(
       (n, x) => n + (x.finishedAt ? Math.max(0, Math.round((x.finishedAt - x.startedAt) / 60000)) : 0),
@@ -280,7 +293,7 @@ export const Profile: React.FC<ProfileProps> = ({
       {view === 'overview' && (
         <div className="anim-page">
           <h1 className="title flex min-h-16 items-center">{t('profile.title')}</h1>
-          <header className="rounded-2xl border border-line bg-surface p-4">
+          <header className="pt-1 pb-4">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -289,7 +302,7 @@ export const Profile: React.FC<ProfileProps> = ({
                 {(Array.from(settings.displayName.trim())[0] ?? 'A').toUpperCase()}
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-xl font-bold">{settings.displayName.trim() || t('profile.title')}</h2>
+                <h2 className="truncate font-display text-3xl font-bold">{settings.displayName.trim() || t('profile.title')}</h2>
                 <p className="mt-1 text-sm font-semibold text-accent">Level {levelInfo.level} · {levelInfo.title}</p>
               </div>
             </div>
@@ -302,22 +315,22 @@ export const Profile: React.FC<ProfileProps> = ({
               </span>
             </div>
             <div
-              className="mt-2 h-1.5 overflow-hidden rounded-full bg-elevated"
+              className="mt-2 h-2 overflow-hidden rounded-sm bg-elevated"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={levelInfo.xpForNextLevel}
               aria-valuenow={Math.min(levelInfo.xpForNextLevel, levelInfo.xpIntoLevel)}
               aria-label="Progress to next level"
             >
-              <div className="h-full rounded-full bg-accent" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
+              <div className="h-full bg-signal" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
             </div>
           </header>
 
-          <section className="my-5 grid grid-cols-3 divide-x divide-line py-1">
+          <section className="grid grid-cols-3 divide-x divide-line border-y border-line py-3">
             {[
               { label: 'Workouts', value: String(doneSessions.length) },
               { label: 'Active time', value: activeTime },
-              { label: 'Total XP', value: levelInfo.totalXP >= 10000 ? `${(levelInfo.totalXP / 1000).toFixed(1)}k` : String(levelInfo.totalXP) },
+              { label: 'Streak', value: String(streak.current) },
             ].map((x) => (
               <div key={x.label} className="px-2 text-center">
                 <p className="num-lg truncate">{x.value}</p>
@@ -325,6 +338,20 @@ export const Profile: React.FC<ProfileProps> = ({
               </div>
             ))}
           </section>
+
+          <details className="group pb-3">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between">
+              <span className="font-bold">Training days</span>
+              <span className="flex items-center gap-1 text-sm font-semibold text-accent">History <ChevronRight size={16} className="group-open:rotate-90" /></span>
+            </summary>
+            <HistoryCalendar sessions={doneSessions} sickDays={settings.sickDays} />
+          </details>
+          <div className="-mt-2 mb-4">
+            <div className="flex gap-1" role="img" aria-label={days.filter(day => trained.has(day)).length + ' training days in the last 14 days'}>
+              {days.map(day => <span key={day} title={day} className={`h-5 flex-1 rounded-sm ${trained.has(day) ? 'bg-signal' : 'bg-elevated'}`} />)}
+            </div>
+            <div className="mt-1 flex justify-between text-xs text-muted"><span>Last 14 days</span><span>Today</span></div>
+          </div>
 
           <section className="divide-y divide-line border-y border-line [&>button]:px-0" aria-label="Profile menu">
             <MenuRow

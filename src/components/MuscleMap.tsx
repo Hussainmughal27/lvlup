@@ -47,7 +47,7 @@ function Figure({ muscles, back }: MapProps & { back: boolean }) {
   );
   return (
     <figure className="text-center text-xs text-muted">
-      <svg aria-hidden="true" viewBox="0 0 100 220" className="mx-auto h-40 fill-muted/35 stroke-bg" strokeWidth="1.1">
+      <svg aria-hidden="true" viewBox="0 0 100 220" className="mx-auto h-32 [@media(max-height:680px)]:h-24 fill-muted/35 stroke-bg" strokeWidth="1.1">
         <path d="M44 21Q46 29 39 31L34 34 50 46 66 34 61 31Q54 29 56 21Z" />
         <path d="M40 13Q38 2 50 2Q62 2 60 13Q62 12 60 17L59 18Q56 27 50 27Q44 27 41 18L40 17Q38 12 40 13Z" />
         {half}
@@ -60,7 +60,7 @@ function Figure({ muscles, back }: MapProps & { back: boolean }) {
 
 export function MuscleMap({ muscles }: MapProps) {
   return (
-    <section className="py-4">
+    <section className="py-3">
       <h2 className="heading">Muscles trained</h2>
       {muscles.size ? (
         <div className="mt-2 grid grid-cols-[1fr_1fr_1.65fr] items-center gap-2">
