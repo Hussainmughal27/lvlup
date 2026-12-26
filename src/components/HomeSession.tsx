@@ -98,10 +98,7 @@ export function HomeSession({ today, startDate, hasHistory, planKey, week, restS
             {help && <p className="py-3 text-sm text-muted">A set is one group of repetitions. Enter the weight if needed and how many repetitions you did, then tap the check mark. For timed exercises, enter seconds instead.</p>}
           </>
         ) : rest ? (
-          <>
-            <NextWorkout today={today} startDate={startDate} restSeconds={restSeconds} />
-            <p className="border-t border-line py-4 text-sm text-muted">Start a workout today if your plans change. Your schedule will stay the same.</p>
-          </>
+          <NextWorkout today={today} startDate={startDate} restSeconds={restSeconds} />
         ) : rows.length ? rows.map(({ id, name, detail }, index) => {
           const ex = getExerciseById(id);
           return (

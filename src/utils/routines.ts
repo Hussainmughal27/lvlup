@@ -16,15 +16,7 @@ export type TrainPhoto = 'push' | 'pull' | 'legs' | 'upper' | 'full' | 'conditio
 
 export const trainPhoto = (name: TrainPhoto): string => assetUrl(`images/routines/${name}.webp`);
 
-// The six free routines each have their own training photo
-const ROUTINE_PHOTO: Record<string, TrainPhoto> = {
-  ppl: 'push',
-  upper_lower: 'upper',
-  full_body: 'full',
-  five_day: 'pull',
-  bodyweight: 'conditioning',
-  glute: 'legs',
-};
+const photoRoutines = new Set(['ppl', 'upper_lower', 'full_body', 'five_day', 'bodyweight', 'glute']);
 
 /** Which photo fits a session name or key such as "push_a", "Pull B", "Legs", "Upper". */
 export function photoForSession(keyOrName: string): TrainPhoto {
@@ -38,8 +30,7 @@ export function photoForSession(keyOrName: string): TrainPhoto {
 
 /** A photo for a routine: its own training photo, else the first exercise in it that has one. */
 export function routineCover(routine: Routine): string | undefined {
-  const own = ROUTINE_PHOTO[routine.id];
-  if (own) return trainPhoto(own);
+  if (photoRoutines.has(routine.id)) return assetUrl(`media/routines/${routine.id}.webp`);
   for (const day of routine.days) {
     for (const e of day.exercises) {
       const frame = getExerciseById(e.exerciseId)?.media?.frames?.[0];
