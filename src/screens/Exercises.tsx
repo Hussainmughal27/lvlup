@@ -11,6 +11,7 @@ interface ExercisesProps {
     unavailable: string[];
     /** Inside the Explore tab: no page title or outer padding. */
     embedded?: boolean;
+    compact?: boolean;
 }
 
 interface Category {
@@ -33,7 +34,7 @@ const CATEGORIES: Category[] = [
 ];
 
 /** Explore > Exercises: muscle groups with illustrated covers, then the exercises inside one. */
-export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavailable, embedded = false }) => {
+export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavailable, compact = false, embedded = false }) => {
     const [query, setQuery] = useState('');
     const [catId, setCatId] = useState<string | null>(null);
     const [muscle, setMuscle] = useState<'all' | MuscleGroup>('all');
@@ -54,6 +55,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
             return (
                 ex.name.toLowerCase().includes(q) ||
                 ex.equipment.toLowerCase().includes(q) ||
+                t(`equipment.${ex.equipment}`).toLowerCase().includes(q) ||
                 ex.muscle.toLowerCase().includes(q)
             );
         });
@@ -63,7 +65,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
         setCatId(id);
         setMuscle('all');
     };
-    const showGrid = !cat && !q;
+    const showGrid = !compact && !cat && !q;
 
     return (
         <div className={embedded ? 'space-y-4' : 'space-y-4 px-4 pt-4 pb-28'}>
@@ -73,6 +75,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
                 <input
                     type="text"
+                    aria-label="Search exercises"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={cat ? `Search ${cat.label.toLowerCase()}` : t('exercises.searchPlaceholder')}
@@ -90,12 +93,20 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                 )}
             </div>
 
+            {compact && !cat && (
+                <div className="flex gap-2 overflow-x-auto">
+                    {CATEGORIES.map(c => (
+                        <button key={c.id} type="button" onClick={() => open(c.id)}
+                            className="min-h-11 shrink-0 rounded-lg bg-surface px-3 text-sm font-semibold">{c.label}</button>
+                    ))}
+                </div>
+            )}
             {cat && (
                 <div className="space-y-3">
                     <button
                         type="button"
                         onClick={() => open(null)}
-                        className="flex min-h-10 items-center gap-2 text-sm font-bold text-muted"
+                        className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
                     >
                         <ArrowLeft className="h-5 w-5" />
                         All muscles
@@ -112,7 +123,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                                     type="button"
                                     aria-pressed={muscle === m}
                                     onClick={() => setMuscle(m)}
-                                    className="soft-glass min-h-10 shrink-0 rounded-full border px-4 text-xs font-bold text-ink"
+                                    className="soft-glass min-h-11 shrink-0 rounded-full border px-4 text-xs font-bold text-ink"
                                 >
                                     {m === 'all' ? t('exercises.allFilter') : t(`muscles.${m}`)}
                                 </button>
@@ -158,7 +169,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                 <button
                     type="button"
                     onClick={() => setHideMissing((v) => !v)}
-                    className="soft-glass min-h-[40px] w-full rounded-xl border text-xs font-bold text-muted"
+                    className="soft-glass min-h-11 w-full rounded-xl border text-xs font-bold text-muted"
                 >
                     {hideMissing
                         ? `Hiding ${unavailable.length} not at my gym. Tap to show all`
