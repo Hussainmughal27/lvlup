@@ -34,7 +34,7 @@ const Card: React.FC<{ routine: Routine; locked: boolean; onOpen: () => void }> 
           className={`absolute inset-0 h-full w-full object-cover ${locked ? 'opacity-60' : 'opacity-80'}`}
         />
       )}
-      <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30" aria-hidden="true" />
+      <span className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/10" aria-hidden="true" />
       {locked && (
         <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white">
           <Lock className="h-4 w-4" strokeWidth={2.4} />
@@ -42,9 +42,9 @@ const Card: React.FC<{ routine: Routine; locked: boolean; onOpen: () => void }> 
         </span>
       )}
       <span className="absolute inset-x-0 bottom-0 block p-3.5 text-white">
-        <span className="block font-display text-xl leading-[1.05] font-extrabold tracking-wide uppercase">{routine.name}</span>
-        <span className="mt-1.5 block text-[11px] font-semibold text-white/75">
-          {routine.level} · {routine.daysPerWeek} days · {countExercises(routine)} ex
+        <span className="block font-display text-xl leading-[1.05] font-extrabold tracking-wide">{routine.name}</span>
+        <span className="mt-1.5 block text-xs font-semibold text-white/90">
+          {routine.level}<br />{routine.daysPerWeek} days · {countExercises(routine)} exercises
         </span>
       </span>
     </button>
@@ -76,7 +76,7 @@ export const RoutinesPage: React.FC<Props> = ({ settings, onStartRoutine, onUseA
             type="button"
             aria-pressed={filter === g}
             onClick={() => setFilter(g)}
-            className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-bold ${
+            className={`min-h-11 shrink-0 rounded-xl border px-4 text-sm font-bold ${
               filter === g ? 'border-accent bg-accent text-accent-ink' : 'soft-glass text-muted'
             }`}
           >

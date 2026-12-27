@@ -43,8 +43,8 @@ export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
             <h2 className="heading">Music</h2>
             <button className="grid size-11 place-items-center" aria-label="Close" onClick={() => setExpanded(false)}><X /></button>
           </div>
-          <div aria-hidden="true" className="ring-art mx-auto mt-1 size-36 rounded-xl" />
-          <p className="mt-3 truncate text-center text-lg font-bold">{song.name}</p>
+          <div aria-hidden="true" className="ring-art mx-auto mt-1 size-32 [@media(max-height:700px)]:size-16 rounded-xl" />
+          <p className="mt-3 line-clamp-2 text-center text-lg font-bold [overflow-wrap:anywhere]">{song.name}</p>
           <p className="text-center text-sm text-muted">{status} · Local file</p>
           <input type="range" aria-label="Playback position" className="mt-2 h-11 w-full accent-accent"
             max={player.duration || 1} value={player.time} disabled={!player.duration} step="any"
@@ -70,7 +70,7 @@ export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
               <button key={track.id} onClick={() => play(player.queue, track.id)} aria-current={track.id === song.id}
                 className="flex min-h-12 w-full items-center gap-3 text-left text-sm aria-current:text-accent">
                 <span className="grid w-5 place-items-center">{track.id === song.id ? <AudioLines size={16} /> : i + 1}</span>
-                <span className="truncate">{track.name}</span>
+                <span className="min-w-0 flex-1 truncate">{track.name}</span>
               </button>
             ))}
           </div>

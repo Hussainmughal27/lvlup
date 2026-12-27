@@ -110,7 +110,7 @@ export const Train: React.FC<TrainProps> = ({
 
   return (
     <div className="tab-page px-4">
-      <header className="flex min-h-14 items-center justify-between">
+      <header className="flex min-h-16 items-center justify-between">
         <h1 className="title">Workout</h1>
         <button aria-label="New routine" className="grid size-11 place-items-center" onClick={() => setCreating(true)}><Plus /></button>
       </header>
@@ -125,14 +125,15 @@ export const Train: React.FC<TrainProps> = ({
       {tab === 'Routines' && (
         <>
           <button type="button" onClick={startFeatured}
-            className="relative flex min-h-36 w-full flex-col justify-end overflow-hidden rounded-xl bg-black p-4 text-left text-white">
+            className="relative flex min-h-36 w-full flex-col justify-end overflow-hidden rounded-xl bg-black px-4 pt-11 pb-4 text-left text-white">
             {planToday && !activeSession && <span className="absolute top-3 right-3 z-10 flex items-center gap-1 text-sm font-semibold"><Play size={16} />Start workout</span>}
-            <img className="absolute inset-0 h-full w-full object-cover opacity-60" alt="" src={assetUrl('media/routines/full_body.webp')} />
+            <img className="absolute inset-0 h-full w-full object-cover opacity-75" alt="" src={assetUrl('media/routines/full_body.webp')} />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
             <span className="relative text-xs font-bold tracking-wider text-signal uppercase">
               {activeSession ? 'In progress' : planToday ? `Today · Week ${weekNumber}` : featured ? 'Saved routine' : 'Quick start'}
             </span>
             <span className="relative mt-1 font-display text-4xl leading-none font-bold [overflow-wrap:anywhere]">{title}</span>
-            <span className="relative mt-2 flex items-center gap-1 text-sm">
+            <span className="relative mt-2 flex items-center gap-1 text-sm [&>svg]:shrink-0">
               {progress ? `${progress.done} of ${progress.total} sets complete` : planToday ? (
                 <><Clock3 size={16} />{estimateSessionMinutes(todayKey, settings.restSeconds, weekNumber)} min · {planned.length} exercises · {planned.reduce((n, p) => n + p.sets, 0)} sets</>
               ) : featured ? routineInfo(featured) : doneToday ? 'Start another workout' : 'Find a workout for your equipment'}

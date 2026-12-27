@@ -52,7 +52,7 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
             setSelected(null);
           }}
           aria-label="Previous month"
-          className="flex h-10 w-10 items-center justify-center liquid-ctl"
+          className="flex h-11 w-11 items-center justify-center liquid-ctl"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -65,13 +65,13 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
             setSelected(null);
           }}
           aria-label="Next month"
-          className="flex h-10 w-10 items-center justify-center liquid-ctl disabled:opacity-30"
+          className="flex h-11 w-11 items-center justify-center liquid-ctl disabled:opacity-30"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center">
+      <div className="grid grid-cols-7 gap-x-0.5 text-center">
         {LETTERS.map((l, i) => (
           <span key={i} className="text-xs font-bold text-muted">
             {l}
@@ -92,14 +92,15 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
               key={key}
               type="button"
               onClick={() => setSelected(isSel ? null : key)}
+              aria-pressed={isSel}
               aria-label={`${key}${trained ? ', trained' : isSick ? ', sick day' : ''}`}
-              className={`mx-auto flex h-8 w-9 items-center justify-center rounded-lg text-xs font-bold ${
+              className={`mx-auto flex h-11 w-full items-center justify-center rounded-lg text-sm font-semibold ${
                 trained
                   ? 'bg-signal text-signal-ink'
                   : isSick
                     ? 'bg-[#2b7bbf] text-white'
                     : 'text-ink'
-              } ${isToday && !trained ? 'ring-2 ring-accent' : ''} ${isSel ? 'outline-2 outline-offset-1 outline-ink' : ''}`}
+              } ${isToday && !trained ? 'ring-1 ring-inset ring-accent' : ''} ${isSel ? 'outline-2 -outline-offset-2 outline-ink' : ''}`}
             >
               {d}
             </button>

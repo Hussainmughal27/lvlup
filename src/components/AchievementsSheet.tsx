@@ -131,9 +131,9 @@ export const AchievementsSheet: React.FC<AchievementsSheetProps> = ({ unlocked, 
                           <p className={`text-sm leading-tight font-black ${on ? '' : 'text-muted'}`}>
                             {a.title}
                           </p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-muted">{a.description}</p>
+                          <p className="mt-0.5 text-xs leading-snug text-muted">{a.description}</p>
                         </div>
-                        <span className="shrink-0 text-[10px] font-bold text-muted">
+                        <span className="shrink-0 text-xs font-bold text-muted">
                           {on ? shortDate(at) : 'Locked'}
                         </span>
                       </div>

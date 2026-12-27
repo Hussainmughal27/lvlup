@@ -103,7 +103,7 @@ export const Analytics: React.FC<AnalyticsProps> = ({ settings, sessions, onUpda
                   <span className="font-semibold">{m.label}</span>
                   <span className="text-muted tabular-nums">{m.pct}% · {m.sets} {m.sets === 1 ? 'set' : 'sets'}</span>
                 </div>
-                <div className="segments h-2.5" aria-hidden="true"><span style={{ width: `${m.pct}%` }} /></div>
+                <div className="progress-track" aria-hidden="true"><span style={{ transform: `scaleX(${m.pct / 100})` }} /></div>
               </li>
             ))}
           </ul>

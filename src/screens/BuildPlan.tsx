@@ -64,7 +64,7 @@ export const BuildPlan: React.FC<Props> = ({ settings, onStartRoutine, onUseAsPr
             >
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-bold">{goalLabel(g, settings.sex)}</span>
-                <span className="mt-0.5 block text-xs text-muted">{goalHint(g, settings.sex)}</span>
+                <span className="mt-0.5 block text-sm text-muted">{goalHint(g, settings.sex)}</span>
               </span>
               {goal === g && <Check className="h-5 w-5 shrink-0 text-accent" strokeWidth={2.6} />}
             </button>
@@ -96,7 +96,7 @@ export const BuildPlan: React.FC<Props> = ({ settings, onStartRoutine, onUseAsPr
         <button
           type="button"
           onClick={() => setCustom((v) => !v)}
-          className="min-h-10 text-sm font-semibold text-accent"
+          className="min-h-11 text-sm font-semibold text-accent"
         >
           {custom ? 'Just pick the number of days' : 'Choose the weekdays myself'}
         </button>

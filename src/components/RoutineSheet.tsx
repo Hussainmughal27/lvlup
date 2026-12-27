@@ -78,7 +78,7 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
               <button
                 type="button"
                 onClick={() => onSave(routine)}
-                className="min-h-10 flex-1 rounded-xl border border-accent px-3 text-xs font-extrabold text-accent"
+                className="min-h-11 flex-1 rounded-xl border border-accent px-3 text-xs font-extrabold text-accent"
               >
                 Save to My routines
               </button>
@@ -87,7 +87,7 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
               <button
                 type="button"
                 onClick={() => onEdit(routine)}
-                className="min-h-10 flex-1 rounded-xl border border-line bg-bg px-3 text-xs font-extrabold"
+                className="min-h-11 flex-1 rounded-xl border border-line bg-bg px-3 text-xs font-extrabold"
               >
                 Edit
               </button>
@@ -96,7 +96,7 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
               <button
                 type="button"
                 onClick={() => onDelete(routine)}
-                className="min-h-10 flex-1 rounded-xl border border-line bg-bg px-3 text-xs font-extrabold text-danger"
+                className="min-h-11 flex-1 rounded-xl border border-line bg-bg px-3 text-xs font-extrabold text-danger"
               >
                 Delete
               </button>
@@ -115,8 +115,8 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="truncate text-base font-black">{day.name}</h3>
-                    <p className="text-[11px] font-semibold text-muted">
-                      {day.exercises.length} exercises · {sets} sets · about {minutes} min
+                    <p className="text-xs font-semibold text-muted">
+                      {day.exercises.length} {day.exercises.length === 1 ? 'exercise' : 'exercises'} · {sets} {sets === 1 ? 'set' : 'sets'} · about {minutes} min
                     </p>
                   </div>
                   <button
@@ -130,11 +130,11 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
                   </button>
                 </div>
                 {missing > 0 && (
-                  <p className="text-[11px] font-semibold text-muted">
+                  <p className="text-xs font-semibold text-muted">
                     {missing} {missing === 1 ? 'exercise is' : 'exercises are'} not at your gym and will be left out.
                   </p>
                 )}
-                <div className="space-y-1.5">
+                <div className="divide-y divide-line border-y border-line">
                   {day.exercises.map((e) => {
                     const meta = getExerciseById(e.exerciseId);
                     const off = unavailable.includes(e.exerciseId);
@@ -142,18 +142,18 @@ export const RoutineSheet: React.FC<RoutineSheetProps> = ({
                     return (
                       <div
                         key={e.exerciseId}
-                        className={`flex items-center gap-3 rounded-2xl border border-line bg-bg p-2 ${
+                        className={`flex items-center gap-3 py-2 ${
                           off ? 'opacity-45' : ''
                         }`}
                       >
-                        <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-elevated">
+                        <span className="size-14 shrink-0 overflow-hidden rounded-xl bg-elevated">
                           <ExerciseThumbnail src={pic} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-bold">{meta?.name ?? e.exerciseId}</p>
-                          <p className="text-[11px] text-muted capitalize">{meta?.muscle}</p>
+                          <p className="text-sm font-semibold [overflow-wrap:anywhere]">{meta?.name ?? e.exerciseId}</p>
+                          <p className="text-xs text-muted capitalize">{meta?.muscle}</p>
                         </div>
-                        <span className="shrink-0 rounded-lg bg-surface px-2.5 py-1 font-mono text-[11px] font-bold">
+                        <span className="shrink-0 text-sm font-medium tabular-nums">
                           {e.sets} × {e.reps}
                         </span>
                       </div>

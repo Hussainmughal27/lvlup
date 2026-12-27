@@ -192,7 +192,7 @@ export const Home: React.FC<HomeProps> = ({
           <div className="flex min-h-14 items-center gap-2 border-y border-line">
             <HeartPulse className="h-5 w-5 shrink-0 text-muted" />
             <p className="min-w-0 flex-1 text-sm font-semibold">Were you sick yesterday?</p>
-            <button type="button" onClick={markYesterdaySick} className="min-h-11 min-w-11 px-2 text-sm font-bold text-accent">
+            <button type="button" onClick={markYesterdaySick} className="min-h-11 min-w-11 px-2 text-sm font-semibold text-accent">
               Yes
             </button>
             <button type="button" onClick={dismissSickPrompt} className="min-h-11 min-w-11 px-2 text-sm font-bold text-muted">
@@ -214,7 +214,7 @@ export const Home: React.FC<HomeProps> = ({
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
-          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+          <div className="-mx-4 flex gap-3 snap-x scroll-px-4 overflow-x-auto px-4 pb-1">
             {ROUTINES.filter((r) => routineIsFree(r.id)).map((r) => {
               const cover = routineCover(r);
               return (
@@ -223,7 +223,7 @@ export const Home: React.FC<HomeProps> = ({
                   type="button"
                   onClick={() => navigate('/routines')}
                   style={{ backgroundColor: '#090909' }}
-                  className="glass-photo relative h-36 w-[132px] shrink-0 overflow-hidden rounded-2xl text-left active:scale-[0.98]"
+                  className="glass-photo relative h-36 w-[132px] shrink-0 snap-start overflow-hidden rounded-2xl text-left active:scale-[0.98]"
                 >
                   {cover && <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/25" />

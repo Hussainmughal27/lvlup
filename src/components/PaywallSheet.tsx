@@ -8,7 +8,7 @@ import { PRO_PERKS } from '../utils/pro';
 /** Small "PRO" tag shown next to locked things. */
 export const ProBadge: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span
-    className={`inline-flex items-center gap-1 rounded-md bg-accent px-1.5 py-0.5 text-[10px] leading-none font-extrabold tracking-wider text-accent-ink ${className}`}
+    className={`inline-flex items-center gap-1 rounded-md bg-accent px-1.5 py-0.5 text-xs leading-none font-extrabold tracking-wider text-accent-ink ${className}`}
   >
     <Lock className="h-2.5 w-2.5" strokeWidth={3} />
     PRO

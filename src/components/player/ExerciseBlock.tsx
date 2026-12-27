@@ -98,7 +98,7 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
         </button>
         <button type="button" onClick={onOpenDetail} className="min-w-0 flex-1 text-left">
           <span className="block font-display text-2xl leading-none [overflow-wrap:anywhere] font-bold">{name}</span>
-          <span className="mt-0.5 block truncate text-xs text-muted">
+          <span className="mt-1 block text-[13px] text-muted">
             {doneCount}/{log.sets.length} sets · Rest {restText(restSeconds)}
           </span>
         </button>
@@ -121,7 +121,7 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
           value={log.note ?? ''}
           placeholder={lastNote ? t('player.lastNote', { note: lastNote }) : t('player.notePlaceholder')}
           onChange={(e) => onNote(e.target.value)}
-          className="mx-3 mt-2 min-h-10 w-[calc(100%-1.5rem)] rounded-lg border border-line bg-bg px-3 text-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
+          className="mx-3 mt-2 min-h-11 w-[calc(100%-1.5rem)] rounded-lg border border-line bg-bg px-3 text-base placeholder:text-muted focus:border-accent focus:outline-none"
         />
       )}
 
@@ -155,7 +155,7 @@ export const ExerciseBlock: React.FC<ExerciseBlockProps> = ({
                   {typeNote || i + 1}
                   <ChevronDown size={12} aria-hidden />
                   {pr && (
-                    <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-400 text-black" aria-label="Personal record">
+                    <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-signal text-signal-ink" aria-label="Personal record">
                       <Trophy className="h-2.5 w-2.5" strokeWidth={3} />
                     </span>
                   )}
