@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { getSoundOn, messageClip, getPlayingKey, playClips, stopClip } from '../utils/audio';
+import { getSoundOn, messageClip, getPlayingKey, playClips, fadeClip } from '../utils/audio';
 
 interface SpokenTextProps {
   text: string;
@@ -23,7 +23,7 @@ export const SpokenText: React.FC<SpokenTextProps> = ({
     const key = `auto|${src}`;
     playClips(key, [src]);
     return () => {
-      if (getPlayingKey() === key) stopClip();
+      if (getPlayingKey() === key) fadeClip();
     };
   }, [text, autoPlay, force]);
 

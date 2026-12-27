@@ -382,7 +382,7 @@ export function App() {
             key={activePlayerSession.id}
             initialSession={activePlayerSession}
             restSeconds={settings.restSeconds}
-            tone={settings.tone}
+            tone={settings.coach ? settings.tone : 'off'}
             displayName={settings.displayName}
             weightUnit={settings.weightUnit}
             unavailableExercises={settings.unavailableExercises}
@@ -406,7 +406,7 @@ export function App() {
         summarySession && (
           <FinishSummary
             session={summarySession}
-            tone={settings.tone}
+            tone={settings.coach ? settings.tone : 'off'}
             displayName={settings.displayName}
             weightUnit={settings.weightUnit}
             award={summaryAward}

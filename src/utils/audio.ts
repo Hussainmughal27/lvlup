@@ -127,8 +127,33 @@ export function warmClip(src: string): void {
   void blobUrl(src).catch(() => {});
 }
 
+let fadeTimer: ReturnType<typeof setInterval> | undefined;
+function endFade(): void {
+  clearInterval(fadeTimer);
+  fadeTimer = undefined;
+  if (el) el.volume = 1;
+}
+
+/** Lets the current line die away over a moment instead of cutting it off, then runs `then`. */
+export function fadeClip(then?: () => void): void {
+  token += 1; // no further clips from the old line
+  const mine = token;
+  const finish = () => {
+    stopClip();
+    then?.();
+  };
+  clearInterval(fadeTimer);
+  if (!el || el.paused) return finish();
+  let steps = 8;
+  fadeTimer = setInterval(() => {
+    if (mine !== token || !el || --steps <= 0) return finish();
+    el.volume = Math.max(0, el.volume - 0.125);
+  }, 45);
+}
+
 export function stopClip(): void {
   token += 1;
+  endFade();
   if (el) {
     el.onended = null;
     el.onerror = null;

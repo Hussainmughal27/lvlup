@@ -112,7 +112,8 @@ export function normalizeSettings(raw?: Partial<UserSettings>): UserSettings {
     heightCm: numberOrNull(raw?.heightCm),
     weightKg: numberOrNull(raw?.weightKg),
     goal: GOALS.includes(raw?.goal as Goal) ? (raw?.goal as Goal) : 'muscle_gain',
-    tone: TONES.includes(raw?.tone as Tone) ? (raw?.tone as Tone) : 'clean',
+    tone: TONES.includes(raw?.tone as Tone) && raw?.tone !== 'off' ? (raw?.tone as Tone) : 'clean',
+    coach: raw?.coach === true,
     weightUnit: WEIGHT_UNITS.includes(raw?.weightUnit as WeightUnit)
       ? (raw?.weightUnit as WeightUnit)
       : 'kg',
