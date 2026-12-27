@@ -53,14 +53,14 @@ export const BuildPlan: React.FC<Props> = ({ settings, onStartRoutine, onUseAsPr
 
       <section className="space-y-2.5">
         <h2 className="section-label">Goal</h2>
-        <div className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border">
+        <div className="divide-y divide-line border-y border-line">
           {GOALS.map((g) => (
             <button
               key={g}
               type="button"
               aria-pressed={goal === g}
               onClick={() => setGoal(g)}
-              className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left active:bg-elevated"
+              className="flex min-h-15 w-full items-center gap-3 py-2.5 text-left active:bg-elevated"
             >
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-bold">{goalLabel(g, settings.sex)}</span>
@@ -85,7 +85,7 @@ export const BuildPlan: React.FC<Props> = ({ settings, onStartRoutine, onUseAsPr
                 aria-pressed={days === d}
                 onClick={() => setDays(d)}
                 className={`min-h-12 rounded-xl border font-mono text-base font-bold ${
-                  days === d ? 'border-accent bg-accent text-accent-ink' : 'soft-glass text-ink'
+                  days === d ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink'
                 }`}
               >
                 {d}
@@ -103,7 +103,7 @@ export const BuildPlan: React.FC<Props> = ({ settings, onStartRoutine, onUseAsPr
       </section>
 
       {targets && (
-        <section className="soft-glass grid grid-cols-2 divide-x divide-line rounded-2xl border py-4 text-center">
+        <section className="grid grid-cols-2 divide-x divide-line border-y border-line py-3 text-center">
           <div>
             <p className="num-lg">{targets.kcal}</p>
             <p className="caption mt-1">kcal a day</p>

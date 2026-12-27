@@ -172,13 +172,20 @@ export const Profile: React.FC<ProfileProps> = ({
   const [achOpen, setAchOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
+  // Personal details is its own screen; remember which page its back arrow returns to.
+  const [detailsFrom, setDetailsFrom] = useState<ProfileView | null>(null);
   const [view, setViewState] = useState<ProfileView>(lastProfileView);
-  React.useLayoutEffect(() => { window.scrollTo(0, 0); }, [view]);
+  React.useLayoutEffect(() => { window.scrollTo(0, 0); }, [view, detailsFrom, appearanceOpen, legalOpen]);
   const setView = (v: ProfileView) => {
     lastProfileView = v;
     setViewState(v);
     setAppearanceOpen(false);
     setLegalOpen(false);
+    setDetailsFrom(null);
+  };
+  const openDetails = (from: ProfileView) => {
+    setView('settings');
+    setDetailsFrom(from);
   };
   const doneSessions = useMemo(() => sessions.filter((x) => x.status === 'completed'), [sessions]);
   const streak = useMemo(() => computeStreak({
@@ -288,8 +295,125 @@ export const Profile: React.FC<ProfileProps> = ({
     }
   };
 
+  const chip = (on: boolean) =>
+    `min-h-11 rounded-full border px-2 text-[13px] font-bold ${on ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink active:bg-elevated'}`;
+
+  const personalDetails = (
+    <div className="anim-page divide-y divide-line border-y border-line">
+      <section className="space-y-3 py-4">
+        <label className="block">
+          <span className="section-label">{t('profile.name')}</span>
+          <input
+            type="text"
+            value={name}
+            maxLength={30}
+            autoComplete="given-name"
+            onChange={(e) => setName(e.target.value)}
+            onBlur={commitName}
+            className={fieldClass}
+          />
+        </label>
+        <div className="grid grid-cols-3 gap-2.5">
+          <label className="block">
+            <span className="caption">{t('profile.age')}</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+              onBlur={() => commitNumber(age, LIMITS.age, 'ageYears', settings.ageYears, setAge)}
+              className={fieldClass}
+            />
+          </label>
+          <label className="block">
+            <span className="caption">{t('profile.height')}</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={height}
+              onChange={(e) => setHeight(e.target.value)}
+              onBlur={() => commitNumber(height, LIMITS.height, 'heightCm', settings.heightCm, setHeight)}
+              className={fieldClass}
+            />
+          </label>
+          <label className="block">
+            <span className="caption">{t('profile.weight')}</span>
+            <input
+              type="text"
+              inputMode="decimal"
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+              onBlur={() => commitNumber(weight, LIMITS.weight, 'weightKg', settings.weightKg, setWeight)}
+              className={fieldClass}
+            />
+          </label>
+        </div>
+      </section>
+      <section className="py-4">
+        <h2 className="section-label">{t('profile.goal')}</h2>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {GOALS.map((g) => (
+            <button
+              key={g}
+              type="button"
+              aria-pressed={settings.goal === g}
+              onClick={() => onUpdateProfile({ goal: g })}
+              className={`${chip(settings.goal === g)} ${g === 'general' ? 'col-span-2' : ''}`}
+            >
+              {goalLabel(g, settings.sex)}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="py-4">
+        <h2 className="section-label">I am</h2>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {(['female', 'male', 'other'] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={settings.sex === v} onClick={() => onUpdateProfile({ sex: v })} className={chip(settings.sex === v)}>
+              {v === 'female' ? 'Woman' : v === 'male' ? 'Man' : 'Other'}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="py-4">
+        <h2 className="section-label">Experience</h2>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {(['beginner', 'intermediate', 'advanced'] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={settings.experience === v} onClick={() => onUpdateProfile({ experience: v })} className={`${chip(settings.experience === v)} capitalize`}>
+              {v}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="py-4">
+        <h2 className="section-label">Training and rest days</h2>
+        <div className="mt-2">
+          <WeekdayPicker selected={pickDays} onChange={changeTrainDays} />
+        </div>
+        {neededDays !== null && pickDays.length !== neededDays && (
+          <p className="mt-2 text-xs font-semibold text-accent">
+            Your program has {neededDays} workouts. Pick exactly {neededDays} days ({pickDays.length} picked).
+          </p>
+        )}
+        <p className="mt-2 text-xs leading-snug text-muted">
+          Tap a day to switch it between training and rest. To change how many workouts you have, open Workout, Build your plan.
+        </p>
+      </section>
+    </div>
+  );
+
+  const subHeader = (title: string, back: () => void) => (
+    <header className="flex min-h-16 items-center gap-2">
+      <button type="button" aria-label="Back" onClick={back} className="-ml-3 flex h-11 w-11 items-center justify-center">
+        <ArrowLeft size={22} />
+      </button>
+      <h1 className="title">{title}</h1>
+    </header>
+  );
+  const settingsHome = view === 'settings' && !appearanceOpen && !legalOpen && detailsFrom === null;
+
   return (
-    <div className={(view === 'overview' || (!appearanceOpen && !legalOpen)) ? 'tab-page px-4' : 'space-y-5 px-4 pt-6 tab-page'}>
+    <div className="tab-page px-4">
       {view === 'overview' && (
         <div className="anim-page">
           <h1 className="title flex min-h-16 items-center">{t('profile.title')}</h1>
@@ -306,7 +430,7 @@ export const Profile: React.FC<ProfileProps> = ({
                 <h2 className="truncate font-display text-3xl font-bold">{settings.displayName.trim() || t('profile.title')}</h2>
                 <p className="mt-1 text-sm font-semibold text-accent">Level {levelInfo.level} · {levelInfo.title}</p>
               </div>
-              <button type="button" aria-label="Edit profile" className="grid size-11 shrink-0 place-items-center" onClick={() => setView('settings')}>
+              <button type="button" aria-label="Edit profile" className="grid size-11 shrink-0 place-items-center" onClick={() => openDetails('overview')}>
                 <SquarePen size={20} />
               </button>
             </div>
@@ -391,50 +515,30 @@ export const Profile: React.FC<ProfileProps> = ({
         </div>
       )}
 
-      {view === 'settings' && !appearanceOpen && !legalOpen && (
-        <header className="flex min-h-16 items-center gap-2">
-          <button
-            type="button"
-            aria-label="Back to Profile"
-            onClick={() => setView('overview')}
-            className="-ml-3 flex h-11 w-11 items-center justify-center"
-          >
-            <ArrowLeft size={22} />
-          </button>
-          <h1 className="title">Settings</h1>
-        </header>
+      {settingsHome && subHeader('Settings', () => setView('overview'))}
+
+      {view === 'settings' && detailsFrom !== null && (
+        <>
+          {subHeader('Personal details', () => setView(detailsFrom))}
+          {personalDetails}
+        </>
       )}
 
       {view === 'settings' && appearanceOpen && (
-        <div className="anim-page space-y-4">
-          <button
-            type="button"
-            onClick={() => setView('overview')}
-            className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
-          >
-            <ArrowLeft className="h-5 w-5" />
-            Profile
-          </button>
+        <div className="anim-page">
+          {subHeader('Appearance', () => setView('overview'))}
           <ThemeCard isPro={settings.isPro} />
         </div>
       )}
 
       {view === 'settings' && legalOpen && (
         <div className="anim-page space-y-4">
-          <button
-            type="button"
-            onClick={() => setView('overview')}
-            className="flex min-h-11 items-center gap-2 text-sm font-bold text-muted"
-          >
-            <ArrowLeft className="h-5 w-5" />
-            Profile
-          </button>
-          <h2 className="text-xl font-black">Privacy, terms and health</h2>
+          {subHeader('Privacy and terms', () => setView('overview'))}
           <LegalPage />
         </div>
       )}
 
-      {view === 'settings' && !appearanceOpen && !legalOpen && (
+      {settingsHome && (
         <div className="anim-page divide-y divide-line border-y border-line [&>button]:px-0">
           <MenuRow
             Icon={Palette}
@@ -611,131 +715,7 @@ export const Profile: React.FC<ProfileProps> = ({
               </Button>
             </section>
           </SettingsGroup>
-          <SettingsGroup Icon={UserRound} label="Personal details">
-            <section className="py-4 space-y-4">
-              <label className="block">
-                <span className="text-sm font-bold">{t('profile.name')}</span>
-                <input
-                  type="text"
-                  value={name}
-                  maxLength={30}
-                  autoComplete="given-name"
-                  onChange={(e) => setName(e.target.value)}
-                  onBlur={commitName}
-                  className={fieldClass}
-                />
-              </label>
-              <div className="grid grid-cols-3 gap-2.5">
-                <label className="block">
-                  <span className="text-xs font-bold">{t('profile.age')}</span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={age}
-                    onChange={(e) => setAge(e.target.value)}
-                    onBlur={() =>
-                      commitNumber(age, LIMITS.age, 'ageYears', settings.ageYears, setAge)
-                    }
-                    className={fieldClass}
-                  />
-                </label>
-                <label className="block">
-                  <span className="text-xs font-bold">{t('profile.height')}</span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={height}
-                    onChange={(e) => setHeight(e.target.value)}
-                    onBlur={() =>
-                      commitNumber(height, LIMITS.height, 'heightCm', settings.heightCm, setHeight)
-                    }
-                    className={fieldClass}
-                  />
-                </label>
-                <label className="block">
-                  <span className="text-xs font-bold">{t('profile.weight')}</span>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                    onBlur={() =>
-                      commitNumber(weight, LIMITS.weight, 'weightKg', settings.weightKg, setWeight)
-                    }
-                    className={fieldClass}
-                  />
-                </label>
-              </div>
-              <div>
-                <span className="text-sm font-bold">{t('profile.goal')}</span>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  {GOALS.map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => onUpdateProfile({ goal: g })}
-                      className={`min-h-11 rounded-xl border px-2 text-xs font-semibold ${g === 'general' ? 'col-span-2' : ''} ${settings.goal === g
-                        ? 'border-accent bg-accent text-accent-ink'
-                        : 'border-line bg-bg text-ink active:bg-elevated'
-                        }`}
-                    >
-                      {goalLabel(g, settings.sex)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <span className="text-sm font-bold">I am</span>
-                <div className="mt-2 grid grid-cols-3 gap-2">
-                  {(['female', 'male', 'other'] as const).map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={() => onUpdateProfile({ sex: v })}
-                      className={`min-h-11 rounded-xl border px-2 text-xs font-semibold ${settings.sex === v
-                        ? 'border-accent bg-accent text-accent-ink'
-                        : 'border-line bg-bg text-ink active:bg-elevated'
-                        }`}
-                    >
-                      {v === 'female' ? 'Woman' : v === 'male' ? 'Man' : 'Other'}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <span className="text-sm font-bold">Experience</span>
-                <div className="mt-2 grid grid-cols-3 gap-2">
-                  {(['beginner', 'intermediate', 'advanced'] as const).map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={() => onUpdateProfile({ experience: v })}
-                      className={`min-h-11 rounded-xl border px-2 text-xs font-semibold capitalize ${settings.experience === v
-                        ? 'border-accent bg-accent text-accent-ink'
-                        : 'border-line bg-bg text-ink active:bg-elevated'
-                        }`}
-                    >
-                      {v}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <span className="text-sm font-bold">Training and rest days</span>
-                <div className="mt-2">
-                  <WeekdayPicker selected={pickDays} onChange={changeTrainDays} />
-                </div>
-                {neededDays !== null && pickDays.length !== neededDays && (
-                  <p className="mt-2 text-xs font-semibold text-accent">
-                    Your program has {neededDays} workouts. Pick exactly {neededDays} days ({pickDays.length} picked).
-                  </p>
-                )}
-                <p className="mt-2 text-xs leading-snug text-muted">
-                  Tap a day to switch it between training and rest. To change how many workouts you have, open Workout, Build your plan.
-                </p>
-              </div>
-            </section>
-          </SettingsGroup>
+          <MenuRow Icon={UserRound} label="Personal details" onClick={() => openDetails('settings')} />
           <SettingsGroup Icon={Database} label="Data and backup">
             <ClipStorageCard />
 

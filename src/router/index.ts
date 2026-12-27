@@ -15,6 +15,7 @@ export type RoutePath =
   | '/music'
   | '/profile'
   | '/nutrition'
+  | '/food'
   | '/workout'
   | '/summary'
   | '/welcome';
@@ -31,6 +32,7 @@ export const KNOWN_PATHS: RoutePath[] = [
   '/music',
   '/profile',
   '/nutrition',
+  '/food',
   '/workout',
   '/summary',
   '/welcome',

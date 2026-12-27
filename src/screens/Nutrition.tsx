@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Bell, Plus, ScanLine, Search, X } from 'lucide-react';
-import { Card, SectionTitle } from '../components/ui/Card';
+import { FoodThumb } from '../components/FoodThumb';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Portal } from '../components/ui/Portal';
+import { SectionTitle } from '../components/ui/Card';
 import { generateId, getLocalDateISO } from '../storage';
 import { navigate } from '../router';
 import { Meal, UserSettings } from '../types/fitness';
-import { FadeScroll } from '../components/FadeScroll';
 import { EditMealSheet } from '../components/EditMealSheet';
 import { FoodSheet } from '../components/FoodSheet';
 import { MealRemindersSheet } from '../components/MealRemindersSheet';
@@ -22,13 +24,15 @@ import {
 } from '../utils/nutrition';
 
 interface NutritionProps {
+  /** 'log' is the day's summary and meals; 'add' is the food list. */
+  page: 'log' | 'add';
   settings: UserSettings;
   onUpdateSettings: (patch: Partial<UserSettings>) => void;
 }
 
-// Two rows of logged foods show, with a hint of the third. The food list shows about five and a half rows.
-const MEALS_HEIGHT = 222;
-const FOODS_HEIGHT = 244; // three rows of two foods and a hint of the fourth
+// The picked day is carried to the add-food page and back.
+let carriedOffset = 0;
+let openedFromLog = false;
 
 /** Eases a number from where it was to its new value, so rings and bars fill instead of jumping. */
 function useEased(target: number): number {
@@ -40,7 +44,7 @@ function useEased(target: number): number {
   return shown;
 }
 
-const RING = { size: 168, stroke: 14 };
+const RING = { size: 128, stroke: 11 };
 
 /** The calorie ring. The arc fills smoothly whenever food is added. */
 const CalorieRing: React.FC<{ eaten: number; goal: number }> = ({ eaten, goal }) => {
@@ -67,8 +71,8 @@ const CalorieRing: React.FC<{ eaten: number; goal: number }> = ({ eaten, goal })
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-[40px] leading-none font-extrabold tabular-nums">{eaten}</span>
-        <span className="mt-1 font-mono text-xs font-semibold text-muted">/ {goal} kcal</span>
+        <span className="font-display text-[34px] leading-none font-extrabold tabular-nums">{eaten}</span>
+        <span className="mt-1 font-mono text-[11px] font-semibold text-muted">/ {goal} kcal</span>
       </div>
     </div>
   );
@@ -150,8 +154,8 @@ const WeekBars: React.FC<{
 };
 
 /** Daily calories and protein: a target from the person's body and goal, and a simple food log. */
-export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings }) => {
-  const [offset, setOffset] = useState(0); // 0 = today, -1 = yesterday ...
+export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSettings }) => {
+  const [offset, setOffset] = useState(carriedOffset); // 0 = today, -1 = yesterday ...
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<FoodGroup | 'all'>('all');
   const [scan, setScan] = useState(false);
@@ -169,7 +173,20 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
   const meals = settings.mealLog[dateKey] ?? [];
   const totals = dayTotals(meals);
   const targets = dailyTargets(settings);
-  const addRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (page === 'log') carriedOffset = 0;
+    window.scrollTo(0, 0);
+  }, [page]);
+  const openAdd = () => {
+    carriedOffset = offset;
+    openedFromLog = true;
+    navigate('/food');
+  };
+  const closeAdd = () => {
+    carriedOffset = offset;
+    if (openedFromLog) window.history.back();
+    else navigate('/nutrition', { replace: true });
+  };
   const week = useMemo(
     () =>
       Array.from({ length: 7 }, (_, i) => {
@@ -216,10 +233,14 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
   };
 
   const logEntry = (entry: MealEntry) => {
+    const before = meals;
     setMeals(addMealEntry(meals, entry, generateId(), Date.now()));
     setSheet(null);
     navigator.vibrate?.(12);
-    showToast(`Added ${entry.name}`);
+    showToast(`Added ${entry.name}`, () => {
+      setMeals(before);
+      setToast(null);
+    });
   };
 
   const removeMeal = (meal: Meal) => {
@@ -238,201 +259,92 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
         ? 'Yesterday'
         : date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
-  const inputClass =
-    'min-h-12 w-full rounded-2xl border border-line bg-bg px-4 text-base outline-none focus:border-accent';
-
-  return (
-    <div className="space-y-4 px-4 pt-5 pb-[calc(2.5rem+var(--music-height,0px)+env(safe-area-inset-bottom))]">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          aria-label="Back"
-          className="flex h-11 w-11 items-center justify-center liquid-ctl"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
-        <h1 className="title flex-1">Nutrition</h1>
-        <button
-          type="button"
-          onClick={() => setReminders(true)}
-          aria-label="Meal reminders"
-          className="flex h-11 w-11 items-center justify-center liquid-ctl"
-        >
-          <Bell className="h-5 w-5" />
-        </button>
-      </header>
-
-      {/* Today / Yesterday */}
-      <div className="soft-glass grid grid-cols-2 gap-1 rounded-full border p-1" role="tablist" aria-label="Day">
-        {([[0, 'Today'], [-1, 'Yesterday']] as const).map(([o, text]) => (
-          <button
-            key={o}
-            type="button"
-            role="tab"
-            aria-selected={offset === o}
-            onClick={() => setOffset(o)}
-            className={`min-h-10 rounded-full text-sm font-bold transition-colors duration-200 ${
-              offset === o ? 'bg-accent text-accent-ink' : 'text-muted'
-            }`}
-          >
-            {text}
-          </button>
-        ))}
-      </div>
-
-      <Card className="space-y-5">
-        {targets ? (
-          <>
-            <div className="flex items-center gap-5">
-              <CalorieRing eaten={totals.kcal} goal={targets.kcal} />
-              <div className="min-w-0 flex-1 space-y-4">
-                <Macro label="Protein" value={totals.proteinG} goal={targets.proteinG} color="var(--macro-protein)" />
-                <Macro label="Carbs" value={totals.carbsG} goal={targets.carbsG} color="var(--macro-carbs)" />
-                <Macro label="Fat" value={totals.fatG} goal={targets.fatG} color="var(--macro-fat)" />
-              </div>
+  const overlays = (
+    <>
+      {sheet && (
+        <Portal>
+          <FoodSheet
+            key={sheet.food?.name ?? sheet.name ?? 'custom'}
+            food={sheet.food}
+            initialName={sheet.name}
+            onClose={() => setSheet(null)}
+            onAdd={logEntry}
+          />
+        </Portal>
+      )}
+      {toast && !sheet && (
+        <Portal>
+          <div className="anim-fade pointer-events-none fixed inset-x-0 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--music-height,0px))] z-[60] flex justify-center px-4">
+            <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl border border-line bg-elevated px-4 py-3 text-sm font-bold text-ink shadow-lg">
+              <span className="truncate">{toast.text}</span>
+              {toast.undo && (
+                <button type="button" onClick={toast.undo} className="shrink-0 font-black text-accent">
+                  Undo
+                </button>
+              )}
             </div>
-            <p className={`text-center text-sm font-bold ${totals.kcal > targets.kcal ? 'text-danger' : 'text-muted'}`}>
-              {totals.kcal > targets.kcal
-                ? `${totals.kcal - targets.kcal} kcal over your goal`
-                : `${targets.kcal - totals.kcal} kcal left`}
-            </p>
-          </>
-        ) : (
-          <div className="space-y-2">
-            <p className="num-display text-4xl font-black">{totals.kcal}</p>
-            <p className="text-xs font-semibold text-muted">kcal eaten</p>
-            <p className="text-sm text-muted">Add your age, height and weight in Profile to get a daily target.</p>
           </div>
-        )}
-      </Card>
+        </Portal>
+      )}
+    </>
+  );
 
-      <Card className="space-y-3">
-        <SectionTitle>Last 7 days</SectionTitle>
-        <WeekBars days={week} goal={targets?.kcal ?? 0} selected={offset} onPick={setOffset} />
-      </Card>
+  const pagePadding = 'px-4 pt-4 pb-[calc(5rem+var(--music-height,0px)+env(safe-area-inset-bottom))]';
 
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="heading">{offset === 0 ? "Today's meals" : offset === -1 ? "Yesterday's meals" : `${label} meals`}</h2>
-          <button
-            type="button"
-            onClick={() => addRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="flex min-h-9 items-center gap-1 text-sm font-bold text-accent"
-          >
-            Add
-            <Plus className="h-4 w-4" />
+  if (page === 'add') {
+    const sections =
+      group === 'all' && q === ''
+        ? FOOD_GROUPS.map((g) => ({ title: g.label, foods: matches.filter((f) => f.group === g.id) }))
+        : [{ title: '', foods: matches }];
+    return (
+      <div className={`space-y-3 ${pagePadding}`}>
+        <header className="flex min-h-11 items-center gap-1">
+          <button type="button" onClick={closeAdd} aria-label="Back" className="-ml-2 flex h-11 w-11 items-center justify-center active:opacity-60">
+            <ArrowLeft className="h-5 w-5" />
           </button>
-        </div>
-        <button
-          type="button"
-          onClick={() => setScan(true)}
-          className="soft-glass flex min-h-12 w-full items-center justify-center gap-2 rounded-full border text-sm font-extrabold"
-        >
-          <ScanLine className="h-5 w-5" />
-          Scan food
-          <span className="rounded-md bg-accent px-2 py-0.5 text-[10px] font-black text-accent-ink">PRO · SOON</span>
-        </button>
-
-        {meals.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-line px-4 py-5 text-center text-sm text-muted">
-            Nothing logged yet.
-          </p>
-        ) : (
-          <FadeScroll maxHeight={MEALS_HEIGHT} resetKey={dateKey}>
-            <div className="grid grid-cols-2 gap-2.5 py-1">
-              {meals.map((m) => {
-                const servings = m.servings ?? 1;
-                return (
-                  <div key={m.id} className="flex flex-col rounded-2xl border border-line bg-surface p-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setEditId(m.id)}
-                      aria-label={`Edit ${m.name}`}
-                      className="flex items-start gap-2 text-left active:opacity-70"
-                    >
-                      <span
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-bg text-lg"
-                        aria-hidden
-                      >
-                        {emojiFor(m.name)}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 block text-[13px] leading-tight font-bold">{m.name}</span>
-                        <span className="mt-0.5 block font-mono text-[11px] text-muted">
-                          {servings !== 1 ? `×${quantityLabel(servings)} · ` : ''}
-                          {m.kcal} kcal
-                        </span>
-                      </span>
-                    </button>
-                    <div className="mt-2 grid grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => removeMeal(m)}
-                        className="flex h-8 items-center justify-center gap-1 rounded-lg border border-line text-[11px] font-bold text-muted active:bg-elevated"
-                      >
-                        <X className="h-3 w-3" />
-                        Remove
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMeals(addOneMore(meals, m.id));
-                          navigator.vibrate?.(10);
-                        }}
-                        className="flex h-8 items-center justify-center gap-1 rounded-lg border border-accent text-[11px] font-bold text-accent active:opacity-70"
-                      >
-                        <Plus className="h-3 w-3" />
-                        Add
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </FadeScroll>
-        )}
-      </section>
-
-      <div ref={addRef} className="scroll-mt-4" />
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <SectionTitle>Add food</SectionTitle>
-          <button
-            type="button"
-            onClick={() => setSheet({ food: null })}
-            className="flex h-9 items-center gap-1.5 rounded-full border border-accent px-3.5 text-xs font-extrabold text-accent active:opacity-70"
-          >
-            <Plus className="h-3.5 w-3.5" />
+          <div className="min-w-0 flex-1">
+            <h1 className="title truncate">Add food</h1>
+            <p className="caption">
+              {label} · {totals.kcal}
+              {targets ? ` of ${targets.kcal}` : ''} kcal
+            </p>
+          </div>
+          <button type="button" onClick={() => setSheet({ food: null })} className="flex min-h-11 items-center gap-1 text-sm font-bold text-accent">
+            <Plus className="h-4 w-4" />
             My own
           </button>
+        </header>
+
+        <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-bg px-4 py-2">
+          <label className="relative block">
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search roti, biryani, burger"
+              aria-label="Search food"
+              className="min-h-12 w-full rounded-2xl border border-line bg-surface pr-4 pl-10 text-base outline-none focus:border-accent"
+            />
+          </label>
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+            {[{ id: 'all' as const, label: 'All' }, ...FOOD_GROUPS].map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setGroup(g.id)}
+                aria-pressed={group === g.id}
+                className={`min-h-10 shrink-0 rounded-full px-4 text-[13px] font-bold transition-colors ${
+                  group === g.id ? 'bg-accent text-accent-ink' : 'border border-line text-muted'
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <label className="relative block">
-          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search roti, biryani, burger"
-            className={`${inputClass} pl-10`}
-          />
-        </label>
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-          {[{ id: 'all' as const, label: 'All' }, ...FOOD_GROUPS].map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              onClick={() => setGroup(g.id)}
-              aria-pressed={group === g.id}
-              className={`h-9 shrink-0 rounded-full px-3.5 text-xs font-bold transition-colors ${
-                group === g.id ? 'bg-accent text-accent-ink' : 'soft-glass border text-muted'
-              }`}
-            >
-              {g.label}
-            </button>
-          ))}
-        </div>
+
         {matches.length === 0 ? (
-          <div className="space-y-2 py-2 text-center">
+          <div className="space-y-2 py-8 text-center">
             <p className="text-sm text-muted">Not in the list.</p>
             <button
               type="button"
@@ -443,31 +355,153 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
             </button>
           </div>
         ) : (
-          <FadeScroll maxHeight={FOODS_HEIGHT} resetKey={`${group}|${q}`}>
-            <ul className="grid grid-cols-2 gap-2 py-1">
-              {matches.map((f) => (
-                <li key={f.name}>
-                  <button
-                    type="button"
-                    onClick={() => setSheet({ food: f })}
-                    className="flex h-[58px] w-full items-center gap-2 rounded-xl border border-line bg-bg px-2 text-left active:bg-elevated"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center text-xl" aria-hidden>
-                      {f.emoji}
-                    </span>
+          sections.map((sec) => (
+            <section key={sec.title || 'results'}>
+              {sec.title && <h2 className="section-label pt-2 pb-1">{sec.title}</h2>}
+              <ul className="divide-y divide-line">
+                {sec.foods.map((f) => (
+                  <li key={f.name}>
+                    <button
+                      type="button"
+                      onClick={() => setSheet({ food: f })}
+                      aria-label={`Add ${f.name}`}
+                      className="flex w-full items-center gap-3 py-2.5 text-left active:opacity-70"
+                    >
+                      <FoodThumb name={f.name} emoji={f.emoji} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[15px] font-bold">{f.name}</span>
+                        <span className="mt-0.5 block truncate text-xs text-muted">
+                          {f.serving} · {f.kcal} kcal · {f.proteinG} g protein
+                        </span>
+                      </span>
+                      <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-accent">
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        )}
+        {overlays}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`space-y-5 ${pagePadding}`}>
+      <PageHeader
+        title="Nutrition"
+        back="/"
+        right={
+          <button type="button" onClick={() => setReminders(true)} aria-label="Meal reminders" className="flex h-11 w-11 items-center justify-center active:opacity-60">
+            <Bell className="h-5 w-5" />
+          </button>
+        }
+      />
+
+      {/* Today / Yesterday */}
+      <div className="grid grid-cols-2 border-b border-line" role="tablist" aria-label="Day">
+        {([[0, 'Today'], [-1, 'Yesterday']] as const).map(([o, text]) => (
+          <button
+            key={o}
+            type="button"
+            role="tab"
+            aria-selected={offset === o}
+            onClick={() => setOffset(o)}
+            className={`-mb-px min-h-11 border-b-2 text-sm font-bold ${offset === o ? 'border-accent text-ink' : 'border-transparent text-muted'}`}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+
+      {targets ? (
+        <section className="space-y-3">
+          <div className="flex items-center gap-5">
+            <CalorieRing eaten={totals.kcal} goal={targets.kcal} />
+            <div className="min-w-0 flex-1 space-y-3.5">
+              <Macro label="Protein" value={totals.proteinG} goal={targets.proteinG} color="var(--macro-protein)" />
+              <Macro label="Carbs" value={totals.carbsG} goal={targets.carbsG} color="var(--macro-carbs)" />
+              <Macro label="Fat" value={totals.fatG} goal={targets.fatG} color="var(--macro-fat)" />
+            </div>
+          </div>
+          <p className={`text-center text-sm font-bold ${totals.kcal > targets.kcal ? 'text-danger' : 'text-muted'}`}>
+            {totals.kcal > targets.kcal
+              ? `${totals.kcal - targets.kcal} kcal over your goal`
+              : `${targets.kcal - totals.kcal} kcal left`}
+          </p>
+        </section>
+      ) : (
+        <section className="space-y-1">
+          <p className="num-display text-4xl font-black">{totals.kcal}</p>
+          <p className="caption">kcal eaten</p>
+          <p className="text-sm text-muted">Add your age, height and weight in Profile to get a daily target.</p>
+        </section>
+      )}
+
+      <button
+        type="button"
+        onClick={openAdd}
+        className="flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-accent-ink active:scale-[0.98]"
+      >
+        <Plus className="h-5 w-5" strokeWidth={2.6} />
+        Add food
+      </button>
+
+      <section>
+        <h2 className="heading pb-1">{offset === 0 ? "Today's meals" : offset === -1 ? "Yesterday's meals" : `${label} meals`}</h2>
+        {meals.length === 0 ? (
+          <p className="border-y border-line py-6 text-center text-sm text-muted">Nothing logged yet.</p>
+        ) : (
+          <ul className="divide-y divide-line border-y border-line">
+            {meals.map((m) => {
+              const servings = m.servings ?? 1;
+              return (
+                <li key={m.id} className="flex items-center gap-1 py-2.5">
+                  <button type="button" onClick={() => setEditId(m.id)} aria-label={`Edit ${m.name}`} className="flex min-w-0 flex-1 items-center gap-3 text-left active:opacity-70">
+                    <FoodThumb name={m.name} emoji={emojiFor(m.name)} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] leading-tight font-bold">{f.name}</span>
-                      <span className="block truncate font-mono text-[10.5px] text-muted">
-                        {f.serving} · {f.kcal}
+                      <span className="block truncate text-[15px] font-bold">{m.name}</span>
+                      <span className="mt-0.5 block text-xs text-muted">
+                        {servings !== 1 ? `×${quantityLabel(servings)} · ` : ''}
+                        {m.kcal} kcal
                       </span>
                     </span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMeals(addOneMore(meals, m.id));
+                      navigator.vibrate?.(10);
+                    }}
+                    aria-label={`One more ${m.name}`}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center text-accent active:opacity-60"
+                  >
+                    <Plus className="h-5 w-5" />
+                  </button>
+                  <button type="button" onClick={() => removeMeal(m)} aria-label={`Remove ${m.name}`} className="flex h-11 w-11 shrink-0 items-center justify-center text-muted active:text-danger">
+                    <X className="h-[18px] w-[18px]" />
+                  </button>
                 </li>
-              ))}
-            </ul>
-          </FadeScroll>
+              );
+            })}
+          </ul>
         )}
-      </Card>
+        <button type="button" onClick={() => setScan(true)} className="flex min-h-12 w-full items-center justify-center gap-2 text-sm font-bold text-muted">
+          <ScanLine className="h-5 w-5" />
+          Scan food
+          <span className="rounded-md bg-accent px-2 py-0.5 text-[10px] font-black text-accent-ink">PRO · SOON</span>
+        </button>
+      </section>
+
+      {week.some((d) => d.kcal > 0) && (
+        <section className="space-y-3">
+          <SectionTitle>Last 7 days</SectionTitle>
+          <WeekBars days={week} goal={targets?.kcal ?? 0} selected={offset} onPick={setOffset} />
+        </section>
+      )}
 
       {scan && <ScanSoonSheet onClose={() => setScan(false)} />}
 
@@ -496,28 +530,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ settings, onUpdateSettings
         />
       )}
 
-      {sheet && (
-        <FoodSheet
-          key={sheet.food?.name ?? sheet.name ?? 'custom'}
-          food={sheet.food}
-          initialName={sheet.name}
-          onClose={() => setSheet(null)}
-          onAdd={logEntry}
-        />
-      )}
-
-      {toast && (
-        <div className="anim-fade pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[60] flex justify-center px-4">
-          <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl border border-line bg-elevated px-4 py-3 text-sm font-bold shadow-lg">
-            <span className="truncate">{toast.text}</span>
-            {toast.undo && (
-              <button type="button" onClick={toast.undo} className="shrink-0 font-black text-accent">
-                Undo
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      {overlays}
     </div>
   );
 };
