@@ -41,7 +41,7 @@ export const DayCard: React.FC<DayCardProps> = ({
                         {isRest ? t('sessions.rest') : sessionLabel(sessionKey)}
                     </span>
                     {isToday && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent">{t('nav.today')}</span>
+                        <span className="text-xs font-bold uppercase tracking-wider text-accent">{t('nav.today')}</span>
                     )}
                 </span>
                 {!isRest && <span className="block text-xs text-muted">{t('today.exerciseCount', { count: exerciseCount })}</span>}

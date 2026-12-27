@@ -23,7 +23,7 @@ const RANGES = [
 
 const W = 320;
 const H = 150;
-const PAD = { l: 34, r: 10, t: 12, b: 20 };
+const PAD = { l: 46, r: 14, t: 14, b: 24 };
 
 const shortDate = (iso: string) => {
   const [, m, d] = iso.split('-');
@@ -48,8 +48,10 @@ const WeightChart: React.FC<{ entries: BodyEntry[]; goalKg: number | null; unit:
   const span = max - min;
   min -= span * 0.1;
   max += span * 0.1;
-  const x = (i: number) =>
-    PAD.l + (entries.length === 1 ? (W - PAD.l - PAD.r) / 2 : (i / (entries.length - 1)) * (W - PAD.l - PAD.r));
+  // Keep a week without a reading visible as a week, not one equal step.
+  const dates = entries.map(entry => Date.parse(entry.date));
+  const duration = dates[dates.length - 1] - dates[0];
+  const x = (i: number) => PAD.l + (duration ? (dates[i] - dates[0]) / duration : 0.5) * (W - PAD.l - PAD.r);
   const y = (v: number) => PAD.t + (1 - (v - min) / (max - min)) * (H - PAD.t - PAD.b);
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
   const area = `M${x(0).toFixed(1)},${H - PAD.b} L${pts.join(' L')} L${x(vals.length - 1).toFixed(1)},${H - PAD.b} Z`;
@@ -61,7 +63,7 @@ const WeightChart: React.FC<{ entries: BodyEntry[]; goalKg: number | null; unit:
       {ticks.map((v) => (
         <g key={v}>
           <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth="1" />
-          <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted font-mono" fontSize="9">
+          <text x={PAD.l - 6} y={y(v) + 3} textAnchor="end" className="fill-muted font-mono" fontSize="12">
             {Math.round(v * 10) / 10}
           </text>
         </g>
@@ -78,12 +80,12 @@ const WeightChart: React.FC<{ entries: BodyEntry[]; goalKg: number | null; unit:
             strokeDasharray="4 4"
             opacity="0.8"
           />
-          <text x={W - PAD.r} y={y(goal) - 4} textAnchor="end" className="fill-accent font-bold" fontSize="9">
+          <text x={W - PAD.r} y={y(goal) - 4} textAnchor="end" className="fill-accent font-bold" fontSize="12">
             Goal
           </text>
         </g>
       )}
-      {vals.length > 1 && <path d={area} className="fill-accent" opacity="0.14" />}
+      {vals.length > 1 && <path d={area} className="fill-accent" opacity="0.07" />}
       {vals.length > 1 && (
         <polyline
           points={pts.join(' ')}
@@ -95,12 +97,12 @@ const WeightChart: React.FC<{ entries: BodyEntry[]; goalKg: number | null; unit:
         />
       )}
       <circle cx={x(last)} cy={y(vals[last])} r="4.5" className="fill-accent" />
-      <text x={PAD.l} y={H - 5} className="fill-muted" fontSize="9">
+      <text x={x(0)} textAnchor={last ? 'start' : 'middle'} y={H - 5} className="fill-muted" fontSize="12">
         {shortDate(entries[0].date)}
       </text>
-      <text x={W - PAD.r} y={H - 5} textAnchor="end" className="fill-muted" fontSize="9">
+      {last > 0 && <text x={W - PAD.r} y={H - 5} textAnchor="end" className="fill-muted" fontSize="12">
         {shortDate(entries[last].date)}
-      </text>
+      </text>}
     </svg>
   );
 };
@@ -196,7 +198,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate, onClose 
         </div>
       </div>
 
-      {shown.length > 0 ? (
+      {log.length > 0 ? (
         <>
           <div className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-bg p-1" role="tablist">
             {RANGES.map((r) => (
@@ -206,7 +208,7 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate, onClose 
                 role="tab"
                 aria-selected={range === r.id}
                 onClick={() => setRange(r.id)}
-                className={`min-h-9 rounded-lg text-[11px] font-extrabold ${
+                className={`min-h-11 rounded-lg text-sm font-semibold ${
                   range === r.id ? 'bg-elevated text-ink' : 'text-muted'
                 }`}
               >
@@ -214,19 +216,21 @@ export const BodyCard: React.FC<BodyCardProps> = ({ settings, onUpdate, onClose 
               </button>
             ))}
           </div>
-          <WeightChart entries={shown} goalKg={goalKg} unit={unit} />
+          {shown.length ? <WeightChart entries={shown} goalKg={goalKg} unit={unit} /> : (
+            <p className="py-2 text-center text-sm text-muted">No entries in this period. Pick a longer range.</p>
+          )}
         </>
       ) : (
         <p className="py-2 text-center text-sm text-muted">
-          {log.length === 0
-            ? 'Log your weight once a week to see your trend here.'
-            : 'No entries in this period. Pick a longer range.'}
+          Your weight trend will appear here after you log a measurement.
         </p>
       )}
 
       {bmiValue !== null && (
         <p className="text-xs leading-snug text-muted">
-          BMI is {bmiLabel(bmiValue)}. A rough guide only.
+          {settings.ageYears !== null && settings.ageYears < 18
+            ? 'For teens, BMI needs to be interpreted by age and sex.'
+            : `BMI is ${bmiLabel(bmiValue)}. It doesn’t distinguish muscle from fat.`}
           {goalKg !== null && currentKg
             ? ` ${Math.abs(Math.round(toDisplayWeight(currentKg - goalKg, unit) * 10) / 10)} ${unit} ${currentKg > goalKg ? 'to lose' : currentKg < goalKg ? 'to gain' : 'away'} to reach your goal.`
             : ''}

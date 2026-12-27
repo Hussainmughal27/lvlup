@@ -27,7 +27,7 @@ interface RoutineBuilderProps {
 const defaultReps = (ex: Exercise) =>
   getExerciseLoadType(ex) === 'time' ? '30-45s' : '8-12';
 
-/** Pick your own exercises, set sets and reps, then save it or start it right away. */
+/** Pick your own exercises, adjust sets and reps, then save it or start it right away. */
 export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
   initial,
   unavailable,
@@ -81,7 +81,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
           <div className="flex shrink-0 items-start justify-between gap-3 px-5">
             <div>
               <h2 className="text-xl font-extrabold">{title ?? (initial ? 'Edit routine' : 'Build your workout')}</h2>
-              <p className="mt-1 text-xs text-muted">Choose exercises, set sets and reps.</p>
+              <p className="mt-1 text-xs text-muted">Choose exercises, then adjust sets and reps.</p>
             </div>
             <button
               type="button"
@@ -119,14 +119,14 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                       <ExerciseThumbnail src={pic} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-bold">{meta?.name ?? it.exerciseId}</p>
-                      <p className="text-[11px] text-muted capitalize">{meta?.muscle}</p>
+                      <p className="text-sm font-bold">{meta?.name ?? it.exerciseId}</p>
+                      <p className="text-xs text-muted capitalize">{meta?.muscle}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => remove(i)}
                       aria-label="Remove exercise"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-muted active:bg-elevated"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted active:bg-elevated"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -157,7 +157,7 @@ export const RoutineBuilder: React.FC<RoutineBuilderProps> = ({
                         value={it.reps}
                         onChange={(e) => update(i, { reps: e.target.value })}
                         maxLength={10}
-                        className="min-h-10 w-full bg-transparent font-mono text-sm font-bold outline-none"
+                        className="min-h-11 w-full bg-transparent tabular-nums text-base font-bold outline-none"
                       />
                     </label>
                   </div>

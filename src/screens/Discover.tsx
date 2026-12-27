@@ -18,9 +18,9 @@ const Article: React.FC<{ guide: Guide; onBack: () => void }> = ({ guide, onBack
   }, [guide.id]);
   return (
     <article className="anim-page tab-page">
-      <div className="relative h-56 overflow-hidden">
+      <div className="relative h-48 overflow-hidden bg-black">
         <img src={trainPhoto(guide.photo)} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-black/40 to-black/30" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/30 to-transparent" />
         <button
           type="button"
           onClick={onBack}
@@ -30,7 +30,7 @@ const Article: React.FC<{ guide: Guide; onBack: () => void }> = ({ guide, onBack
           <ChevronLeft className="h-6 w-6" />
         </button>
       </div>
-      <div className="-mt-14 space-y-5 px-4">
+      <div className="mt-5 space-y-5 px-4">
         <header className="relative">
           <p className="section-label">
             {guide.category} · {guide.minutes} min
@@ -43,13 +43,13 @@ const Article: React.FC<{ guide: Guide; onBack: () => void }> = ({ guide, onBack
               {b.h}
             </h2>
           ) : 'p' in b ? (
-            <p key={i} className="text-[15px] leading-relaxed text-ink/90">
+            <p key={i} className="text-base leading-relaxed text-ink">
               {b.p}
             </p>
           ) : (
             <ul key={i} className="space-y-2.5">
               {b.ul.map((li) => (
-                <li key={li} className="flex gap-3 text-[15px] leading-relaxed text-ink/90">
+                <li key={li} className="flex gap-3 text-base leading-relaxed text-ink">
                   <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   <span>{li}</span>
                 </li>
@@ -124,7 +124,7 @@ export const Discover: React.FC = () => {
       {filter === 'all' ? (
         <>
           <button type="button" onClick={() => setOpen(featured)} className="block w-full text-left active:opacity-80">
-            <img src={trainPhoto(featured.photo)} alt="" className="aspect-[16/10] w-full rounded-3xl object-cover" style={{ objectPosition: '50% 30%' }} />
+            <img src={trainPhoto(featured.photo)} alt="" className="aspect-[16/9] w-full rounded-3xl object-cover" style={{ objectPosition: '50% 30%' }} />
             <span className="section-label mt-3 block">Today's read · {featured.minutes} min</span>
             <span className="title mt-1 block">{featured.title}</span>
             <span className="mt-1 block text-sm leading-relaxed text-muted">{featured.summary}</span>
@@ -134,7 +134,7 @@ export const Discover: React.FC = () => {
             <section key={c} className="space-y-2.5 border-t border-line pt-4">
               <div className="flex items-center justify-between">
                 <h2 className="heading">{c}</h2>
-                <button type="button" onClick={() => choose(c)} aria-label={`See all ${c}`} className="flex min-h-9 items-center gap-0.5 text-sm font-bold text-accent">
+                <button type="button" onClick={() => choose(c)} aria-label={`See all ${c}`} className="flex min-h-11 items-center gap-0.5 text-sm font-bold text-accent">
                   See all
                   <ChevronRight className="h-4 w-4" />
                 </button>

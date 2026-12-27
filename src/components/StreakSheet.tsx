@@ -130,7 +130,7 @@ export const StreakSheet: React.FC<StreakSheetProps> = ({
         <div className="mt-5 grid grid-cols-7 gap-1">
           {week.map((d) => (
             <div key={d.key} className="flex flex-col items-center gap-1.5">
-              <span className={`text-[10px] font-bold ${d.state === 'today' ? 'text-accent' : 'text-muted'}`}>
+              <span className={`text-xs font-bold ${d.state === 'today' ? 'text-accent' : 'text-muted'}`}>
                 {d.label}
               </span>
               <DayBadge state={d.state} />

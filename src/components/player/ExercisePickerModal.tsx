@@ -116,13 +116,13 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onPick(ex)}
-                  className="flex w-full items-center gap-3 py-3 text-left active:bg-elevated"
+                  className="flex w-full items-center gap-3 py-2 text-left active:bg-elevated"
                 >
-                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-elevated">
+                  <span className="size-14 shrink-0 overflow-hidden rounded-lg bg-elevated">
                     <ExerciseThumbnail src={ex.media?.frames?.[0]} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink">{ex.name}</p>
+                    <p className="text-sm font-semibold [overflow-wrap:anywhere] text-ink">{ex.name}</p>
                     <p className="mt-0.5 text-xs text-muted">
                       {t(`muscles.${ex.muscle}`)} · {t(`equipment.${ex.equipment}`)}
                     </p>

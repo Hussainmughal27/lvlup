@@ -13,7 +13,7 @@ export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
     return (
       <Card compact>
         <p className="text-sm font-bold">How to earn XP</p>
-        <p className="mt-1 text-xs leading-snug text-muted">
+        <p className="mt-1 text-sm leading-snug text-muted">
           Complete a set in at least 3 exercises to earn XP. Warm-ups don’t count.
         </p>
       </Card>
@@ -75,15 +75,15 @@ export const XPEarnedCard: React.FC<XPEarnedCardProps> = ({ award }) => {
         )}
       </ul>
 
-      <div className="h-2 w-full overflow-hidden rounded-full bg-bg">
-        <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+      <div className="progress-track">
+        <span style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
 
       {award.newAchievements.length > 0 && (
         <div className="space-y-2">
           <SectionTitle>Achievement unlocked</SectionTitle>
           {award.newAchievements.map((a) => (
-            <div key={a.id} className="flex items-center gap-3 rounded-2xl bg-bg p-3">
+            <div key={a.id} className="flex items-center gap-3 border-t border-line pt-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink">
                 <AchievementIcon name={a.icon} />
               </span>

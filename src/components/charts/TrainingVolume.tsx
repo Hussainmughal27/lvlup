@@ -47,9 +47,17 @@ export function TrainingVolume({ sessions, range, unit, onOpen }: {
   }), { kg: 0, sets: 0, workouts: 0 });
   const current = index === null ? total : groups[index];
   const peak = Math.max(1, ...groups.map(g => g[metric]));
-  const active = index ?? groups.reduce((last, g, i) => g.workouts ? i : last, -1);
+  const active = index ?? groups.reduce((last, g, i) => g[metric] > 0 ? i : last, -1);
   const format = (kg: number) => Number.parseFloat(formatVolume(kg, unit)).toLocaleString();
-  const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: range === 'all' ? 'numeric' : undefined });
+  const peakIndex = groups.findIndex(group => group[metric] === peak);
+  const peakValue = metric === 'kg' ? Number.parseFloat(formatVolume(peak, unit)) : peak;
+  const peakLabel = peakValue.toLocaleString('en', peakValue >= 10000
+    ? { notation: 'compact', maximumSignificantDigits: 2 }
+    : { maximumFractionDigits: peakValue >= 1000 ? 0 : 1 });
+  const showYear = range === 'all' || range === 'year' || groups[0].start.slice(0, 4) !== String(today.getFullYear());
+  const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: showYear ? 'numeric' : undefined,
+  });
   const from = groups[index ?? 0].start;
   const end = new Date(today);
   if (index !== null && groups[index + 1]) {
@@ -58,19 +66,19 @@ export function TrainingVolume({ sessions, range, unit, onOpen }: {
   }
   return (
     <section className="border-b border-line pb-3" aria-label="Training chart">
-      <div className="flex items-center justify-between text-xs font-semibold text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-semibold text-muted">
         <h2 className="uppercase tracking-wide">{metric === 'kg' ? 'Volume lifted' : 'Sets completed'}</h2>
         {date(from)}{isoOf(end) !== from && ` – ${date(isoOf(end))}`}
       </div>
-      <div className="flex items-center justify-between gap-2 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 py-2">
         <span className="min-w-0" aria-live="polite">
-          <span className="font-display text-5xl leading-none font-bold">{metric === 'kg' ? format(current.kg) : current.sets} <small className="text-xl">{metric === 'kg' ? unit : current.sets === 1 ? 'set' : 'sets'}</small></span>
+          <span className="font-display text-[44px] leading-none font-bold">{metric === 'kg' ? format(current.kg) : current.sets} <small className="text-xl">{metric === 'kg' ? unit : current.sets === 1 ? 'set' : 'sets'}</small></span>
           <span className="block text-sm text-muted">{current.workouts} workout{current.workouts !== 1 && 's'}</span>
         </span>
         <span className="flex shrink-0 rounded-lg bg-surface p-0.5" role="group" aria-label="Chart shows">
           {(['kg', 'sets'] as const).map(m => (
             <button key={m} type="button" aria-pressed={metric === m} onClick={() => setMetric(m)}
-              className="min-h-10 rounded-md px-3 text-xs font-semibold text-muted aria-pressed:bg-bg aria-pressed:text-ink">
+              className="min-h-11 rounded-md px-3 text-sm font-semibold text-muted aria-pressed:bg-bg aria-pressed:text-ink">
               {m === 'kg' ? 'Volume' : 'Sets'}
             </button>
           ))}
@@ -79,14 +87,21 @@ export function TrainingVolume({ sessions, range, unit, onOpen }: {
       <div ref={chart} className="flex overflow-x-auto">
         {groups.map((g, i) => (
           <button key={g.start} type="button" aria-pressed={index === i}
-            aria-label={`From ${date(g.start)}, ${format(g.kg)} ${unit} lifted, ${g.workouts} workouts`}
+            aria-label={`From ${date(g.start)}, ${metric === 'kg' ? `${format(g.kg)} ${unit} lifted` : `${g.sets} ${g.sets === 1 ? 'set' : 'sets'}`}, ${g.workouts} ${g.workouts === 1 ? 'workout' : 'workouts'}`}
             onClick={() => select(index === i ? null : i)}
-            className="min-w-11 flex-1 text-xs font-medium text-muted">
-            <span className="flex h-28 items-end justify-center border-b border-line">
-              {g[metric] > 0 && <span className={`chart-bar w-5 rounded-t-sm ${active === i ? 'text-signal' : 'text-muted/60'}`}
-                style={{ height: `${Math.max(2, g[metric] / peak * 100)}%` }} />}
+            className={`flex-1 rounded-t-lg text-xs font-medium text-muted aria-pressed:bg-surface ${range === 'year' ? 'min-w-16' : 'min-w-11'}`}>
+            <span className="relative flex h-28 items-end justify-center border-b border-line">
+              <span aria-hidden className="absolute inset-x-0 top-5 border-t border-line/70" />
+              <span aria-hidden className="absolute inset-x-0 top-[66px] border-t border-line/70" />
+              {i === peakIndex && (
+                <span aria-hidden className="absolute inset-x-0 top-0 truncate text-xs font-semibold text-ink">
+                  {peakLabel}
+                </span>
+              )}
+              {g[metric] > 0 && <span className={`chart-bar relative w-5 rounded-t-sm ${active === i ? 'text-signal' : 'text-muted/60'}`}
+                style={{ height: `${Math.max(2, g[metric] / peak * 91)}px` }} />}
             </span>
-            <span className={`block pt-2 ${active === i ? 'text-accent' : ''}`}>{g.label}</span>
+            <span className={`block whitespace-nowrap py-2 ${active === i ? 'text-accent' : ''}`}>{g.label}</span>
           </button>
         ))}
       </div>

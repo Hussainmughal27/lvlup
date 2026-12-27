@@ -38,21 +38,21 @@ export const RadarChart: React.FC<{ data: { label: string; pct: number }[] }> = 
         </g>
       )}
       {data.map((d, i) => {
-        const [x, y] = pt(i, R + 22);
+        const [x, y] = pt(i, R + 25);
         return (
           <text
             key={d.label}
             x={x}
-            y={y}
+            y={d.pct > 0 ? y - 7 : y}
             textAnchor="middle"
             dominantBaseline="middle"
-            fontSize="15"
+            fontSize="14"
             fontWeight="600"
-            fill="var(--color-muted)"
+            fill={d.pct ? 'var(--color-ink)' : 'var(--color-muted)'}
             style={{ fontFamily: 'var(--font-body)' }}
           >
             {d.label}
-            {has && d.pct > 0 ? ` ${d.pct}%` : ''}
+            {d.pct > 0 && <tspan x={x} dy="16" fill="var(--color-accent)">{d.pct}%</tspan>}
           </text>
         );
       })}

@@ -69,7 +69,7 @@ const MySongs: React.FC = () => {
       {now && (
         <section className="border-b border-line pb-3">
           <p className="section-label">{player.playing ? 'Now playing' : 'Paused'}</p>
-          <p className="mt-1 truncate text-lg font-extrabold">{now.name}</p>
+          <p className="mt-1 line-clamp-2 text-lg font-bold [overflow-wrap:anywhere]">{now.name}</p>
           {player.error && <p className="mt-1 text-xs font-semibold text-danger">This file could not be played.</p>}
           <input
             type="range"
@@ -78,7 +78,7 @@ const MySongs: React.FC = () => {
             max={Math.max(1, Math.floor(player.duration))}
             value={Math.min(Math.floor(player.time), Math.floor(player.duration) || 0)}
             onChange={(e) => seek(Number(e.target.value))}
-            className="mt-3 h-1.5 w-full accent-[var(--color-accent)]"
+            className="mt-1 h-11 w-full accent-[var(--color-accent)]"
           />
           <div className="mt-1 flex justify-between font-mono text-xs text-muted">
             <span>{fmt(player.time)}</span>
@@ -108,12 +108,12 @@ const MySongs: React.FC = () => {
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-elevated text-accent">
             <Music2 className="h-7 w-7" />
           </span>
-          <h2 className="heading mt-4">Your own workout music</h2>
-          <p className="mt-1.5 max-w-[260px] text-sm text-muted">Add songs from your phone. They stay on this device and play while you train.</p>
+          <h2 className="heading mt-4">Your music</h2>
+          <p className="mt-1.5 max-w-[260px] text-sm text-muted">Choose audio files from your phone. They stay on this device and play while you train.</p>
           <button
             type="button"
             onClick={choose}
-            className="mt-5 flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-bold text-accent-ink active:scale-[0.97]"
+            className="mt-5 flex min-h-12 items-center gap-2 rounded-xl bg-signal px-6 text-[15px] font-bold text-accent-ink active:scale-[0.97]"
           >
             <Plus className="h-5 w-5" strokeWidth={2.6} /> Add songs
           </button>
@@ -125,7 +125,7 @@ const MySongs: React.FC = () => {
             <button
               type="button"
               onClick={choose}
-              className="flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-bold text-accent active:bg-elevated"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-bold text-accent active:bg-elevated"
             >
               <Plus className="h-4 w-4" strokeWidth={2.6} /> Add
             </button>

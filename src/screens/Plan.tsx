@@ -80,7 +80,7 @@ export const Plan: React.FC<PlanProps> = ({
     <div className={embedded ? 'space-y-4' : 'space-y-4 px-4 pt-6 pb-28'}>
       {!embedded && (
         <div>
-          <h1 className="text-2xl font-black">{t('plan.title')}</h1>
+          <h1 className="title">{t('plan.title')}</h1>
           <p className="text-xs font-medium text-muted">{t('plan.subtitle')}</p>
         </div>
       )}
@@ -108,7 +108,7 @@ export const Plan: React.FC<PlanProps> = ({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setBlockId(b.id)}
-                className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold ${
+                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl px-4 text-[13px] font-bold ${
                   selected ? 'bg-accent text-accent-ink' : 'border border-line text-muted'
                 }`}
               >
@@ -184,7 +184,7 @@ export const Plan: React.FC<PlanProps> = ({
                       <button
                         type="button"
                         onClick={() => setEditing(true)}
-                        className="btn-glass min-h-10 w-full rounded-xl text-xs font-bold"
+                        className="btn-glass min-h-11 w-full rounded-xl text-xs font-bold"
                       >
                         Edit this workout
                       </button>

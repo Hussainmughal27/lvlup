@@ -82,7 +82,7 @@ export const MyGymSheet: React.FC<MyGymSheetProps> = ({
               className="flex min-h-16 flex-col items-center justify-center rounded-2xl border border-line bg-bg px-2 text-center active:bg-elevated"
             >
               <span className="text-xs font-extrabold">{p.label}</span>
-              <span className="mt-0.5 text-[10px] leading-tight text-muted">{p.hint}</span>
+              <span className="mt-0.5 text-xs leading-tight text-muted">{p.hint}</span>
             </button>
           ))}
         </div>

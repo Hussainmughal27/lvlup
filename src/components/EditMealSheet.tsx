@@ -1,7 +1,7 @@
+import { FoodThumb } from './FoodThumb';
 import React, { useState } from 'react';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { Meal } from '../types/fitness';
-import { emojiFor } from '../data/foods';
 import { mealPortion, quantityLabel } from '../utils/nutrition';
 
 interface EditMealSheetProps {
@@ -39,18 +39,20 @@ export const EditMealSheet: React.FC<EditMealSheetProps> = ({ meal, onSave, onRe
 
   return (
     <div
-      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs"
+      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/60"
       onClick={onClose}
     >
       <div
+        role="dialog" aria-label="Edit meal"
         className="anim-sheet max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[20px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         onClick={(ev) => ev.stopPropagation()}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="truncate text-xl font-extrabold">
-              {emojiFor(e.name)} {e.name}
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line" />
+        <div className="flex items-center gap-3">
+          <FoodThumb name={e.name} custom={e.key.startsWith('own:')} />
+          <div className="min-w-0 flex-1">
+            <h2 className="heading [overflow-wrap:anywhere]">
+              {e.name}
             </h2>
             <p className="text-sm text-muted">1 portion = {Math.round(e.perKcal)} kcal</p>
           </div>
@@ -80,20 +82,20 @@ export const EditMealSheet: React.FC<EditMealSheetProps> = ({ meal, onSave, onRe
             <Plus className="h-5 w-5" />
           </button>
         </div>
-        {qty === 0 && <p className="mt-2 text-center text-xs font-semibold text-danger">0 takes it out of today.</p>}
+        {qty === 0 && <p className="mt-2 text-center text-xs font-semibold text-danger">Saving zero removes this entry.</p>}
 
-        <div className="mt-4 rounded-2xl bg-bg px-4 py-3">
+        <div className="mt-4 border-t border-line py-2">
           <p className="num-display text-3xl font-black text-accent">
             {kcal}
             <span className="text-base text-muted"> kcal</span>
             {qty > 0 && <span className="ml-2 text-sm text-muted">· ×{quantityLabel(qty)}</span>}
           </p>
         </div>
-        <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+        <div className="grid grid-cols-3 divide-x divide-line text-center">
           {stats.map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-bg py-2">
-              <p className="font-mono text-base font-black">{value} g</p>
-              <p className="text-[10px] font-bold tracking-wider text-muted uppercase">{label}</p>
+            <div key={label} className="py-1">
+              <p className="text-base font-semibold tabular-nums">{value} g</p>
+              <p className="text-xs font-medium text-muted">{label}</p>
             </div>
           ))}
         </div>
@@ -110,7 +112,7 @@ export const EditMealSheet: React.FC<EditMealSheetProps> = ({ meal, onSave, onRe
           <button
             type="button"
             onClick={() => onSave(qty)}
-            className="min-h-14 rounded-2xl bg-accent text-base font-black text-accent-ink active:opacity-90"
+            className="min-h-14 rounded-2xl bg-accent text-base font-semibold text-accent-ink active:opacity-90"
           >
             Save
           </button>

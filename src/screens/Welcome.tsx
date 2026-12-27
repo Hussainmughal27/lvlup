@@ -55,7 +55,33 @@ const INPUT_STEPS = 6;
 const FINAL_STEP = 7;
 
 const inputClass =
-  'mt-2 min-h-14 w-full rounded-2xl border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none';
+  'min-h-14 w-full rounded-xl border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15';
+
+function SetupField({ label, unit, value, setValue, limits, integer = false }: {
+  label: string;
+  unit: string;
+  value: string;
+  setValue: (v: string) => void;
+  limits: readonly [number, number];
+  integer?: boolean;
+}) {
+  const [visited, setVisited] = useState(false);
+  const invalid = visited && value !== '' && parseBounded(value, limits) === null;
+  return (
+    <label className="block text-sm font-semibold">
+      {label}
+      <span className="relative mt-2 block">
+        <input
+          type="text" inputMode={integer ? 'numeric' : 'decimal'} value={value}
+          onChange={e => setValue(e.target.value)} onBlur={() => setVisited(true)}
+          aria-invalid={invalid} className={`${inputClass} pe-14 tabular-nums aria-invalid:border-danger`}
+        />
+        <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-medium text-muted">{unit}</span>
+      </span>
+      {invalid && <span role="alert" className="mt-2 block text-xs text-danger">Enter {limits[0]}–{limits[1]} {unit}</span>}
+    </label>
+  );
+}
 
 export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
   // 0 intro, 1 name, 2 about you, 3 your body, 4 goal, 5 level and days, 6 gym, 7 your plan
@@ -85,9 +111,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
   const goalWeightNum = parseBounded(goalWeight, OPTIONAL_LIMITS.goalWeight);
   const waistNum = parseBounded(waist, OPTIONAL_LIMITS.waist);
 
-  const aboutTouched = age !== '';
   const aboutValid = ageNum !== null && sex !== null;
-  const bodyTouched = height !== '' || weight !== '';
   const bodyRequiredValid = heightNum !== null && weightNum !== null;
   // Optional fields may stay empty, but if filled they must make sense
   const optionalValid =
@@ -138,10 +162,10 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           <h1 className="relative text-5xl leading-[0.95] font-bold">Your first<br />workout</h1>
         </div>
         <div className="flex-1 px-4 py-4">
-          <h2 className="text-xl font-bold">Learn by logging one set</h2>
-          <p className="mt-1 mb-4 text-sm text-muted">Try the controls before setup. No equipment or account needed.</p>
+          <h2 className="text-xl font-bold">Try the workout log</h2>
+          <p className="mt-1 mb-4 text-sm text-muted">Practice one set without saving it. No equipment or account needed.</p>
           <button className="home-row" onClick={next}><Dumbbell size={20} />
-            <span>I know what to do<span className="block text-xs font-medium text-muted">Go straight to setup</span></span>
+            <span>Skip practice<span className="block text-sm font-medium text-muted">Go straight to setup</span></span>
             <ChevronRight className="ml-auto" size={16} />
           </button>
           <details className="group border-b border-line">
@@ -189,14 +213,14 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
           <span className="anim-pop flex h-16 w-16 items-center justify-center rounded-3xl bg-accent text-accent-ink">
             <Check className="h-9 w-9 stroke-[3]" />
           </span>
-          <h1 className="mt-6 text-3xl leading-tight font-black">
+          <h1 className="mt-6 text-4xl leading-tight font-bold [overflow-wrap:anywhere]">
             {t('welcome.finalTitle', { name: cleanedName })}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted">
             {t('welcome.finalBody')}
           </p>
           <div className="mt-6 border-y border-line py-4">
-            <p className="text-xs font-bold tracking-wider text-muted uppercase">{goalLabel(goal, sex)}</p>
+            <p className="section-label">{goalLabel(goal, sex)}</p>
             {targets ? (
               <div className="mt-3 grid grid-cols-3 divide-x divide-line text-center">
                 <div>
@@ -217,9 +241,12 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
             )}
           </div>
         </div>
-        <Button size="lg" full onClick={finish}>
-          {t('welcome.letsGo')}
-        </Button>
+        <div className="mt-4">
+          <Button size="lg" full onClick={finish}>
+            {t('welcome.letsGo')}
+          </Button>
+          <button className="min-h-11 w-full text-sm font-semibold text-muted" onClick={() => setStep(INPUT_STEPS)}>Review answers</button>
+        </div>
       </div>
     );
   }
@@ -235,17 +262,11 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="mx-4 flex flex-1 gap-1" aria-hidden="true">
           {Array.from({ length: INPUT_STEPS }, (_, i) => (
             <span
               key={i}
-              className={`h-1 rounded-full ${
-                i + 1 === step
-                  ? 'w-8 bg-accent'
-                  : i + 1 < step
-                    ? 'w-4 bg-accent/60'
-                    : 'w-4 bg-line'
-              }`}
+              className={`h-1 flex-1 rounded-full ${i < step ? 'bg-signal' : 'bg-line'}`}
             />
           ))}
         </div>
@@ -254,14 +275,16 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
         </span>
       </div>
 
-      <div key={step} className="anim-page mt-5 flex-1 pb-5">
+      <div key={step} className="anim-page mt-4 flex-1 pb-5">
         {step === 1 && (
           <>
-            <h1 className="text-4xl leading-tight font-bold">{t('welcome.nameTitle')}</h1>
+            <h1 className="text-[34px] leading-[1.08] font-bold">{t('welcome.nameTitle')}</h1>
             <p className="mt-2 text-sm text-muted">{t('welcome.nameHint')}</p>
             <input
               type="text"
               value={name}
+              aria-label={t('welcome.namePlaceholder')}
+              enterKeyHint="next"
               autoFocus
               maxLength={30}
               autoComplete="given-name"
@@ -271,16 +294,16 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
               onKeyDown={(e) => {
                 if (e.key === 'Enter') next();
               }}
-              className={inputClass}
+              className={`${inputClass} mt-6`}
             />
           </>
         )}
 
         {step === 2 && (
           <>
-            <h1 className="text-4xl leading-tight font-bold">About you</h1>
+            <h1 className="text-[34px] leading-[1.08] font-bold">About you</h1>
             <p className="mt-2 text-sm text-muted">
-              This helps us pick exercises and calorie targets that fit you.
+              These details help estimate your daily nutrition needs.
             </p>
             <div className="mt-5 grid grid-cols-3 gap-2" role="radiogroup" aria-label="I am">
               {SEX_OPTIONS.map((o) => (
@@ -296,83 +319,56 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
                   }}
                   className={`min-h-14 rounded-2xl border text-base font-bold ${
                     sex === o.id
-                      ? 'text-accent'
-                      : 'text-ink'
+                      ? 'border-accent bg-accent/10 text-accent'
+                      : 'border-line text-ink'
                   }`}
                 >
                   {o.label}
                 </button>
               ))}
             </div>
-            <label className="mt-6 block">
-              <span className="text-sm font-bold">{t('welcome.age')}</span>
-              <input
-                type="text"
-                inputMode="numeric"
-                value={age}
-                onChange={(e) => setAge(e.target.value)}
-                className={inputClass}
-              />
-            </label>
-            {aboutTouched && ageNum === null && (
-              <p className="mt-3 text-xs font-semibold text-danger">{t('welcome.invalid')}</p>
-            )}
+            <div className="mt-6">
+              <SetupField label={t('welcome.age')} unit="years" value={age} setValue={setAge} limits={LIMITS.age} integer />
+            </div>
           </>
         )}
 
         {step === 3 && (
           <>
-            <h1 className="text-4xl leading-tight font-bold">Your body</h1>
-            <p className="mt-2 text-sm text-muted">Height and weight are needed. The rest is optional.</p>
+            <h1 className="text-[34px] leading-[1.08] font-bold">Measurements</h1>
+            <p className="mt-2 text-sm text-muted">Enter your height and weight. You can update both in Profile.</p>
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <label className="block">
-                <span className="text-sm font-bold">Height (cm)</span>
-                <input type="text" inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-sm font-bold">Weight (kg)</span>
-                <input type="text" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} className={inputClass} />
-              </label>
+              <SetupField label="Height" unit="cm" value={height} setValue={setHeight} limits={LIMITS.height} integer />
+              <SetupField label="Weight" unit="kg" value={weight} setValue={setWeight} limits={LIMITS.weight} />
             </div>
-            {bodyTouched && !bodyRequiredValid && (
-              <p className="mt-3 text-xs font-semibold text-danger">{t('welcome.invalid')}</p>
-            )}
             {bmiValue !== null && (
-              <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4">
+              <div className="mt-4 flex items-center justify-between gap-4 border-y border-line py-3">
                 <div>
                   <p className="text-xs font-bold tracking-wider text-muted uppercase">BMI</p>
                   <p className="num-display text-2xl font-black text-accent">{bmiValue}</p>
                 </div>
-                <p className="max-w-[60%] text-right text-xs leading-snug text-muted">
-                  Your BMI is {bmiLabel(bmiValue)}. It is only a rough guide and does not show muscle or body shape.
+                <p className="flex-1 text-sm leading-snug text-muted">
+                  {ageNum && ageNum < 18 ? 'For teens, BMI needs to be interpreted by age and sex.' : `BMI is ${bmiLabel(bmiValue)}. It doesn’t distinguish muscle from fat.`}
                 </p>
               </div>
             )}
-            <p className="mt-6 text-sm font-bold">Optional</p>
-            <div className="mt-1 grid grid-cols-2 gap-3">
-              <label className="block">
-                <span className="text-xs font-semibold text-muted">Goal weight (kg)</span>
-                <input type="text" inputMode="decimal" value={goalWeight} onChange={(e) => setGoalWeight(e.target.value)} className={inputClass} />
-              </label>
-              <label className="block">
-                <span className="text-xs font-semibold text-muted">Waist (cm)</span>
-                <input type="text" inputMode="decimal" value={waist} onChange={(e) => setWaist(e.target.value)} className={inputClass} />
-              </label>
+            <p className="section-label mt-5">Optional</p>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <SetupField label="Goal weight" unit="kg" value={goalWeight} setValue={setGoalWeight} limits={OPTIONAL_LIMITS.goalWeight} />
+              <SetupField label="Waist" unit="cm" value={waist} setValue={setWaist} limits={OPTIONAL_LIMITS.waist} />
             </div>
-            {!optionalValid && (
-              <p className="mt-3 text-xs font-semibold text-danger">{t('welcome.invalid')}</p>
-            )}
           </>
         )}
 
         {step === 4 && (
           <>
-            <h1 className="text-4xl leading-tight font-bold">{t('welcome.goalTitle')}</h1>
+            <h1 className="text-[34px] leading-[1.08] font-bold">{t('welcome.goalTitle')}</h1>
             <div className="mt-4 divide-y divide-line border-y border-line">
               {GOALS_BY_SEX[sex ?? 'other'].map((g) => (
                 <button
                   key={g}
                   type="button"
+                  aria-pressed={goal === g}
                   onClick={() => setGoal(g)}
                   className={`flex min-h-16 w-full items-center justify-between gap-3 py-3 text-left ${
                     goal === g
@@ -393,13 +389,14 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 5 && (
           <>
-            <h1 className="text-4xl leading-tight font-bold">Your training</h1>
-            <p className="mt-2 text-sm text-muted">This sets how many days a week you plan to train.</p>
+            <h1 className="text-[34px] leading-[1.08] font-bold">Training experience</h1>
+            <p className="mt-2 text-sm text-muted">How long have you been training?</p>
             <div className="mt-4 divide-y divide-line border-y border-line">
               {EXPERIENCE_OPTIONS.map((o) => (
                 <button
                   key={o.id}
                   type="button"
+                  aria-pressed={experience === o.id}
                   onClick={() => setExperience(o.id)}
                   className={`flex min-h-16 w-full items-center justify-between gap-3 py-3 text-left ${
                     experience === o.id
@@ -416,7 +413,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
               ))}
             </div>
             <p className="mt-6 text-sm font-bold">Which days do you train?</p>
-            <p className="mt-1 text-xs text-muted">Tap a day to train on it. The other days are rest days.</p>
+            <p className="mt-1 text-xs text-muted">Choose at least two days. You can change them later.</p>
             <div className="mt-3">
               <WeekdayPicker selected={weekdays} onChange={setWeekdays} />
             </div>
@@ -437,15 +434,16 @@ export const Welcome: React.FC<WelcomeProps> = ({ initial, onComplete }) => {
 
         {step === 6 && (
           <>
-            <h1 className="text-4xl leading-tight font-bold">Where do you train?</h1>
+            <h1 className="text-[34px] leading-[1.08] font-bold">Where do you train?</h1>
             <p className="mt-2 text-sm text-muted">
-              Routines only use what you have. You can switch single machines on or off later in Profile.
+              Pick the closest match. Fine-tune your equipment later in Settings.
             </p>
             <div className="mt-4 divide-y divide-line border-y border-line">
               {GYM_PRESETS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={gym === p.id}
                   onClick={() => setGym(p.id)}
                   className={`flex min-h-16 w-full items-center justify-between gap-3 py-3 text-left ${
                     gym === p.id

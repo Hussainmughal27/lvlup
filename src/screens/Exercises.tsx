@@ -69,7 +69,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
 
     return (
         <div className={embedded ? 'space-y-4' : 'space-y-4 px-4 pt-4 pb-28'}>
-            {!embedded && <h1 className="text-2xl font-black text-ink">{t('exercises.title')}</h1>}
+            {!embedded && <h1 className="title text-ink">{t('exercises.title')}</h1>}
 
             <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -79,14 +79,14 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={cat ? `Search ${cat.label.toLowerCase()}` : t('exercises.searchPlaceholder')}
-                    className="soft-glass min-h-[48px] w-full rounded-2xl border pr-11 pl-10 text-sm text-ink placeholder-muted focus:border-accent focus:outline-none"
+                    className="soft-glass min-h-[48px] w-full rounded-2xl border pr-11 pl-10 text-base text-ink placeholder-muted focus:border-accent focus:outline-none"
                 />
                 {query && (
                     <button
                         type="button"
                         onClick={() => setQuery('')}
                         aria-label={t('exercises.close')}
-                        className="absolute top-1/2 right-1 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-muted"
+                        className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-muted"
                     >
                         <X className="h-4 w-4" />
                     </button>
@@ -94,7 +94,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
             </div>
 
             {compact && !cat && (
-                <div className="flex gap-2 overflow-x-auto">
+                <div className="flex gap-2 overflow-x-auto no-scrollbar">
                     {CATEGORIES.map(c => (
                         <button key={c.id} type="button" onClick={() => open(c.id)}
                             className="min-h-11 shrink-0 rounded-lg bg-surface px-3 text-sm font-semibold">{c.label}</button>
@@ -116,7 +116,7 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
                         <span className="font-mono text-xs font-bold text-muted">{list.length} exercises</span>
                     </div>
                     {cat.muscles.length > 1 && (
-                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto no-scrollbar px-4 pb-1">
                             {(['all', ...cat.muscles] as const).map((m) => (
                                 <button
                                     key={m}

@@ -36,12 +36,12 @@ const SheetBody: React.FC<{ exercise: Exercise; onClose: () => void }> = ({
 
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-ink">{exercise.name}</h2>
-          <div className="mt-1.5 flex items-center gap-2 text-xs font-semibold">
-            <span className="rounded-lg bg-accent px-2.5 py-1 text-accent-ink">
+          <h2 className="font-display text-2xl leading-tight font-bold text-ink [overflow-wrap:anywhere]">{exercise.name}</h2>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span className="rounded-md bg-accent/10 px-2 py-1 text-accent">
               {t(`muscles.${exercise.muscle}`)}
             </span>
-            <span className="rounded-lg border border-line bg-bg px-2.5 py-1 text-ink">
+            <span className="py-1 text-muted">
               {t(`equipment.${exercise.equipment}`)}
             </span>
           </div>
@@ -72,17 +72,17 @@ const SheetBody: React.FC<{ exercise: Exercise; onClose: () => void }> = ({
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
           {t('exercises.cuesTitle')}
         </h3>
-        <ul className="mt-2.5 space-y-2.5">
+        <ul className="mt-2.5 divide-y divide-line border-y border-line">
           {exercise.cues.map((cue, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-2.5 rounded-xl bg-bg p-3 text-sm leading-snug text-ink"
+              className="flex items-start gap-3 py-3 text-[15px] leading-relaxed text-ink"
             >
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-bold text-accent">
                 {idx + 1}
               </span>
               <span>{cue}</span>
-                          </li>
+            </li>
           ))}
         </ul>
       </div>
@@ -96,7 +96,7 @@ const SheetBody: React.FC<{ exercise: Exercise; onClose: () => void }> = ({
             {visibleSteps.map((step, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
+                className="flex items-start gap-3 text-[15px] leading-relaxed text-ink"
               >
                 <span className="w-5 shrink-0 text-right font-mono text-xs font-bold text-muted">
                   {idx + 1}.

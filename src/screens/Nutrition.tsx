@@ -11,7 +11,7 @@ import { EditMealSheet } from '../components/EditMealSheet';
 import { FoodSheet } from '../components/FoodSheet';
 import { MealRemindersSheet } from '../components/MealRemindersSheet';
 import { ScanSoonSheet } from '../components/ScanSoonSheet';
-import { emojiFor, Food, FOODS, FOOD_GROUPS, FoodGroup } from '../data/foods';
+import { Food, FOODS, FOOD_GROUPS, FoodGroup } from '../data/foods';
 import {
   addMealEntry,
   addOneMore,
@@ -34,24 +34,13 @@ interface NutritionProps {
 let carriedOffset = 0;
 let openedFromLog = false;
 
-/** Eases a number from where it was to its new value, so rings and bars fill instead of jumping. */
-function useEased(target: number): number {
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setShown(target));
-    return () => cancelAnimationFrame(id);
-  }, [target]);
-  return shown;
-}
+const RING = { size: 120, stroke: 8 };
 
-const RING = { size: 128, stroke: 11 };
-
-/** The calorie ring. The arc fills smoothly whenever food is added. */
+/** The calorie ring. Keep the amount and estimate visible even when the ring is full. */
 const CalorieRing: React.FC<{ eaten: number; goal: number }> = ({ eaten, goal }) => {
   const r = (RING.size - RING.stroke) / 2;
   const c = 2 * Math.PI * r;
-  const ratio = useEased(goal > 0 ? Math.min(1, eaten / goal) : 0);
-  const over = goal > 0 && eaten > goal;
+  const ratio = goal > 0 ? Math.min(1, eaten / goal) : 0;
   return (
     <div className="relative shrink-0" style={{ width: RING.size, height: RING.size }}>
       <svg width={RING.size} height={RING.size} viewBox={`0 0 ${RING.size} ${RING.size}`} className="-rotate-90">
@@ -61,18 +50,16 @@ const CalorieRing: React.FC<{ eaten: number; goal: number }> = ({ eaten, goal })
           cy={RING.size / 2}
           r={r}
           fill="none"
-          stroke={over ? 'var(--color-danger)' : 'var(--color-accent)'}
+          stroke="var(--color-signal)"
           strokeWidth={RING.stroke}
-          strokeLinecap="round"
+          strokeLinecap={ratio ? 'round' : 'butt'}
           strokeDasharray={c}
           strokeDashoffset={c * (1 - ratio)}
-          className="ring-fill"
-          style={{ filter: 'drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 40%, transparent))' }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-[34px] leading-none font-extrabold tabular-nums">{eaten}</span>
-        <span className="mt-1 font-mono text-[11px] font-semibold text-muted">/ {goal} kcal</span>
+        <span className="font-display text-[32px] leading-none font-bold tabular-nums">{eaten}</span>
+        <span className="mt-1 text-xs font-medium text-muted">of {goal} kcal</span>
       </div>
     </div>
   );
@@ -80,25 +67,18 @@ const CalorieRing: React.FC<{ eaten: number; goal: number }> = ({ eaten, goal })
 
 /** One nutrient line: what was eaten against the goal, in its own theme colour. */
 const Macro: React.FC<{ label: string; value: number; goal: number; color: string }> = ({ label, value, goal, color }) => {
-  const ratio = useEased(goal > 0 ? Math.min(1, value / goal) : 0);
+  const ratio = goal > 0 ? Math.min(1, value / goal) : 0;
   return (
     <div>
-      <div className="flex items-baseline justify-between text-xs font-bold">
-        <span style={{ color }}>{label}</span>
-        <span className="font-mono">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-1 text-sm font-semibold">
+        <span>{label}</span>
+        <span className="text-xs tabular-nums">
           {value}
-          <span className="text-muted"> / {goal}g</span>
+          <span className="text-muted"> / {goal} g</span>
         </span>
       </div>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full" style={{ background: "color-mix(in srgb, var(--color-ink) 12%, transparent)" }}>
-        <div
-          className="h-full rounded-full"
-          style={{
-            width: `${ratio * 100}%`,
-            background: color,
-            transition: 'width 900ms cubic-bezier(0.16, 1, 0.3, 1)',
-          }}
-        />
+      <div className="progress-track mt-1.5">
+        <span style={{ transform: `scaleX(${ratio})`, background: color }} />
       </div>
     </div>
   );
@@ -119,10 +99,10 @@ const WeekBars: React.FC<{
         <div
           aria-hidden="true"
           className="absolute inset-x-0 border-t border-dashed border-muted/50"
-          style={{ bottom: 22 + (goal / max) * H }}
+          style={{ bottom: 23 + (goal / max) * H }}
         />
       )}
-      <div className="grid grid-cols-7 gap-2">
+      <div className="grid grid-cols-7">
         {days.map((d) => {
           const on = d.offset === selected;
           return (
@@ -134,17 +114,16 @@ const WeekBars: React.FC<{
               aria-pressed={on}
               className="flex flex-col items-center gap-1.5"
             >
-              <span className="flex w-full items-end justify-center" style={{ height: H }}>
+              <span className="flex w-full items-end justify-center border-b border-line" style={{ height: H }}>
                 <span
-                  className="grow-y w-full max-w-7 rounded-md"
+                  className="chart-bar w-5 rounded-t-sm"
                   style={{
-                    height: Math.max(4, (d.kcal / max) * H),
-                    background: on ? 'var(--color-accent)' : 'color-mix(in srgb, var(--color-accent) 30%, var(--color-elevated))',
-                    animationDelay: `${(6 + d.offset) * 50}ms`,
+                    height: d.kcal ? Math.max(2, (d.kcal / max) * H) : 0,
+                    color: on ? 'var(--color-signal)' : 'var(--color-muted)',
                   }}
                 />
               </span>
-              <span className={`text-[10px] font-bold ${on ? 'text-accent' : 'text-muted'}`}>{d.label}</span>
+              <span className={`text-xs font-semibold ${on ? 'text-accent' : 'text-muted'}`}>{d.label}</span>
             </button>
           );
         })}
@@ -195,7 +174,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
         d.setDate(d.getDate() + o);
         return {
           offset: o,
-          label: o === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'narrow' }),
+          label: o === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' }),
           kcal: dayTotals(settings.mealLog[getLocalDateISO(d)] ?? []).kcal,
         };
       }),
@@ -275,10 +254,10 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
       {toast && !sheet && (
         <Portal>
           <div className="anim-fade pointer-events-none fixed inset-x-0 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--music-height,0px))] z-[60] flex justify-center px-4">
-            <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl border border-line bg-elevated px-4 py-3 text-sm font-bold text-ink shadow-lg">
+            <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl border border-line bg-elevated px-4 py-1 text-sm font-bold text-ink shadow-lg">
               <span className="truncate">{toast.text}</span>
               {toast.undo && (
-                <button type="button" onClick={toast.undo} className="shrink-0 font-black text-accent">
+                <button type="button" onClick={toast.undo} className="min-h-11 shrink-0 font-bold text-accent">
                   Undo
                 </button>
               )}
@@ -316,24 +295,28 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
         </header>
 
         <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-bg px-4 py-2">
-          <label className="relative block">
+          <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); window.scrollTo(0, 0); }}
               placeholder="Search roti, biryani, burger"
               aria-label="Search food"
-              className="min-h-12 w-full rounded-2xl border border-line bg-surface pr-4 pl-10 text-base outline-none focus:border-accent"
+              className="min-h-12 w-full rounded-2xl border border-line bg-surface pr-11 pl-10 text-base outline-none focus:border-accent"
             />
-          </label>
+            {query && (
+              <button type="button" aria-label="Clear search" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted"
+                onClick={() => { setQuery(''); window.scrollTo(0, 0); }}><X size={18} /></button>
+            )}
+          </div>
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
             {[{ id: 'all' as const, label: 'All' }, ...FOOD_GROUPS].map((g) => (
               <button
                 key={g.id}
                 type="button"
-                onClick={() => setGroup(g.id)}
+                onClick={() => { setGroup(g.id); window.scrollTo(0, 0); }}
                 aria-pressed={group === g.id}
-                className={`min-h-10 shrink-0 rounded-full px-4 text-[13px] font-bold transition-colors ${
+                className={`min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold ${
                   group === g.id ? 'bg-accent text-accent-ink' : 'border border-line text-muted'
                 }`}
               >
@@ -345,7 +328,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
 
         {matches.length === 0 ? (
           <div className="space-y-2 py-8 text-center">
-            <p className="text-sm text-muted">Not in the list.</p>
+            <p className="text-sm text-muted">No matches in {group === 'all' ? 'all foods' : FOOD_GROUPS.find(g => g.id === group)?.label}.</p>
             <button
               type="button"
               onClick={() => setSheet({ food: null, name: query.trim() })}
@@ -367,14 +350,14 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
                       aria-label={`Add ${f.name}`}
                       className="flex w-full items-center gap-3 py-2.5 text-left active:opacity-70"
                     >
-                      <FoodThumb name={f.name} emoji={f.emoji} />
+                      <FoodThumb name={f.name} />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[15px] font-bold">{f.name}</span>
-                        <span className="mt-0.5 block truncate text-xs text-muted">
+                        <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]">{f.name}</span>
+                        <span className="mt-0.5 block text-xs leading-relaxed text-muted">
                           {f.serving} · {f.kcal} kcal · {f.proteinG} g protein
                         </span>
                       </span>
-                      <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-accent">
+                      <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-accent">
                         <Plus className="h-4 w-4" />
                       </span>
                     </button>
@@ -417,9 +400,11 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
         ))}
       </div>
 
+      {offset < -1 && <p className="heading">{label}</p>}
+
       {targets ? (
         <section className="space-y-3">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <CalorieRing eaten={totals.kcal} goal={targets.kcal} />
             <div className="min-w-0 flex-1 space-y-3.5">
               <Macro label="Protein" value={totals.proteinG} goal={targets.proteinG} color="var(--macro-protein)" />
@@ -427,10 +412,10 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
               <Macro label="Fat" value={totals.fatG} goal={targets.fatG} color="var(--macro-fat)" />
             </div>
           </div>
-          <p className={`text-center text-sm font-bold ${totals.kcal > targets.kcal ? 'text-danger' : 'text-muted'}`}>
+          <p className="text-center text-sm font-medium text-muted" aria-live="polite">
             {totals.kcal > targets.kcal
-              ? `${totals.kcal - targets.kcal} kcal over your goal`
-              : `${targets.kcal - totals.kcal} kcal left`}
+              ? `${totals.kcal - targets.kcal} kcal above estimate`
+              : `${targets.kcal - totals.kcal} kcal to estimated target`}
           </p>
         </section>
       ) : (
@@ -444,7 +429,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
       <button
         type="button"
         onClick={openAdd}
-        className="flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-accent-ink active:scale-[0.98]"
+        className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-signal text-base font-semibold text-signal-ink active:scale-[0.98]"
       >
         <Plus className="h-5 w-5" strokeWidth={2.6} />
         Add food
@@ -453,7 +438,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
       <section>
         <h2 className="heading pb-1">{offset === 0 ? "Today's meals" : offset === -1 ? "Yesterday's meals" : `${label} meals`}</h2>
         {meals.length === 0 ? (
-          <p className="border-y border-line py-6 text-center text-sm text-muted">Nothing logged yet.</p>
+          <p className="border-y border-line py-6 text-center text-sm text-muted">No meals logged for this day.</p>
         ) : (
           <ul className="divide-y divide-line border-y border-line">
             {meals.map((m) => {
@@ -461,9 +446,9 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
               return (
                 <li key={m.id} className="flex items-center gap-1 py-2.5">
                   <button type="button" onClick={() => setEditId(m.id)} aria-label={`Edit ${m.name}`} className="flex min-w-0 flex-1 items-center gap-3 text-left active:opacity-70">
-                    <FoodThumb name={m.name} emoji={emojiFor(m.name)} />
+                    <FoodThumb name={m.name} custom={m.key?.startsWith('own:')} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-bold">{m.name}</span>
+                      <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]">{m.name}</span>
                       <span className="mt-0.5 block text-xs text-muted">
                         {servings !== 1 ? `×${quantityLabel(servings)} · ` : ''}
                         {m.kcal} kcal
@@ -492,14 +477,18 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
         <button type="button" onClick={() => setScan(true)} className="flex min-h-12 w-full items-center justify-center gap-2 text-sm font-bold text-muted">
           <ScanLine className="h-5 w-5" />
           Scan food
-          <span className="rounded-md bg-accent px-2 py-0.5 text-[10px] font-black text-accent-ink">PRO · SOON</span>
+          <span className="rounded-md bg-elevated px-2 py-1 text-xs font-semibold text-muted">Pro · Coming soon</span>
         </button>
       </section>
 
       {week.some((d) => d.kcal > 0) && (
         <section className="space-y-3">
-          <SectionTitle>Last 7 days</SectionTitle>
+          <div className="flex items-baseline justify-between">
+            <SectionTitle>Last 7 days</SectionTitle>
+            <span className="text-sm font-semibold tabular-nums">{label} · {totals.kcal} kcal</span>
+          </div>
           <WeekBars days={week} goal={targets?.kcal ?? 0} selected={offset} onPick={setOffset} />
+          {targets && <p className="flex items-center gap-2 text-xs text-muted"><span className="w-5 border-t border-dashed" />Estimated daily target · {targets.kcal} kcal</p>}
         </section>
       )}
 

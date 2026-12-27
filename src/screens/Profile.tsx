@@ -199,10 +199,12 @@ export const Profile: React.FC<ProfileProps> = ({
     return getLocalDateISO(day);
   });
   const activeTime = useMemo(() => {
-    const mins = doneSessions.reduce(
-      (n, x) => n + (x.finishedAt ? Math.max(0, Math.round((x.finishedAt - x.startedAt) / 60000)) : 0),
+    const ms = doneSessions.reduce(
+      (n, x) => n + (x.finishedAt ? Math.max(0, x.finishedAt - x.startedAt) : 0),
       0,
     );
+    if (ms > 0 && ms < 60000) return '<1m';
+    const mins = Math.round(ms / 60000);
     return mins >= 60 ? `${Math.floor(mins / 60)}h` : `${mins}m`;
   }, [doneSessions]);
   const [name, setName] = useState(settings.displayName);
@@ -296,13 +298,13 @@ export const Profile: React.FC<ProfileProps> = ({
   };
 
   const chip = (on: boolean) =>
-    `min-h-11 rounded-full border px-2 text-[13px] font-bold ${on ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink active:bg-elevated'}`;
+    `min-h-11 rounded-xl border px-2 text-sm font-semibold ${on ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink active:bg-elevated'}`;
 
   const personalDetails = (
     <div className="anim-page divide-y divide-line border-y border-line">
       <section className="space-y-3 py-4">
         <label className="block">
-          <span className="section-label">{t('profile.name')}</span>
+          <span className="text-sm font-medium text-muted">{t('profile.name')}</span>
           <input
             type="text"
             value={name}
@@ -315,7 +317,7 @@ export const Profile: React.FC<ProfileProps> = ({
         </label>
         <div className="grid grid-cols-3 gap-2.5">
           <label className="block">
-            <span className="caption">{t('profile.age')}</span>
+            <span className="text-sm font-medium text-muted">{t('profile.age')}</span>
             <input
               type="text"
               inputMode="numeric"
@@ -326,7 +328,7 @@ export const Profile: React.FC<ProfileProps> = ({
             />
           </label>
           <label className="block">
-            <span className="caption">{t('profile.height')}</span>
+            <span className="text-sm font-medium text-muted">{t('profile.height')}</span>
             <input
               type="text"
               inputMode="numeric"
@@ -337,7 +339,7 @@ export const Profile: React.FC<ProfileProps> = ({
             />
           </label>
           <label className="block">
-            <span className="caption">{t('profile.weight')}</span>
+            <span className="text-sm font-medium text-muted">{t('profile.weight')}</span>
             <input
               type="text"
               inputMode="decimal"
@@ -424,7 +426,6 @@ export const Profile: React.FC<ProfileProps> = ({
                 className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-signal font-display text-3xl font-bold text-signal-ink"
               >
                 {(Array.from(settings.displayName.trim())[0] ?? 'A').toUpperCase()}
-                <span className="avatar-stripes" />
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className="truncate font-display text-3xl font-bold">{settings.displayName.trim() || t('profile.title')}</h2>
@@ -443,20 +444,20 @@ export const Profile: React.FC<ProfileProps> = ({
               </span>
             </div>
             <div
-              className="segments mt-2 h-3.5"
+              className="progress-track mt-2"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={levelInfo.xpForNextLevel}
               aria-valuenow={Math.min(levelInfo.xpForNextLevel, levelInfo.xpIntoLevel)}
               aria-label="Progress to next level"
             >
-              <span style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
+              <span style={{ transform: `scaleX(${levelInfo.progress})` }} />
             </div>
           </header>
 
           <section className="grid grid-cols-3 divide-x divide-line border-y border-line py-3">
             {[
-              { label: 'Workouts', value: String(doneSessions.length) },
+              { label: doneSessions.length === 1 ? 'Workout' : 'Workouts', value: doneSessions.length.toLocaleString() },
               { label: 'Active time', value: activeTime },
               { label: 'Streak', value: String(streak.current) },
             ].map((x) => (
@@ -478,7 +479,7 @@ export const Profile: React.FC<ProfileProps> = ({
             <div className="flex gap-1" role="img" aria-label={days.filter(day => trained.has(day)).length + ' training days in the last 14 days'}>
               {days.map(day => <span key={day} title={day} className={`h-5 flex-1 rounded-sm ${trained.has(day) ? 'bg-signal' : 'bg-elevated'}`} />)}
             </div>
-            <div className="mt-1 flex justify-between text-xs text-muted"><span>Last 14 days</span><span>Today</span></div>
+            <div className="mt-1 flex justify-between text-xs text-muted"><span>{days.filter(day => trained.has(day)).length} of 14 days trained</span><span>Today</span></div>
           </div>
 
           <section className="divide-y divide-line border-y border-line [&>button]:px-0" aria-label="Profile menu">

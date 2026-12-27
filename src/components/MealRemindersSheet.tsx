@@ -78,12 +78,12 @@ export const MealRemindersSheet: React.FC<MealRemindersSheetProps> = ({ reminder
 
         <div className="mt-4 space-y-2">
           {reminders.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-line px-4 py-5 text-center text-sm text-muted">
+            <p className="border-y border-line py-5 text-center text-sm text-muted">
               No reminders yet.
             </p>
           )}
           {reminders.map((r) => (
-            <div key={r.id} className="rounded-2xl border border-line bg-bg p-3">
+            <div key={r.id} className="border-t border-line py-3">
               <div className="flex items-center gap-2">
                 <input
                   value={r.label}
@@ -143,11 +143,11 @@ export const MealRemindersSheet: React.FC<MealRemindersSheetProps> = ({ reminder
           type="button"
           onClick={download}
           disabled={active.length === 0}
-          className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-base font-black text-accent-ink disabled:opacity-40 active:opacity-90"
+          className="mt-4 min-h-14 w-full rounded-xl bg-signal text-base font-semibold text-accent-ink disabled:opacity-40 active:opacity-90"
         >
           Add to my calendar
         </button>
-        <p className="mt-2 text-center text-xs text-muted">
+        <p className="mt-2 text-center text-sm text-muted">
           {saved ? 'Open the downloaded file to add them.' : 'Your calendar rings them. Add again after any change.'}
         </p>
       </div>
