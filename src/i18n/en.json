@@ -308,7 +308,7 @@
     "getStarted": "Get started",
     "stepLabel": "Step {current} of {total}",
     "nameTitle": "What should we call you?",
-    "nameHint": "This is how Atrova will greet you.",
+    "nameHint": "A first name or nickname is enough.",
     "namePlaceholder": "Your name",
     "bodyTitle": "A bit about you",
     "bodyHint": "Used for your calorie target and your plan. You can change this any time.",
@@ -320,7 +320,7 @@
     "next": "Next",
     "back": "Back",
     "finalTitle": "Welcome to Atrova, {name}.",
-    "finalBody": "Start a workout, build your own routine or pick one. Your calorie target is a starting point you can change.",
+    "finalBody": "Your training days are set. Start with a routine or choose exercises as you go. Nutrition estimates are a guide.",
     "letsGo": "Let's go",
     "heroAlt": "Atrova: an A with a V cut into it"
   },
