@@ -306,7 +306,9 @@ export function pickMessage(
       .replace(/\{session\}/g, vars.session ?? 'Workout');
   }
 
-  const pool = POOLS[kind][tone];
+  // Prefer lines that have a recorded voice, so they can be spoken.
+  const voiced = POOLS[kind][tone].filter((line) => messageClip(line));
+  const pool = voiced.length ? voiced : POOLS[kind][tone];
   let i = Math.floor(Math.random() * pool.length);
   if (pool.length > 1 && i === lastIndex[kind]) i = (i + 1) % pool.length;
   lastIndex[kind] = i;

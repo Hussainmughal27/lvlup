@@ -35,6 +35,7 @@ import {
   parseRepTarget,
 } from '../utils/planHelpers';
 import { unlockAudio } from '../utils/sound';
+import { hush, say } from '../utils/coachVoice';
 
 interface WorkoutPlayerProps {
   initialSession: WorkoutSession;
@@ -287,6 +288,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     if (s.done) {
       changeSet(i, k, { done: false });
       setRest(null);
+      hush();
       return;
     }
 
@@ -321,20 +323,25 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
     const workoutDone = sess.exercises.every((e, n) => (n === i ? exerciseDone : e.sets.every((x) => x.done)));
     const name = exName(log);
 
+    const doneLine = exerciseDone ? pickMessage('exerciseDone', tone, { name: displayName, exercise: name }) : null;
     if (exerciseDone) {
-      setDoneMsgs((m) => ({ ...m, [log.exerciseId]: pickMessage('exerciseDone', tone, { name: displayName, exercise: name }) ?? '' }));
+      setDoneMsgs((m) => ({ ...m, [log.exerciseId]: doneLine ?? '' }));
       const next = sess.exercises.find((e, n) => n > i && e.sets.some((x) => !x.done));
       if (next) setSelectedId(next.exerciseId);
     }
 
     if (workoutDone) {
       setRest(null);
+      hush(); // the summary screen speaks the finishing line
     } else {
       const sec = log.restSeconds ?? restSeconds;
+      // One line at a time: a finished exercise gets its "done" line, other sets a rest line.
+      const line = doneLine ?? pickMessage('restMotivation', tone, { name: displayName, exercise: name });
+      say(line);
       setRest({
         endAt: Date.now() + sec * 1000,
         totalMs: sec * 1000,
-        message: pickMessage('restMotivation', tone, { name: displayName, exercise: name }) ?? undefined,
+        message: line ?? undefined,
       });
     }
   };
@@ -351,7 +358,11 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
   const adjustRest = useCallback((delta: number) => {
     setRest((r) => (r ? { ...r, endAt: r.endAt + delta * 1000, totalMs: Math.max(1000, r.totalMs + delta * 1000) } : r));
   }, []);
-  const endRest = useCallback(() => setRest(null), []);
+  const endRest = useCallback(() => {
+    hush();
+    setRest(null);
+  }, []);
+  useEffect(() => hush, []); // leaving the workout fades the voice out
 
   const tooBig = (kind: 'weight' | 'reps' | 'seconds', attempted: number) =>
     showToast(pickInputRoast(kind, attempted, tone, displayName, weightUnit));
@@ -549,7 +560,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
               </span>
             )}
           </button>
-          <SoundToggle />
+          {tone !== 'off' && <SoundToggle />}
           <button
             type="button"
             onClick={handleFinishClick}

@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Bell, ChevronRight, Database, Dumbbell, Info, Smartphone, UserRound, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload, SquarePen } from 'lucide-react';
+import { ArrowLeft, Bell, ChevronRight, Database, Dumbbell, Info, Smartphone, UserRound, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload, SquarePen, Volume2 } from 'lucide-react';
 import { SpeakButton } from '../components/SpeakButton';
 import { SpokenText } from '../components/SpokenText';
 import { Button } from '../components/ui/Button';
@@ -55,6 +55,7 @@ interface ProfileProps {
         | 'weightKg'
         | 'goal'
         | 'tone'
+        | 'coach'
         | 'lastBackupAt'
         | 'unavailableExercises'
         | 'weightUnit'
@@ -85,7 +86,7 @@ const START_PAGES: { id: StartPage; label: string }[] = [
 ];
 const REST_OPTIONS = [30, 45, 60, 90, 120, 180];
 const GOALS: Goal[] = ['shape', 'fat_loss', 'muscle_gain', 'strength', 'general'];
-const TONES: Tone[] = ['clean', 'spicy', 'hype', 'off'];
+const TONES: Tone[] = ['clean', 'spicy', 'hype'];
 const WEIGHT_UNITS: WeightUnit[] = ['kg', 'lbs'];
 
 const fieldClass =
@@ -625,10 +626,47 @@ export const Profile: React.FC<ProfileProps> = ({
               <p className="text-xs text-muted">{t('profile.restHint')}</p>
             </section>
 
+            {settings.program && (
+              <section className="py-4 space-y-3">
+                <SectionTitle>{t('profile.programTitle')}</SectionTitle>
+                <label className="block">
+                  <span className="text-sm font-bold">{t('profile.startDate')}</span>
+                  <input
+                    type="date"
+                    value={settings.startDate}
+                    onChange={(e) => {
+                      if (e.target.value) onUpdateStartDate(e.target.value);
+                    }}
+                    className="mt-2 min-h-12 w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none"
+                  />
+                  <span className="mt-1.5 block text-xs text-muted">
+                    {t('profile.startDateHint')}
+                  </span>
+                </label>
+              </section>
+            )}
+          </SettingsGroup>
+          <SettingsGroup Icon={Volume2} label="Voice coach" hint={settings.coach ? (settings.tone === 'hype' ? 'Hype' : t(`profile.tone${settings.tone.charAt(0).toUpperCase()}${settings.tone.slice(1)}`)) : 'Off'}>
             <section className="py-4 space-y-3">
-              <SectionTitle>Hype messages</SectionTitle>
-              <p className="text-xs text-muted">{t('profile.toneHint')}</p>
-              <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={settings.coach}
+                onClick={() => onUpdateProfile({ coach: !settings.coach })}
+                className="flex min-h-12 w-full items-center justify-between gap-3 text-left"
+              >
+                <span>
+                  <span className="block text-sm font-bold">Coach messages</span>
+                  <span className="mt-0.5 block text-xs text-muted">Motivation lines and voice during your workout</span>
+                </span>
+                <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${settings.coach ? 'bg-accent' : 'bg-line'}`}>
+                  <span className={`absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${settings.coach ? 'translate-x-5' : ''}`} />
+                </span>
+              </button>
+              {settings.coach && (
+              <>
+              <p className="section-label">Style</p>
+              <div className="grid grid-cols-3 gap-2">
                 {TONES.map((tone) => (
                   <button
                     key={tone}
@@ -653,7 +691,6 @@ export const Profile: React.FC<ProfileProps> = ({
                   <span className="text-xs font-bold tracking-wider text-muted uppercase">
                     {t('profile.tonePreviewLabel')}
                   </span>
-                  {settings.tone !== 'off' && (
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
@@ -665,7 +702,6 @@ export const Profile: React.FC<ProfileProps> = ({
                       </button>
                       <SpeakButton clips={[messageClip(previewMessage)]} />
                     </div>
-                  )}
                 </div>
                 {previewMessage ? (
                   <SpokenText
@@ -680,27 +716,9 @@ export const Profile: React.FC<ProfileProps> = ({
                   </p>
                 )}
               </div>
+              </>
+              )}
             </section>
-
-            {settings.program && (
-              <section className="py-4 space-y-3">
-                <SectionTitle>{t('profile.programTitle')}</SectionTitle>
-                <label className="block">
-                  <span className="text-sm font-bold">{t('profile.startDate')}</span>
-                  <input
-                    type="date"
-                    value={settings.startDate}
-                    onChange={(e) => {
-                      if (e.target.value) onUpdateStartDate(e.target.value);
-                    }}
-                    className="mt-2 min-h-12 w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink focus:border-accent focus:outline-none"
-                  />
-                  <span className="mt-1.5 block text-xs text-muted">
-                    {t('profile.startDateHint')}
-                  </span>
-                </label>
-              </section>
-            )}
           </SettingsGroup>
           <SettingsGroup Icon={Bell} label="Reminders and gym">
             <ReminderCard settings={settings} onUpdate={onUpdateProfile} />

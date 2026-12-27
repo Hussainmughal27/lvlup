@@ -125,6 +125,8 @@ export interface UserSettings {
   weightKg: number | null;
   goal: Goal;
   tone: Tone;
+  // Spoken and written coach lines. Off until the user turns them on.
+  coach: boolean;
   weightUnit: WeightUnit;
   onboarded: boolean;
   // Days marked as sick: they never break the streak
