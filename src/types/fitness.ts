@@ -24,6 +24,8 @@ export type LoadType = 'weight' | 'assist' | 'time' | 'bodyweight';
 
 export interface ExerciseMedia {
   frames: string[];
+  video?: string;
+  poster?: string;
 }
 
 export interface Exercise {

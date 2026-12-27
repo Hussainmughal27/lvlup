@@ -19,6 +19,8 @@ import {
 
 interface MediaEntry {
   frames?: string[];
+  video?: string;
+  poster?: string;
   instructions?: string[];
 }
 
@@ -31,7 +33,11 @@ export const EXERCISES: Exercise[] = (
   const frames = (entry?.frames?.filter(Boolean) ?? []).map((f) => assetUrl(f));
   return {
     ...ex,
-    media: frames.length > 0 ? { frames } : null,
+    media: frames.length > 0 ? {
+      frames,
+      video: entry?.video && assetUrl(entry.video),
+      poster: entry?.poster && assetUrl(entry.poster),
+    } : null,
     instructions: entry?.instructions?.length ? entry.instructions : undefined,
   };
 });

@@ -1102,5 +1102,8 @@
       "When you touch the floor again, immediately squat down and jump again.",
       "Repeat for the recommended amount of repetitions."
     ]
-  }
+  },
+  "squat": { "frames": ["media/exercise-video/squat-thumb.jpg"], "video": "media/exercise-video/squat.mp4", "poster": "media/exercise-video/squat.jpg" },
+  "barbell_row": { "frames": ["media/exercise-video/barbell_row-thumb.jpg"], "video": "media/exercise-video/barbell_row.mp4", "poster": "media/exercise-video/barbell_row.jpg" },
+  "barbell_bench_press": { "frames": ["media/exercise-video/barbell_bench_press-thumb.jpg"], "video": "media/exercise-video/barbell_bench_press.mp4", "poster": "media/exercise-video/barbell_bench_press.jpg" }
 }
