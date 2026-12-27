@@ -545,6 +545,9 @@ h1, h2 { letter-spacing: -0.02em; }
   padding-bottom: 8px;
 }
 
+.profile-xp { background: repeating-linear-gradient(112deg, var(--color-elevated) 0 6px, transparent 6px 9px); }
+.profile-xp > span { display: block; height: 100%; background: repeating-linear-gradient(112deg, var(--color-signal) 0 6px, transparent 6px 9px); }
+
 /* Shared progress tracks for levels, training balance and nutrition. */
 .progress-track {
   height: 6px;

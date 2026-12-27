@@ -444,14 +444,14 @@ export const Profile: React.FC<ProfileProps> = ({
               </span>
             </div>
             <div
-              className="progress-track mt-2"
+              className="profile-xp mt-2 h-3.5"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={levelInfo.xpForNextLevel}
               aria-valuenow={Math.min(levelInfo.xpForNextLevel, levelInfo.xpIntoLevel)}
               aria-label="Progress to next level"
             >
-              <span style={{ transform: `scaleX(${levelInfo.progress})` }} />
+              <span style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
             </div>
           </header>
 
