@@ -54,7 +54,10 @@ export function TrainingVolume({ sessions, range, unit, onOpen }: {
   const peakLabel = peakValue.toLocaleString('en', peakValue >= 10000
     ? { notation: 'compact', maximumSignificantDigits: 2 }
     : { maximumFractionDigits: peakValue >= 1000 ? 0 : 1 });
-  const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: range === 'all' ? 'numeric' : undefined });
+  const showYear = range === 'all' || range === 'year' || groups[0].start.slice(0, 4) !== String(today.getFullYear());
+  const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: showYear ? 'numeric' : undefined,
+  });
   const from = groups[index ?? 0].start;
   const end = new Date(today);
   if (index !== null && groups[index + 1]) {
