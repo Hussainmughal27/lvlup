@@ -1,0 +1,589 @@
+      'Exercise illustrations by Greg Priday (Everkinetic), https://github.com/everkinetic/data. Atrova adjusts thumbnail contrast and inverts drawings in dark mode with added brightness for thumbnails. Originals and adaptations are licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.',
+      '3D exercise animations © 2026 SportsReflector Research, https://sportsreflector.com/animations, licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Atrova cuts and resizes still frames for previews.',
+      'Welcome photo by cottonbro studio, https://www.pexels.com/photo/4753987/. Cropped and displayed in black and white under the Pexels License (https://www.pexels.com/license/).',
+      'Home photography under the Pexels License (https://www.pexels.com/license/). Barbell photos by Victor Freitas, https://www.pexels.com/photo/841130/ and https://www.pexels.com/photo/703012/. Kettlebells by Pixabay, https://www.pexels.com/photo/416717/.',
+      'Routine covers cropped and adjusted in black and white. Pixabay (CC0, https://creativecommons.org/publicdomain/zero/1.0/) — Push Pull Legs https://www.pexels.com/photo/416754/ and Bodyweight Home https://www.pexels.com/photo/416778/.',
+      'Routine covers under the Pexels License (https://www.pexels.com/license/). Leon Mart — Upper / Lower https://www.pexels.com/photo/1552108/, Full Body Starter https://www.pexels.com/photo/1552252/ and Glute Focus https://www.pexels.com/photo/1552249/. Victor Freitas — Classic 5 Day Split https://www.pexels.com/photo/949126/.',
+
+Food photography
+Cropped and converted to WebP. Each file retains the licence of the source photograph.
+
+Roti (roti.webp) by MR Yashavant
+https://www.pexels.com/photo/tortilla-on-a-black-plate-13084520/
+Pexels  https://www.pexels.com/license/
+
+Paratha (paratha.webp) by Mohammad Fahim
+https://www.pexels.com/photo/delicious-indian-parathas-with-onion-and-mint-garnish-40262799/
+Pexels  https://www.pexels.com/license/
+
+Aloo paratha (aloo-paratha.webp) by Deepak Vallamsetti
+https://commons.wikimedia.org/wiki/File:Aloo_Paratha_with_curd_and_Pickle.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Naan (naan.webp) by Prateek Lall
+https://www.pexels.com/photo/delicious-indian-garlic-naan-with-curry-38579059/
+Pexels  https://www.pexels.com/license/
+
+Rice (rice.webp) by Robert Moutongoh
+https://www.pexels.com/photo/a-bowl-of-cooked-rice-8923092/
+Pexels  https://www.pexels.com/license/
+
+Chicken biryani (chicken-biryani.webp) by alleksana
+https://www.pexels.com/photo/chicken-biryani-on-black-plate-4224304/
+Pexels  https://www.pexels.com/license/
+
+Pulao (pulao.webp) by Muhammad Khawar Nazir
+https://www.pexels.com/photo/delicious-homemade-pea-pulao-in-glass-bowl-35552983/
+Pexels  https://www.pexels.com/license/
+
+Bread slice (bread-slice.webp) by FranHogan
+https://commons.wikimedia.org/wiki/File:Fresh_made_bread_05.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Oats with milk (oats-with-milk.webp) by Iulian Sandu
+https://www.pexels.com/photo/delicious-oatmeal-with-banana-and-raspberry-topping-33874707/
+Pexels  https://www.pexels.com/license/
+
+Daal (daal.webp) by Bharat Mirchandani from Mumbai, India
+https://commons.wikimedia.org/wiki/File:Dal_Tadka_01_(36779549481).jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Chana curry (chana-curry.webp) by Simon Law (sfllaw) from Montréal, QC, Canada
+https://commons.wikimedia.org/wiki/File:Chana_masala.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Mixed sabzi (mixed-sabzi.webp) by Jer Chung
+https://www.pexels.com/photo/bowl-of-cooked-vegetables-2116093/
+Pexels  https://www.pexels.com/license/
+
+Aloo gobi (aloo-gobi.webp) by Sapanabehl
+https://commons.wikimedia.org/wiki/File:Aloo_Ghobi.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Chicken karahi (chicken-karahi.webp) by Miansari66
+https://commons.wikimedia.org/wiki/File:Punjabi_Chicken_Karahi.JPG
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Chicken salan (chicken-salan.webp) by Thamizhpparithi Maari
+https://commons.wikimedia.org/wiki/File:Aesthetic_Chicken_Curry.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Keema (keema.webp) by pelican from Tokyo, Japan
+https://commons.wikimedia.org/wiki/File:Keema_curry_(1114062801).jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Nihari (nihari.webp) by Miansari66
+https://commons.wikimedia.org/wiki/File:Nihari.JPG
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Haleem (haleem.webp) by Halt123halt
+https://commons.wikimedia.org/wiki/File:Pakistani_Haleem_served_with_garnish.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Aloo matar (aloo-matar.webp) by Kunal Lakhotia
+https://www.pexels.com/photo/delicious-indian-vegetable-curry-in-a-skillet-29684979/
+Pexels  https://www.pexels.com/license/
+
+Aloo gosht (aloo-gosht.webp) by Miansari66
+https://commons.wikimedia.org/wiki/File:Aaloo_Gosht_(cropped).JPG
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Bhindi (bhindi.webp) by Shreya Shetty
+https://commons.wikimedia.org/wiki/File:Bhindi_Fry.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Palak (saag) (palak-saag.webp) by Miansari66
+https://commons.wikimedia.org/wiki/File:Punjabi_Sarsoon_Ka_Saag.JPG
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Baingan bharta (baingan-bharta.webp) by Dheerajk88
+https://commons.wikimedia.org/wiki/File:Baigan_Bharta_from_Nagpur.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Kadhi pakora (kadhi-pakora.webp) by Ams4wiki
+https://commons.wikimedia.org/wiki/File:Kadhi_Pakora.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Rajma (rajma.webp) by Gaurav Nemade
+https://commons.wikimedia.org/wiki/File:Rajma_Masala_(32081557778).jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Moong daal (moong-daal.webp) by Subhajeet.only00
+https://commons.wikimedia.org/wiki/File:Veg_Moong_Dal.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Khichdi (khichdi.webp) by Rpande
+https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Chicken korma (chicken-korma.webp) by Miansari66
+https://commons.wikimedia.org/wiki/File:Chicken_Korma.JPG
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Butter chicken (butter-chicken.webp) by Firefly✨
+https://www.pexels.com/photo/delicious-butter-chicken-in-creamy-sauce-37295815/
+Pexels  https://www.pexels.com/license/
+
+Mutton karahi (mutton-karahi.webp) by Shahzaib Damn Cruze
+https://commons.wikimedia.org/wiki/File:Dumba_Karahi_20200627.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Mutton curry (mutton-curry.webp) by Kajori.p
+https://commons.wikimedia.org/wiki/File:Bengali_Mutton_Curry.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Paya (paya.webp) by Miansari66
+https://commons.wikimedia.org/wiki/File:Paya_Curry.JPG
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Dahi (dahi.webp) by Goumisao
+https://commons.wikimedia.org/wiki/File:Curd_in_a_traditional_Manipuri_earthen_pot.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Raita (raita.webp) by Sonia Goyal
+https://commons.wikimedia.org/wiki/File:Cucumber-raita.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Egg, boiled (egg-boiled.webp) by Jahra Tasfia Reza
+https://www.pexels.com/photo/hard-boiled-eggs-on-wooden-cutting-board-39831724/
+Pexels  https://www.pexels.com/license/
+
+Omelette (omelette.webp) by Renee Comet (photographer)
+https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Chicken breast, grilled (chicken-breast-grilled.webp) by fish socks
+https://www.pexels.com/photo/perfectly-grilled-seasoned-chicken-breasts-34138804/
+Pexels  https://www.pexels.com/license/
+
+Chicken tikka (chicken-tikka.webp) by Paklad
+https://commons.wikimedia.org/wiki/File:Chk_Tikka.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Seekh kebab (seekh-kebab.webp) by Jess Lander from Culver City, CA, USA
+https://commons.wikimedia.org/wiki/File:Pakistani_Food_Beef_Kabobs.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Chapli kebab (chapli-kebab.webp) by Murcotipton
+https://commons.wikimedia.org/wiki/File:Chapli_Kebab.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Fish, fried (fish-fried.webp) by Charles Haynes from Bangalore, India
+https://commons.wikimedia.org/wiki/File:Fish,_chips_and_mushy_peas.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Whey protein (whey-protein.webp) by Supplements On Demand
+https://www.pexels.com/photo/a-white-container-and-a-pile-of-dry-food-with-a-clear-spoon-13779116/
+Pexels  https://www.pexels.com/license/
+
+Samosa (samosa.webp) by © Moheen Reeyad
+https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Pakora (pakora.webp) by Babu iyer
+https://commons.wikimedia.org/wiki/File:Onion_pakora_-_a.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Chana chaat (chana-chaat.webp) by Roboture
+https://commons.wikimedia.org/wiki/File:Chaaney_Ki_Chat.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Chicken roll (chicken-roll.webp) by Anil Sharma
+https://www.pexels.com/photo/delicious-spicy-tandoori-chicken-rolls-33430554/
+Pexels  https://www.pexels.com/license/
+
+Shawarma (shawarma.webp) by Vis M
+https://commons.wikimedia.org/wiki/File:Shawarma_2.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Pizza (pizza.webp) by igorovsyannykov
+https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Biscuits (biscuits.webp) by GOLDIEM J
+https://commons.wikimedia.org/wiki/File:Bourbon_and_Custard_Cream.jpeg
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Milk (milk.webp) by NIAID
+https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Chai with sugar (chai-with-sugar.webp) by Dadhichbittu007
+https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Sweet lassi (sweet-lassi.webp) by Krishnam Raju
+https://commons.wikimedia.org/wiki/File:Sweet_Lassi.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Salted lassi (salted-lassi.webp) by Raksanand
+https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Cola (cola.webp) by Cocktailmarler
+https://commons.wikimedia.org/wiki/File:Glass_of_Cola.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Banana (banana.webp) by İbrahim Erkan Bayram | iebarts
+https://www.pexels.com/photo/fresh-yellow-bananas-on-a-table-in-bursa-37182860/
+Pexels  https://www.pexels.com/license/
+
+Apple (apple.webp) by Thamires Costa
+https://www.pexels.com/photo/vibrant-red-apples-arranged-in-a-pile-28856348/
+Pexels  https://www.pexels.com/license/
+
+Mango (mango.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Dates (dates.webp) by Radwan Menzer
+https://www.pexels.com/photo/pile-of-ripe-date-fruits-in-blue-plastic-crates-17877978/
+Pexels  https://www.pexels.com/license/
+
+Almonds (almonds.webp) by Nixon Johnson
+https://www.pexels.com/photo/almonds-in-red-bowl-6003907/
+Pexels  https://www.pexels.com/license/
+
+Peanuts (peanuts.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Peanut butter (peanut-butter.webp) by Famartin
+https://commons.wikimedia.org/wiki/File:2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Gulab jamun (gulab-jamun.webp) by Sapra5379
+https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Kheer (kheer.webp) by stu spivack
+https://commons.wikimedia.org/wiki/File:Kheer.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Halwa (halwa.webp) by E4024
+https://commons.wikimedia.org/wiki/File:Un_helva.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Puri (puri.webp) by Vidyascooking
+https://commons.wikimedia.org/wiki/File:Fluffy_Poori_(cropped).JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Tandoori roti (tandoori-roti.webp) by Ravi Dwivedi
+https://commons.wikimedia.org/wiki/File:Tandoori-roti.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Anda paratha (anda-paratha.webp) by Gaurav Dhwaj Khadka
+https://commons.wikimedia.org/wiki/File:Aanda_Parautha.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Mutton biryani (mutton-biryani.webp) by Subhrajyoti07
+https://commons.wikimedia.org/wiki/File:A_home_made_plate_of_mutton_biryani_served_with_chicken_kassa_cooked_in_the_bengali_style.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Daal chawal (daal-chawal.webp) by Subhashish Panigrahi
+https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Brown rice (brown-rice.webp) by Ceeseven
+https://commons.wikimedia.org/wiki/File:Bowl_of_Cooked_Brown_Rice.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Quinoa (quinoa.webp) by Loren Castillo
+https://www.pexels.com/photo/close-up-of-a-dish-on-a-plate-9218779/
+Pexels  https://www.pexels.com/license/
+
+Cereal with milk (cereal-with-milk.webp) by Unknown photographer/artist
+https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Meal_Breakfast.jpg
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Anda bhurji (anda-bhurji.webp) by Praveen from Bangalore, India
+https://commons.wikimedia.org/wiki/File:Spicy_egg_bhurji_%40_the_eggfactory.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Shami kebab (shami-kebab.webp) by Umais Bin Sajjad at English Wikipedia
+https://commons.wikimedia.org/wiki/File:Shami_Kebab.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Reshmi kebab (reshmi-kebab.webp) by Sumit Surai
+https://commons.wikimedia.org/wiki/File:Food-Chicken-Reshmi-Kebab-3.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Chicken boti (chicken-boti.webp) by Ramesh NG from Bangalore, INDIA
+https://commons.wikimedia.org/wiki/File:Chicken_Tikka,_Delhi_style_(14023948639).jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Salmon, grilled (salmon-grilled.webp) by Mohamed Olwy
+https://www.pexels.com/photo/grilled-salmon-fillet-sizzling-on-barbecue-grill-36734954/
+Pexels  https://www.pexels.com/license/
+
+Tuna (tuna.webp) by IgorCalzone1
+https://commons.wikimedia.org/wiki/File:Thunfisch_(in_ge%C3%B6ffneter_Dose)_1.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Steak (steak.webp) by Jon Sullivan
+https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Greek yogurt (greek-yogurt.webp) by Enisa Halidi
+https://www.pexels.com/photo/delicious-greek-yogurt-with-fresh-fruits-and-honey-29516115/
+Pexels  https://www.pexels.com/license/
+
+Cottage cheese (cottage-cheese.webp) by FASTILY (TALK)
+https://commons.wikimedia.org/wiki/File:Cottagecheese200px.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Cheese slice (cheese-slice.webp) by Hyeon-Jeong Suk
+https://commons.wikimedia.org/wiki/File:Processed_cheese_1.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Tofu (tofu.webp) by DryPot
+https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Aloo tikki (aloo-tikki.webp) by Raveesh Vyas from [Ahmedabad, Noida], India
+https://commons.wikimedia.org/wiki/File:Aloo_Tikki_served_with_chutneys.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Dahi bhalla (dahi-bhalla.webp) by Sherlyn111
+https://commons.wikimedia.org/wiki/File:Dahi_vada_or_dahi_bhalla.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Pani puri (pani-puri.webp) by Sruthi612
+https://commons.wikimedia.org/wiki/File:Pani_Puri1.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Papri chaat (papri-chaat.webp) by Vis M
+https://commons.wikimedia.org/wiki/File:Aloo_Papadi_Chaat_02.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Bun kebab (bun-kebab.webp) by LunaticFringe97
+https://commons.wikimedia.org/wiki/File:Bun_Kabab.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Chicken paratha roll (chicken-paratha-roll.webp) by Andy Mitchell from Glasgow, UK
+https://commons.wikimedia.org/wiki/File:Chicken_Kathi_Roll_(5646735923).jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Chicken nuggets (chicken-nuggets.webp) by James Palinsad
+https://commons.wikimedia.org/wiki/File:Chicken_Nuggets.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Protein bar (protein-bar.webp) by Mx. Granger
+https://commons.wikimedia.org/wiki/File:Three_protein_bars.jpg
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Chips (chips.webp) by Evan-Amos
+https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Popcorn (popcorn.webp) by hello aesthe
+https://www.pexels.com/photo/close-up-shot-of-popcorns-beside-a-vintage-video-recorder-8652476/
+Pexels  https://www.pexels.com/license/
+
+Rooh Afza sharbat (rooh-afza-sharbat.webp) by Divas Grover
+https://commons.wikimedia.org/wiki/File:Rooh_Afza_(Sharbat).JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Sugarcane juice (sugarcane-juice.webp) by Food Trails
+https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Nimbu pani (nimbu-pani.webp) by Philippe Alamazani
+https://www.pexels.com/photo/a-glass-of-lemonade-with-mint-and-a-straw-27551844/
+Pexels  https://www.pexels.com/license/
+
+Mango shake (mango-shake.webp) by Shameel mukkath
+https://www.pexels.com/photo/fresh-mango-shake-in-clear-glass-14930475/
+Pexels  https://www.pexels.com/license/
+
+Banana shake (banana-shake.webp) by Charlotte May
+https://www.pexels.com/photo/fresh-vegan-smoothie-5946789/
+Pexels  https://www.pexels.com/license/
+
+Tea, no sugar (tea-no-sugar.webp) by Beyzanur K.
+https://www.pexels.com/photo/elegant-turkish-tea-in-traditional-glass-28617425/
+Pexels  https://www.pexels.com/license/
+
+Black coffee (black-coffee.webp) by berna
+https://www.pexels.com/photo/cup-of-black-coffee-18274979/
+Pexels  https://www.pexels.com/license/
+
+Latte (latte.webp) by B adger1
+https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Orange juice (orange-juice.webp) by rawpixel.com
+https://commons.wikimedia.org/wiki/File:Orangejuice.jpg
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Coconut water (coconut-water.webp) by Phu Thinh Co
+https://commons.wikimedia.org/wiki/File:Fresh_coconut_water.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Protein shake (protein-shake.webp) by Anete Lusina
+https://www.pexels.com/photo/a-bottle-with-a-protein-shake-standing-on-a-machine-at-the-gym-16513595/
+Pexels  https://www.pexels.com/license/
+
+Orange (orange.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Grapes (grapes.webp) by © Vyacheslav Argenberg
+https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+Watermelon (watermelon.webp) by Kristina Paukshtite
+https://www.pexels.com/photo/two-slices-of-watermelons-on-grass-1591183/
+Pexels  https://www.pexels.com/license/
+
+Guava (guava.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Pomegranate (pomegranate.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Strawberries (strawberries.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Pineapple (pineapple.webp) by Nasiru othman
+https://www.pexels.com/photo/fresh-pineapples-loaded-in-car-trunk-40082914/
+Pexels  https://www.pexels.com/license/
+
+Avocado (avocado.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Cashews (cashews.webp) by cottonbro studio
+https://www.pexels.com/photo/a-close-up-shot-of-cashew-nuts-9811624/
+Pexels  https://www.pexels.com/license/
+
+Pistachios (pistachios.webp) by SC Studio
+https://www.pexels.com/photo/pistachio-nuts-on-white-surface-10060931/
+Pexels  https://www.pexels.com/license/
+
+Walnuts (walnuts.webp) by Ivar Leidus
+https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Sweet potato (sweet-potato.webp) by Kindel Media
+https://www.pexels.com/photo/sweet-potatoes-in-a-crate-7456548/
+Pexels  https://www.pexels.com/license/
+
+Jalebi (jalebi.webp) by Jahra Tasfia Reza
+https://www.pexels.com/photo/delicious-indian-jalebi-on-black-plate-39852584/
+Pexels  https://www.pexels.com/license/
+
+Ras malai (ras-malai.webp) by Shaharbano
+https://commons.wikimedia.org/wiki/File:Ras_Malai_2.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Kulfi (kulfi.webp) by Alisha0421
+https://commons.wikimedia.org/wiki/File:Kesari_Aam_Kulfi_01.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Falooda (falooda.webp) by Randhirreddy at English Wikipedia
+https://commons.wikimedia.org/wiki/File:Faluda.JPG
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Sheer khurma (sheer-khurma.webp) by Muhammad Adnan Asim linkadnan from North Nazimabad, Karachi 74700 ( Sindh ), Pakistan
+https://commons.wikimedia.org/wiki/File:Sheer_Khurma.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Gajar halwa (gajar-halwa.webp) by Jack Baghel
+https://www.pexels.com/photo/top-view-of-gajorer-halwa-dessert-20446403/
+Pexels  https://www.pexels.com/license/
+
+Barfi (barfi.webp) by Jay del Corro
+https://commons.wikimedia.org/wiki/File:Almond_Khoa_based_burfi_Mumbai_India_(cropped).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Laddu (laddu.webp) by Nandhinikandhasamy
+https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Ice cream (ice-cream.webp) by Steven Depolo
+https://commons.wikimedia.org/wiki/File:Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Chocolate bar (chocolate-bar.webp) by Mx. Granger
+https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Donut (donut.webp) by Evan-Amos
+https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg
+Public domain  https://creativecommons.org/publicdomain/mark/1.0/
+
+Grilled chicken salad (grilled-chicken-salad.webp) by Piriyonel Piri
+https://www.pexels.com/photo/fresh-salad-with-grilled-meat-5950811/
+Pexels  https://www.pexels.com/license/
+
+Caesar salad (caesar-salad.webp) by Geoff Peters from Vancouver, BC, Canada
+https://commons.wikimedia.org/wiki/File:Caesar_salad_(2).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Green salad (green-salad.webp) by Victoria Bowers
+https://www.pexels.com/photo/close-up-of-fresh-green-lettuce-leaves-36285423/
+Pexels  https://www.pexels.com/license/
+
+Chicken sandwich (chicken-sandwich.webp) by Lara604
+https://commons.wikimedia.org/wiki/File:Chicken_salad_sandwich_01.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Egg sandwich (egg-sandwich.webp) by David Gossow
+https://commons.wikimedia.org/wiki/File:Egg_Sandwich.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Beef burger (beef-burger.webp) by Hongreddotbrewhouse
+https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Chicken burger (chicken-burger.webp) by Ali Dashti
+https://www.pexels.com/photo/close-up-of-chicken-burgers-17121731/
+Pexels  https://www.pexels.com/license/
+
+French fries (french-fries.webp) by StockSnap
+https://commons.wikimedia.org/wiki/File:French_Fries.JPG
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Pasta (pasta.webp) by Max Griss
+https://www.pexels.com/photo/delicious-rigatoni-pasta-with-parmesan-cheese-37180268/
+Pexels  https://www.pexels.com/license/
+
+Mac and cheese (mac-and-cheese.webp) by Texasfoodgawker
+https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Fried rice (fried-rice.webp) by © Vyacheslav Argenberg
+https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+Chow mein (chow-mein.webp) by Peachyeung316
+https://commons.wikimedia.org/wiki/File:Homemade_Chow_mein_with_shrimps_and_meat_with_a_choy_and_Choung.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+Instant noodles (instant-noodles.webp) by MART PRODUCTION
+https://www.pexels.com/photo/wooden-chopsticks-in-a-bowl-of-noodles-8108045/
+Pexels  https://www.pexels.com/license/
+
+Sushi rolls (sushi-rolls.webp) by Till Krech
+https://commons.wikimedia.org/wiki/File:Makizushi.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Pancakes (pancakes.webp) by Mae Mu
+https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Granola (granola.webp) by Arnold Gatilao from Oakland, CA, USA
+https://commons.wikimedia.org/wiki/File:Granola,_yogurt,_fruit._(16696981528).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Avocado toast (avocado-toast.webp) by Bex Walton from London, England
+https://commons.wikimedia.org/wiki/File:Avocado_toast_at_Voyager_Espresso_(33134505776).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Hummus (hummus.webp) by Beyrouthhh at English Wikipedia
+https://commons.wikimedia.org/wiki/File:Lebanese_style_hummus.jpg
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
