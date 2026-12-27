@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, ChevronRight, X } from 'lucide-react';
 import { UserSettings, WorkoutSession } from '../types/fitness';
-import { formatShortDate, getExerciseById, toDisplayWeight } from '../utils/planHelpers';
+import { computeSessionVolumeKg, countDoneSets, formatShortDate, formatVolume, getExerciseById, toDisplayWeight } from '../utils/planHelpers';
 import { sessionName } from '../utils/sessionName';
 import { HistoryCalendar } from './HistoryCalendar';
 import { Sheet } from './ui/Sheet';
@@ -10,10 +10,11 @@ interface Props {
   sessions: WorkoutSession[];
   settings: UserSettings;
   onClose: () => void;
+  initial?: WorkoutSession;
 }
 
-export function WorkoutHistory({ sessions, settings, onClose }: Props) {
-  const [selected, select] = useState<WorkoutSession>();
+export function WorkoutHistory({ sessions, settings, onClose, initial }: Props) {
+  const [selected, select] = useState(initial);
   const unit = settings.weightUnit;
   return (
     <Sheet label="Workout history" onClose={onClose}>
@@ -28,8 +29,10 @@ export function WorkoutHistory({ sessions, settings, onClose }: Props) {
         {!sessions.length && <p className="text-sm text-muted">Your finished workouts will appear here.</p>}
         {sessions.slice(0, 10).map(s => (
           <button key={s.id} onClick={() => select(s)} className="flex min-h-14 w-full items-center gap-2 border-t border-line text-left text-sm">
-            <span className="flex-1 truncate font-semibold">{sessionName(s)}</span>
-            <span className="text-muted">{formatShortDate(s.date)}</span><ChevronRight size={16} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-semibold">{sessionName(s)}</span>
+              <span className="block text-xs text-muted">{formatShortDate(s.date)} · {countDoneSets(s).done} {countDoneSets(s).done === 1 ? 'set' : 'sets'} · {formatVolume(computeSessionVolumeKg(s), unit)}</span>
+            </span><ChevronRight size={16} />
           </button>
         ))}
       </div>

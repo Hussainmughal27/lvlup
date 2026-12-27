@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Bell, ChevronRight, Database, Dumbbell, Info, Smartphone, UserRound, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload } from 'lucide-react';
+import { ArrowLeft, Bell, ChevronRight, Database, Dumbbell, Info, Smartphone, UserRound, Download, Palette, RefreshCw, Settings as SettingsIcon, ShieldCheck, Trophy, Upload, SquarePen } from 'lucide-react';
 import { SpeakButton } from '../components/SpeakButton';
 import { SpokenText } from '../components/SpokenText';
 import { Button } from '../components/ui/Button';
@@ -297,14 +297,18 @@ export const Profile: React.FC<ProfileProps> = ({
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-signal font-display text-3xl font-bold text-signal-ink"
+                className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-signal font-display text-3xl font-bold text-signal-ink"
               >
                 {(Array.from(settings.displayName.trim())[0] ?? 'A').toUpperCase()}
+                <span className="avatar-stripes" />
               </span>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h2 className="truncate font-display text-3xl font-bold">{settings.displayName.trim() || t('profile.title')}</h2>
                 <p className="mt-1 text-sm font-semibold text-accent">Level {levelInfo.level} · {levelInfo.title}</p>
               </div>
+              <button type="button" aria-label="Edit profile" className="grid size-11 shrink-0 place-items-center" onClick={() => setView('settings')}>
+                <SquarePen size={20} />
+              </button>
             </div>
             <div className="mt-4 flex justify-between gap-2 text-xs font-medium">
               <span>{levelInfo.totalXP.toLocaleString()} XP</span>
@@ -315,14 +319,14 @@ export const Profile: React.FC<ProfileProps> = ({
               </span>
             </div>
             <div
-              className="mt-2 h-2 overflow-hidden rounded-sm bg-elevated"
+              className="segments mt-2 h-3.5"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={levelInfo.xpForNextLevel}
               aria-valuenow={Math.min(levelInfo.xpForNextLevel, levelInfo.xpIntoLevel)}
               aria-label="Progress to next level"
             >
-              <div className="h-full bg-signal" style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
+              <span style={{ width: `${Math.round(levelInfo.progress * 100)}%` }} />
             </div>
           </header>
 

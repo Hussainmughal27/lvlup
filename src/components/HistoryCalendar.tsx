@@ -93,9 +93,9 @@ export const HistoryCalendar: React.FC<{ sessions: WorkoutSession[]; sickDays: s
               type="button"
               onClick={() => setSelected(isSel ? null : key)}
               aria-label={`${key}${trained ? ', trained' : isSick ? ', sick day' : ''}`}
-              className={`flex aspect-square items-center justify-center rounded-full text-xs font-bold ${
+              className={`mx-auto flex h-8 w-9 items-center justify-center rounded-lg text-xs font-bold ${
                 trained
-                  ? 'bg-accent text-accent-ink'
+                  ? 'bg-signal text-signal-ink'
                   : isSick
                     ? 'bg-[#2b7bbf] text-white'
                     : 'text-ink'
