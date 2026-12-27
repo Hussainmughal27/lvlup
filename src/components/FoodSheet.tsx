@@ -1,3 +1,4 @@
+import { FoodThumb } from './FoodThumb';
 import React, { useState } from 'react';
 import { Minus, Plus, X } from 'lucide-react';
 import { Food } from '../data/foods';
@@ -75,18 +76,20 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
 
   return (
     <div
-      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs"
+      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/60"
       onClick={onClose}
     >
       <div
+        role="dialog" aria-label="Add food"
         className="anim-sheet max-h-[92dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[20px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="truncate text-xl font-extrabold">
-              {food ? `${food.emoji} ${food.name}` : name.trim() || 'Your own food'}
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line" />
+        <div className="flex items-center gap-3">
+          {food && <FoodThumb name={food.name} />}
+          <div className="min-w-0 flex-1">
+            <h2 className="heading [overflow-wrap:anywhere]">
+              {food ? food.name : name.trim() || 'Your own food'}
             </h2>
             {food && (
               <p className="text-sm text-muted">
@@ -107,7 +110,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
         {!food && (
           <div className="mt-4 space-y-2">
             <input
-              value={name}
+              aria-label="Food name" value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={60}
               placeholder="Name, for example mom's pulao"
@@ -115,28 +118,28 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
             />
             <div className="grid grid-cols-2 gap-2">
               <input
-                value={kcalText}
+                aria-label="Calories per portion" value={kcalText}
                 onChange={(e) => setKcalText(e.target.value)}
                 inputMode="numeric"
                 placeholder="kcal in 1 portion"
                 className={fieldClass}
               />
               <input
-                value={proteinText}
+                aria-label="Protein in grams" value={proteinText}
                 onChange={(e) => setProteinText(e.target.value)}
                 inputMode="numeric"
                 placeholder="Protein g"
                 className={fieldClass}
               />
               <input
-                value={carbsText}
+                aria-label="Carbohydrates in grams" value={carbsText}
                 onChange={(e) => setCarbsText(e.target.value)}
                 inputMode="numeric"
                 placeholder="Carbs g"
                 className={fieldClass}
               />
               <input
-                value={fatText}
+                aria-label="Fat in grams" value={fatText}
                 onChange={(e) => setFatText(e.target.value)}
                 inputMode="numeric"
                 placeholder="Fat g"
@@ -157,7 +160,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
                 type="button"
                 onClick={() => pickUnit(u.id)}
                 aria-pressed={u.id === unitId}
-                className={`min-h-10 rounded-full px-3.5 text-xs font-bold transition-colors ${
+                className={`min-h-11 rounded-xl px-3.5 text-sm font-semibold ${
                   u.id === unitId ? 'bg-accent text-accent-ink' : 'soft-glass border text-muted'
                 }`}
               >
@@ -190,22 +193,22 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
           </p>
         )}
 
-        <div className="mt-4 flex items-end justify-between rounded-2xl bg-bg px-4 py-3">
+        <div className="mt-4 border-t border-line py-2">
           <p className="num-display text-3xl font-black text-accent">
             {totalKcal}
             <span className="text-base text-muted"> kcal</span>
           </p>
         </div>
         {entry && (
-          <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+          <div className="grid grid-cols-3 divide-x divide-line text-center">
             {[
               ['Protein', totalProtein],
               ['Carbs', totalCarbs],
               ['Fat', totalFat],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-xl bg-bg py-2">
-                <p className="font-mono text-base font-black">{value} g</p>
-                <p className="text-[10px] font-bold tracking-wider text-muted uppercase">{label}</p>
+              <div key={label} className="py-1">
+                <p className="text-base font-semibold tabular-nums">{value} g</p>
+                <p className="text-xs font-medium text-muted">{label}</p>
               </div>
             ))}
           </div>
@@ -215,7 +218,7 @@ export const FoodSheet: React.FC<FoodSheetProps> = ({ food, initialName, onAdd, 
           type="button"
           onClick={() => entry && onAdd(entry)}
           disabled={!entry}
-          className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-base font-black text-accent-ink disabled:opacity-40 active:opacity-90"
+          className="mt-4 min-h-14 w-full rounded-2xl bg-accent text-base font-semibold text-accent-ink disabled:opacity-40 active:opacity-90"
         >
           Add
         </button>

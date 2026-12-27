@@ -1,14 +1,16 @@
-import React from 'react';
+import { useState } from 'react';
+import { Utensils } from 'lucide-react';
 import { foodPhoto } from '../data/foodPhotos';
 
-/** A food's photo, or its emoji on a plain tile when there is no photo yet. */
-export const FoodThumb: React.FC<{ name: string; emoji: string }> = ({ name, emoji }) => {
-  const src = foodPhoto(name);
-  return src ? (
-    <img src={src} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
-  ) : (
-    <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-elevated text-2xl">
-      {emoji}
+export function FoodThumb({ name, custom = false }: { name: string; custom?: boolean }) {
+  const [failed, setFailed] = useState<string>();
+  const src = custom ? null : foodPhoto(name);
+  return (
+    <span aria-hidden className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-elevated text-muted">
+      {src && src !== failed ? (
+        <img src={src} alt="" width={56} height={56} loading="lazy" decoding="async"
+          className="size-full object-cover" onError={() => setFailed(src)} />
+      ) : <Utensils size={21} strokeWidth={1.7} />}
     </span>
   );
-};
+}
