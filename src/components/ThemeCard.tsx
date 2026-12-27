@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Check, Moon, Sun } from 'lucide-react';
 import { Row } from './ui/Row';
 import { Button } from './ui/Button';
-import { Card, SectionTitle } from './ui/Card';
 import { ProBadge } from './PaywallSheet';
 import { openPaywall } from '../utils/paywall';
 import { FONTS, THEMES, ThemeChoice, ThemeMode, getTheme, saveTheme } from '../utils/theme';
@@ -29,7 +28,7 @@ const ChoiceRow: React.FC<{
   <Row
     aria-pressed={on}
     onClick={onPick}
-    className={`border-line not-first:border-t ${on ? 'bg-accent/10' : ''}`}
+    className={`border-line px-2! not-first:border-t ${on ? 'bg-accent/10' : ''}`}
   >
     {lead}
     <span className="min-w-0 flex-1">
@@ -54,9 +53,7 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ isPro }) => {
   };
 
   return (
-    <Card className="space-y-6">
-      <SectionTitle>Appearance</SectionTitle>
-
+    <div className="space-y-6">
       <div className="grid grid-cols-2 gap-2">
         {(['dark', 'light'] as ThemeMode[]).map((m) => (
           <Button
@@ -73,8 +70,8 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ isPro }) => {
       </div>
 
       <div>
-        <p className="mb-2 text-sm font-bold">Accent colour</p>
-        <div className="overflow-hidden rounded-xl border border-line" role="group" aria-label="Accent colour">
+        <p className="section-label mb-2">Accent colour</p>
+        <div className="border-y border-line" role="group" aria-label="Accent colour">
           {THEMES.map((t) => (
             <ChoiceRow
               key={t.id}
@@ -89,8 +86,8 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ isPro }) => {
       </div>
 
       <div>
-        <p className="mb-2 text-sm font-bold">Font</p>
-        <div className="overflow-hidden rounded-xl border border-line" role="group" aria-label="Font">
+        <p className="section-label mb-2">Font</p>
+        <div className="border-y border-line" role="group" aria-label="Font">
           {FONTS.map((f) => (
             <ChoiceRow
               key={f.id}
@@ -112,6 +109,6 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ isPro }) => {
           ))}
         </div>
       </div>
-    </Card>
+    </div>
   );
 };

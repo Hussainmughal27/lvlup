@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { t } from '../i18n';
 import { Exercise } from '../types/fitness';
 import { cueClip, howtoClip } from '../utils/audio';
-import { ExerciseAnimation } from './ExerciseAnimation';
+import { ExerciseAnimation, ExerciseVideo } from './ExerciseAnimation';
 import { SpeakButton } from './SpeakButton';
 
 interface ExerciseDetailSheetProps {
@@ -61,11 +61,11 @@ const SheetBody: React.FC<{ exercise: Exercise; onClose: () => void }> = ({
       </div>
 
       <div className="mt-4">
-        <ExerciseAnimation
-          key={frames.join('|')}
-          frames={frames}
-          alt={exercise.name}
-        />
+        {exercise.media?.video ? (
+          <ExerciseVideo key={exercise.media.video} src={exercise.media.video} poster={exercise.media.poster} alt={exercise.name} />
+        ) : (
+          <ExerciseAnimation key={frames.join('|')} frames={frames} alt={exercise.name} />
+        )}
       </div>
 
       <div className="mt-5">

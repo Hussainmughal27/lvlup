@@ -69,15 +69,22 @@ const Article: React.FC<{ guide: Guide; onBack: () => void }> = ({ guide, onBack
 };
 
 const Row: React.FC<{ guide: Guide; onOpen: () => void }> = ({ guide, onOpen }) => (
-  <button type="button" onClick={onOpen} className="flex min-h-[88px] w-full items-center gap-3.5 px-3.5 py-3 text-left active:bg-elevated">
-    <img src={trainPhoto(guide.photo)} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+  <button type="button" onClick={onOpen} className="flex w-full items-center gap-3.5 py-3 text-left active:opacity-70">
+    <img src={trainPhoto(guide.photo)} alt="" loading="lazy" className="h-20 w-24 shrink-0 rounded-2xl object-cover" />
     <span className="min-w-0 flex-1">
       <span className="line-clamp-2 text-[15px] leading-snug font-bold">{guide.title}</span>
-      <span className="mt-1 block text-xs text-muted">
-        {guide.category} · {guide.minutes} min
-      </span>
+      <span className="mt-1 line-clamp-1 block text-xs text-muted">{guide.summary}</span>
+      <span className="mt-1 block text-xs font-semibold text-accent">{guide.minutes} min read</span>
     </span>
-    <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
+  </button>
+);
+
+/** A photo card for the sideways row of a topic. */
+const Tile: React.FC<{ guide: Guide; onOpen: () => void }> = ({ guide, onOpen }) => (
+  <button type="button" onClick={onOpen} className="flex w-44 shrink-0 snap-start flex-col justify-start text-left active:opacity-70">
+    <img src={trainPhoto(guide.photo)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+    <span className="mt-2 line-clamp-2 text-sm leading-snug font-bold">{guide.title}</span>
+    <span className="mt-1 block text-xs text-muted">{guide.minutes} min read</span>
   </button>
 );
 
@@ -86,52 +93,67 @@ export const Discover: React.FC = () => {
   const [open, setOpen] = useState<Guide | null>(null);
   const featured = useMemo(featuredToday, []);
 
-  if (open) return <Article guide={open} onBack={() => setOpen(null)} />;
+  const choose = (next: 'all' | GuideCategory) => {
+    setFilter(next);
+    window.scrollTo(0, 0);
+  };
 
-  const list = GUIDES.filter((g) => (filter === 'all' || g.category === filter) && !(filter === 'all' && g.id === featured.id));
+  if (open) return <Article guide={open} onBack={() => setOpen(null)} />;
 
   return (
     <div className="space-y-5 px-4 pt-4 tab-page">
       <PageHeader title="Discover" back="/" />
 
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div role="tablist" aria-label="Topic" className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto border-b border-line px-4">
         {(['all', ...CATEGORIES] as const).map((c) => (
           <button
             key={c}
             type="button"
-            aria-pressed={filter === c}
-            onClick={() => setFilter(c)}
-            className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-bold ${
-              filter === c ? 'border-accent bg-accent text-accent-ink' : 'soft-glass text-muted'
+            role="tab"
+            aria-selected={filter === c}
+            onClick={() => choose(c)}
+            className={`-mb-px min-h-11 shrink-0 border-b-2 text-sm font-bold ${
+              filter === c ? 'border-accent text-ink' : 'border-transparent text-muted'
             }`}
           >
-            {c === 'all' ? 'All' : c}
+            {c === 'all' ? 'For you' : c}
           </button>
         ))}
       </div>
 
-      {filter === 'all' && (
-        <button
-          type="button"
-          onClick={() => setOpen(featured)}
-          className="glass-photo relative flex min-h-[220px] w-full flex-col justify-end overflow-hidden rounded-3xl text-left active:scale-[0.99]"
-          style={{ transition: 'transform 0.15s' }}
-        >
-          <img src={trainPhoto(featured.photo)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-85" style={{ objectPosition: '50% 30%' }} />
-          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15" />
-          <span className="relative block p-5 text-white">
-            <span className="text-[11px] font-bold tracking-[0.14em] text-white/70 uppercase">Today · {featured.category}</span>
-            <span className="title mt-1 block text-white">{featured.title}</span>
-            <span className="mt-1 block text-sm text-white/75">{featured.summary}</span>
-          </span>
-        </button>
-      )}
+      {filter === 'all' ? (
+        <>
+          <button type="button" onClick={() => setOpen(featured)} className="block w-full text-left active:opacity-80">
+            <img src={trainPhoto(featured.photo)} alt="" className="aspect-[16/10] w-full rounded-3xl object-cover" style={{ objectPosition: '50% 30%' }} />
+            <span className="section-label mt-3 block">Today's read · {featured.minutes} min</span>
+            <span className="title mt-1 block">{featured.title}</span>
+            <span className="mt-1 block text-sm leading-relaxed text-muted">{featured.summary}</span>
+          </button>
 
-      <div className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border">
-        {list.map((g) => (
-          <Row key={g.id} guide={g} onOpen={() => setOpen(g)} />
-        ))}
-      </div>
+          {CATEGORIES.map((c) => (
+            <section key={c} className="space-y-2.5 border-t border-line pt-4">
+              <div className="flex items-center justify-between">
+                <h2 className="heading">{c}</h2>
+                <button type="button" onClick={() => choose(c)} aria-label={`See all ${c}`} className="flex min-h-9 items-center gap-0.5 text-sm font-bold text-accent">
+                  See all
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4">
+                {GUIDES.filter((g) => g.category === c && g.id !== featured.id).map((g) => (
+                  <Tile key={g.id} guide={g} onOpen={() => setOpen(g)} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </>
+      ) : (
+        <div className="divide-y divide-line">
+          {GUIDES.filter((g) => g.category === filter).map((g) => (
+            <Row key={g.id} guide={g} onOpen={() => setOpen(g)} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

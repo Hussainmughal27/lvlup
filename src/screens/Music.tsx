@@ -67,7 +67,7 @@ const MySongs: React.FC = () => {
       {picker}
 
       {now && (
-        <section className="soft-glass rounded-3xl border p-4">
+        <section className="border-b border-line pb-3">
           <p className="section-label">{player.playing ? 'Now playing' : 'Paused'}</p>
           <p className="mt-1 truncate text-lg font-extrabold">{now.name}</p>
           {player.error && <p className="mt-1 text-xs font-semibold text-danger">This file could not be played.</p>}
@@ -104,7 +104,7 @@ const MySongs: React.FC = () => {
       )}
 
       {loaded && list.length === 0 ? (
-        <section className="soft-glass flex flex-col items-center rounded-3xl border px-6 py-10 text-center">
+        <section className="flex flex-col items-center px-6 py-10 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-elevated text-accent">
             <Music2 className="h-7 w-7" />
           </span>
@@ -130,11 +130,11 @@ const MySongs: React.FC = () => {
               <Plus className="h-4 w-4" strokeWidth={2.6} /> Add
             </button>
           </div>
-          <div className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border">
+          <div className="divide-y divide-line border-y border-line">
             {list.map((s) => {
               const on = now?.id === s.id;
               return (
-                <div key={s.id} className="flex min-h-16 items-center gap-1 pr-1 pl-4">
+                <div key={s.id} className="flex min-h-16 items-center gap-1">
                   <button
                     type="button"
                     onClick={() => play(list, s.id)}
@@ -256,9 +256,9 @@ const SpotifyTab: React.FC = () => {
       {items.length > 0 && (
         <section className="space-y-3">
           <h2 className="heading">Saved</h2>
-          <div className="soft-glass divide-y divide-line overflow-hidden rounded-2xl border">
+          <div className="divide-y divide-line border-y border-line">
             {items.map((i) => (
-              <div key={i.id} className="flex min-h-14 items-center pr-1 pl-4">
+              <div key={i.id} className="flex min-h-14 items-center">
                 <button
                   type="button"
                   onClick={() => setActive(i.id)}
@@ -301,7 +301,7 @@ export const Music: React.FC = () => {
   return (
     <div className="space-y-4 px-4 pt-4 tab-page">
       <PageHeader title="Music" back="/" />
-      <div role="tablist" className="soft-glass grid grid-cols-2 gap-1 rounded-2xl border p-1">
+      <div role="tablist" className="grid grid-cols-2 border-b border-line">
         {(
           [
             ['mine', 'My music'],
@@ -314,7 +314,7 @@ export const Music: React.FC = () => {
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`min-h-11 rounded-xl text-sm font-bold ${tab === id ? 'bg-elevated text-ink' : 'text-muted'}`}
+            className={`-mb-px min-h-11 border-b-2 text-sm font-bold ${tab === id ? 'border-accent text-ink' : 'border-transparent text-muted'}`}
           >
             {label}
           </button>

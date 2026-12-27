@@ -1,7 +1,7 @@
 import { ExerciseRow } from '../components/ExerciseRow';
 import { ExerciseThumbnail } from '../components/ExerciseAnimation';
 import React, { useMemo, useState } from 'react';
-import { Activity, ArrowLeft, ChevronRight, Search, X } from 'lucide-react';
+import { Activity, ArrowLeft, Search, X } from 'lucide-react';
 import { t } from '../i18n';
 import { Exercise, MuscleGroup } from '../types/fitness';
 import { EXERCISES } from '../utils/planHelpers';
@@ -23,7 +23,7 @@ interface Category {
 }
 
 const CATEGORIES: Category[] = [
-    { id: 'chest', label: 'Chest', muscles: ['chest'], cover: 'barbell_bench_press' },
+    { id: 'chest', label: 'Chest', muscles: ['chest'], cover: 'incline_dumbbell_press' },
     { id: 'back', label: 'Back', muscles: ['back'], cover: 'seated_cable_row' },
     { id: 'legs', label: 'Legs', muscles: ['quads', 'hamstrings', 'calves'], cover: 'leg_press' },
     { id: 'shoulders', label: 'Shoulders', muscles: ['shoulders'], cover: 'lateral_raise' },
@@ -134,31 +134,19 @@ export const Exercises: React.FC<ExercisesProps> = ({ onSelectExercise, unavaila
             )}
 
             {showGrid && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-4">
                     {CATEGORIES.map((c) => {
                         const count = visible.filter((ex) => c.muscles.includes(ex.muscle)).length;
                         const photo = EXERCISES.find((ex) => ex.id === c.cover)?.media?.frames?.[0];
                         return (
-                            <button
-                                key={c.id}
-                                type="button"
-                                onClick={() => open(c.id)}
-                                className="glass-photo group aspect-[4/5] text-left active:scale-[0.98]"
-                            >
-                                <div className="absolute inset-x-0 top-0 bottom-17 flex items-center justify-center">
-                                    {photo ? (
-                                        <ExerciseThumbnail src={photo} />
-                                    ) : (
-                                        <Activity aria-hidden className="h-10 w-10 text-accent" />
-                                    )}
-                                </div>
-                                <div className="glass-photo__panel absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-white">
-                                    <span className="min-w-0">
-                                        <span className="block truncate font-display text-xl leading-none font-bold tracking-wide uppercase">{c.label}</span>
-                                        <span className="mt-1 block font-mono text-xs text-white/70">{count} exercises</span>
-                                    </span>
-                                    <ChevronRight className="h-4 w-4 shrink-0 text-white/70" />
-                                </div>
+                            <button key={c.id} type="button" onClick={() => open(c.id)} className="text-left active:scale-[0.98]">
+                                <span className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface">
+                                    {photo ? <ExerciseThumbnail src={photo} /> : <Activity aria-hidden className="h-10 w-10 text-accent" />}
+                                </span>
+                                <span className="mt-2 flex items-baseline justify-between gap-2 px-0.5">
+                                    <span className="truncate text-[15px] font-bold">{c.label}</span>
+                                    <span className="shrink-0 text-xs text-muted">{count}</span>
+                                </span>
                             </button>
                         );
                     })}

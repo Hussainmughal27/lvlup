@@ -10,6 +10,8 @@ interface ExerciseAnimationProps {
 }
 
 const FRAME_MS = 900;
+/** Rendered 3D stills are photos: no white card, contrast change or dark-mode invert. */
+const isPhoto = (src: string) => src.endsWith('.jpg');
 
 function prefersReducedMotion(): boolean {
   try {
@@ -41,7 +43,7 @@ export const ExerciseThumbnail: React.FC<{ src?: string }> = ({ src }) => {
       alt=""
       loading="lazy"
       onError={() => setFailedSrc(src)}
-      className="h-full w-full bg-white object-contain p-1 exercise-thumb"
+      className={isPhoto(src) ? 'h-full w-full object-cover' : 'h-full w-full bg-white object-contain p-1 exercise-thumb'}
     />
   );
 };
@@ -80,7 +82,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           loading="lazy"
           draggable={false}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full bg-white object-contain p-1 ${variant === 'thumb' ? 'exercise-thumb' : '[[data-theme=dark]_&]:invert'} motion-safe:transition-opacity motion-safe:duration-200 ${
+          className={`absolute inset-0 h-full w-full ${isPhoto(src) ? 'object-cover' : `bg-white object-contain p-1 ${variant === 'thumb' ? 'exercise-thumb' : '[[data-theme=dark]_&]:invert'}`} motion-safe:transition-opacity motion-safe:duration-200 ${
             i === frameIdx ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -117,6 +119,44 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
         ) : (
           <Play className="h-3 w-3 fill-current" />
         )}
+        {playing ? t('exercises.tapToPause') : t('exercises.tapToPlay')}
+      </span>
+    </button>
+  );
+};
+
+/** Looping 3D demonstration. Loaded only when a guide is opened; the still stays if it cannot play. */
+export const ExerciseVideo: React.FC<{ src: string; poster?: string; alt: string }> = ({ src, poster, alt }) => {
+  const video = React.useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const toggle = () => {
+    const el = video.current;
+    if (!el) return;
+    if (el.paused) void el.play().catch(() => {});
+    else el.pause();
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={`${alt}: ${playing ? t('exercises.tapToPause') : t('exercises.tapToPlay')}`}
+      className="relative flex h-80 w-full justify-center overflow-hidden rounded-2xl bg-[#111a2b] focus-visible:outline-2 focus-visible:outline-accent"
+    >
+      <video
+        ref={video}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        autoPlay={!prefersReducedMotion()}
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="h-full object-contain"
+      />
+      <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-lg bg-black/70 px-2 py-1 text-xs font-semibold text-white">
+        {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 fill-current" />}
         {playing ? t('exercises.tapToPause') : t('exercises.tapToPlay')}
       </span>
     </button>

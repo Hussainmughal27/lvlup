@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DayCard } from '../components/DayCard';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { ChevronDown } from 'lucide-react';
-import { Card, SectionTitle } from '../components/ui/Card';
+import { SectionTitle } from '../components/ui/Card';
 import { t } from '../i18n';
 import { RoutineBuilder } from '../components/RoutineBuilder';
 import { Exercise, MuscleGroup, Program, UserSettings, WeekdayKey } from '../types/fitness';
@@ -53,6 +53,13 @@ export const Plan: React.FC<PlanProps> = ({
   const [blockId, setBlockId] = useState(currentBlock.id);
   const [selectedDay, setSelectedDay] = useState<WeekdayKey | null>(todayKey);
   const [showSets, setShowSets] = useState(false);
+  const blockRow = useRef<HTMLDivElement>(null);
+  // Bring the block you are in into view, without moving the page.
+  useEffect(() => {
+    const row = blockRow.current;
+    const on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row && on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  }, []);
 
   const block = PLAN.blocks.find((b) => b.id === blockId) ?? currentBlock;
   const days = getBlockDays(block);
@@ -79,27 +86,19 @@ export const Plan: React.FC<PlanProps> = ({
       )}
 
       {/* Which program this is */}
-      <Card className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate heading">
-            {settings.program ? settings.program.name : 'Built-in program'}
-          </p>
-        </div>
+      <div className="flex min-h-11 items-center justify-between gap-3">
+        <p className="min-w-0 truncate heading">{settings.program ? settings.program.name : 'Built-in program'}</p>
         {onChangeProgram && (
-          <button
-            type="button"
-            onClick={onChangeProgram}
-            className="btn-glass min-h-10 shrink-0 rounded-xl px-4 text-xs font-bold"
-          >
+          <button type="button" onClick={onChangeProgram} className="min-h-11 shrink-0 text-sm font-bold text-accent">
             Change
           </button>
         )}
-      </Card>
+      </div>
 
-      {/* Blocks */}
-      <section className="space-y-2.5">
+      {/* Blocks: one row, the picked one described underneath */}
+      <section className="space-y-2">
         <SectionTitle>{t('plan.blocksTitle')}</SectionTitle>
-        <div className="grid grid-cols-3 gap-2">
+        <div ref={blockRow} className="no-scrollbar relative -mx-4 flex gap-2 overflow-x-auto px-4">
           {PLAN.blocks.map((b) => {
             const selected = b.id === block.id;
             const isCurrent = !isPreStart && b.id === currentBlock.id;
@@ -109,17 +108,14 @@ export const Plan: React.FC<PlanProps> = ({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setBlockId(b.id)}
-                className={`relative min-h-[60px] rounded-2xl border px-3 py-2.5 text-left ${
-                  selected ? 'soft-glass is-selected' : 'soft-glass text-ink'
+                className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold ${
+                  selected ? 'bg-accent text-accent-ink' : 'border border-line text-muted'
                 }`}
               >
-                <span className={`block text-[13px] font-extrabold ${selected ? 'text-accent' : ''}`}>{b.name}</span>
-                <span className="mt-0.5 block text-[11px] font-medium text-muted">
-                  {t('plan.weeksRange', { start: b.weeks[0], end: b.weeks[1] })}
-                </span>
+                {b.name}
                 {isCurrent && (
                   <span
-                    className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-accent"
+                    className={`h-1.5 w-1.5 rounded-full ${selected ? 'bg-accent-ink' : 'bg-accent'}`}
                     role="img"
                     aria-label={t('plan.currentBadge')}
                   />
@@ -128,31 +124,27 @@ export const Plan: React.FC<PlanProps> = ({
             );
           })}
         </div>
+        <p className="caption">{t('plan.weeksRange', { start: block.weeks[0], end: block.weeks[1] })}</p>
 
-        <div className="soft-glass rounded-3xl border">
+        <div className="border-y border-line">
           <button
             type="button"
             onClick={() => setShowSets((v) => !v)}
             aria-expanded={showSets}
-            className="flex min-h-12 w-full items-center justify-between px-4 text-left"
+            className="flex min-h-12 w-full items-center justify-between text-left"
           >
-            <span className="text-sm font-extrabold">
-              {t('plan.weeklySets')} <span className="font-semibold text-muted">· {block.name}</span>
-            </span>
+            <span className="text-sm font-bold">{t('plan.weeklySets')}</span>
             <ChevronDown className={`h-4 w-4 text-muted transition-transform ${showSets ? 'rotate-180' : ''}`} />
           </button>
           {showSets && (
-            <div className="space-y-2.5 px-4 pb-4">
+            <div className="space-y-2.5 pb-4">
               {MUSCLES.filter((m) => weeklySets.has(m)).map((m) => {
                 const sets = weeklySets.get(m) ?? 0;
                 return (
                   <div key={m} className="flex items-center gap-3">
                     <span className="w-20 shrink-0 text-xs font-bold">{t(`muscles.${m}`)}</span>
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-bg">
-                      <div
-                        className="h-full rounded-full bg-accent"
-                        style={{ width: `${Math.min(100, (sets / BAR_MAX) * 100)}%` }}
-                      />
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-elevated">
+                      <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (sets / BAR_MAX) * 100)}%` }} />
                     </div>
                     <span className="w-6 shrink-0 text-right font-mono text-xs font-bold">{sets}</span>
                   </div>
@@ -168,7 +160,7 @@ export const Plan: React.FC<PlanProps> = ({
         <div className="flex items-center justify-between">
           <SectionTitle>{t('plan.weeklySplitTitle')}</SectionTitle>
         </div>
-        <div className="space-y-1.5">
+        <div className="divide-y divide-line border-y border-line">
           {WEEKDAY_ORDER.map((dayKey) => {
             const sessionKey = PLAN.week_template[dayKey];
             const isRest = sessionKey === 'rest';
@@ -187,7 +179,7 @@ export const Plan: React.FC<PlanProps> = ({
                   }}
                 />
                 {open && (
-                  <div className="anim-page mt-1.5 space-y-2 rounded-2xl p-0.5">
+                  <div className="anim-page space-y-2 py-2">
                     {settings.program && onUpdateProgram && (
                       <button
                         type="button"

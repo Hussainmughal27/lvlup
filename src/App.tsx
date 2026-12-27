@@ -487,8 +487,9 @@ export function App() {
             )}
             {path === '/discover' && <Discover />}
             {path === '/music' && <Music />}
-            {path === '/nutrition' && (
+            {(path === '/nutrition' || path === '/food') && (
               <Nutrition
+                page={path === '/food' ? 'add' : 'log'}
                 settings={settings}
                 onUpdateSettings={(patch) => void saveSettings({ ...settings, ...patch })}
               />
