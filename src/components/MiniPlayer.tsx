@@ -26,24 +26,26 @@ export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
     <>
       <section aria-label="Local music" className={`music-strip transport ${aboveTabs ? 'above-tabs' : ''}`}>
         <button className="min-w-0 flex-1 gap-3 text-left" onClick={() => setExpanded(true)}>
-          <AudioLines className={player.playing ? 'text-accent' : 'text-muted'} />
+          <span aria-hidden="true" className="ring-art size-9 shrink-0 rounded-md" />
           <span className="min-w-0 flex-1">
             <strong className="block truncate text-sm">{song.name}</strong>
             <span className="block text-xs text-muted">{status} · Local file</span>
           </span>
         </button>
         {controls}
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-line">
+          <span className="block h-full bg-signal" style={{ width: `${player.duration ? (player.time / player.duration) * 100 : 0}%` }} />
+        </span>
       </section>
       {expanded && (
         <Sheet label="Playback controls" onClose={() => setExpanded(false)}>
-          <div className="flex items-center gap-3">
-            <div className="grid size-16 shrink-0 place-items-center rounded-xl bg-elevated text-accent"><AudioLines size={32} /></div>
-            <div className="min-w-0 flex-1">
-              <h2 className="truncate font-bold">{song.name}</h2>
-              <p className="text-sm text-muted">{status} · Local file</p>
-            </div>
+          <div className="flex items-center justify-between">
+            <h2 className="heading">Music</h2>
             <button className="grid size-11 place-items-center" aria-label="Close" onClick={() => setExpanded(false)}><X /></button>
           </div>
+          <div aria-hidden="true" className="ring-art mx-auto mt-1 size-36 rounded-xl" />
+          <p className="mt-3 truncate text-center text-lg font-bold">{song.name}</p>
+          <p className="text-center text-sm text-muted">{status} · Local file</p>
           <input type="range" aria-label="Playback position" className="mt-2 h-11 w-full accent-accent"
             max={player.duration || 1} value={player.time} disabled={!player.duration} step="any"
             onChange={event => seek(event.currentTarget.valueAsNumber)} />

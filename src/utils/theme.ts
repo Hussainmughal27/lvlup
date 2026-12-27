@@ -67,7 +67,7 @@ export function applyTheme(choice: ThemeChoice): void {
   root.setAttribute('data-font', choice.font);
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', choice.mode === 'light' ? '#ffffff' : '#0c0d0f');
+    ?.setAttribute('content', choice.mode === 'light' ? '#faf9f6' : '#0c0d0f');
 }
 
 export function saveTheme(choice: ThemeChoice): void {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, BookOpen, CalendarDays, ChevronRight, ClipboardList, Clock3, Dumbbell } from 'lucide-react';
 import { navigate } from '../router';
-import { Exercise, WorkoutSession } from '../types/fitness';
-import { estimateSessionMinutes, getExerciseById, getProgramProgress, getSessionPlan, getTodayWeekdayKey, PLAN, sessionLabel } from '../utils/planHelpers';
+import { Exercise, WeightUnit, WorkoutSession } from '../types/fitness';
+import { computeSessionVolumeKg, countDoneSets, formatVolume, estimateSessionMinutes, getExerciseById, getProgramProgress, getSessionPlan, getTodayWeekdayKey, PLAN, sessionLabel } from '../utils/planHelpers';
 import { sessionName } from '../utils/sessionName';
 import { ExerciseRow } from './ExerciseRow';
 
@@ -25,6 +25,7 @@ interface Props {
   startDate: string;
   hasHistory: boolean;
   restSeconds: number;
+  unit: WeightUnit;
   active?: WorkoutSession;
   completed?: WorkoutSession;
   onExercise: (exercise: Exercise) => void;
@@ -51,7 +52,7 @@ function NextWorkout({ today, startDate, restSeconds }: Pick<Props, 'today' | 's
   return null;
 }
 
-export function HomeSession({ onStart, onHistory, today, startDate, hasHistory, planKey, week, restSeconds, active, completed, onExercise, children }: Props) {
+export function HomeSession({ onStart, onHistory, today, startDate, hasHistory, planKey, week, restSeconds, unit, active, completed, onExercise, children }: Props) {
   const [help, setHelp] = useState(false);
   const unplanned = !planKey && !active;
   const fresh = unplanned && !completed;
@@ -81,7 +82,7 @@ export function HomeSession({ onStart, onHistory, today, startDate, hasHistory, 
           <div className="mt-2 flex flex-wrap items-center gap-1 text-sm [overflow-wrap:anywhere]">
             {active ? <><Clock3 size={16} /><Elapsed start={active.startedAt} /> · {sets.filter(s => s.done).length} / {sets.length} sets</>
               : fresh ? 'Choose a routine or pick your first exercise.'
-              : rest ? completed ? sessionName(completed) : 'No workout scheduled'
+              : rest ? completed ? `${countDoneSets(completed).done} ${countDoneSets(completed).done === 1 ? 'set' : 'sets'} · ${formatVolume(computeSessionVolumeKg(completed), unit)} lifted` : 'No workout scheduled'
               : <><Clock3 size={16} />{estimateSessionMinutes(planKey!, restSeconds, week)} min · {rows.length} {rows.length === 1 ? 'exercise' : 'exercises'} · {totalSets} {totalSets === 1 ? 'set' : 'sets'}</>}
           </div>
         </div>

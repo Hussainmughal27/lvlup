@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { WeightUnit, WorkoutSession } from '../../types/fitness';
 import { RangeId, isoOf } from '../../utils/analytics';
 import { computeSessionVolumeKg, countDoneSets, formatVolume } from '../../utils/planHelpers';
+import { sessionName } from '../../utils/sessionName';
+import { ChevronRight } from 'lucide-react';
 
 function buckets(sessions: WorkoutSession[], range: RangeId, today: Date) {
   const days = range === 'week' ? 7 : range === 'month' ? 30 : 365;
@@ -15,7 +17,7 @@ function buckets(sessions: WorkoutSession[], range: RangeId, today: Date) {
     date.setDate(start.getDate() + Math.floor(i * days / count));
     const label = range === 'all' ? String(year + i) : date.toLocaleDateString('en-GB',
       range === 'week' ? { weekday: 'short' } : { day: 'numeric', month: 'short' });
-    return { label, start: range === 'all' ? `${year + i}-01-01` : isoOf(date), kg: 0, sets: 0, workouts: 0 };
+    return { label, start: range === 'all' ? `${year + i}-01-01` : isoOf(date), kg: 0, sets: 0, workouts: 0, items: [] as WorkoutSession[] };
   });
   for (const s of sessions) {
     let i = groups.length - 1;
@@ -24,13 +26,15 @@ function buckets(sessions: WorkoutSession[], range: RangeId, today: Date) {
     group.kg += computeSessionVolumeKg(s);
     group.sets += countDoneSets(s).done;
     group.workouts++;
+    group.items.push(s);
   }
   return groups;
 }
 
-export function TrainingVolume({ sessions, range, unit }: {
-  sessions: WorkoutSession[]; range: RangeId; unit: WeightUnit;
+export function TrainingVolume({ sessions, range, unit, onOpen }: {
+  sessions: WorkoutSession[]; range: RangeId; unit: WeightUnit; onOpen: (session: WorkoutSession) => void;
 }) {
+  const [metric, setMetric] = useState<'kg' | 'sets'>('kg');
   const [today] = useState(() => new Date());
   const groups = useMemo(() => buckets(sessions, range, today), [sessions, range, today]);
   const chart = useRef<HTMLDivElement>(null);
@@ -42,7 +46,7 @@ export function TrainingVolume({ sessions, range, unit }: {
     kg: sum.kg + g.kg, sets: sum.sets + g.sets, workouts: sum.workouts + g.workouts,
   }), { kg: 0, sets: 0, workouts: 0 });
   const current = index === null ? total : groups[index];
-  const peak = Math.max(1, ...groups.map(g => g.kg));
+  const peak = Math.max(1, ...groups.map(g => g[metric]));
   const active = index ?? groups.reduce((last, g, i) => g.workouts ? i : last, -1);
   const format = (kg: number) => Number.parseFloat(formatVolume(kg, unit)).toLocaleString();
   const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: range === 'all' ? 'numeric' : undefined });
@@ -53,14 +57,24 @@ export function TrainingVolume({ sessions, range, unit }: {
     end.setDate(end.getDate() - 1);
   }
   return (
-    <section className="border-b border-line pb-3" aria-label="Volume lifted">
+    <section className="border-b border-line pb-3" aria-label="Training chart">
       <div className="flex items-center justify-between text-xs font-semibold text-muted">
-        <h2 className="uppercase tracking-wide">Volume lifted</h2>
+        <h2 className="uppercase tracking-wide">{metric === 'kg' ? 'Volume lifted' : 'Sets completed'}</h2>
         {date(from)}{isoOf(end) !== from && ` – ${date(isoOf(end))}`}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 py-2" aria-live="polite">
-        <span className="font-display text-5xl leading-none font-bold">{format(current.kg)} <small className="text-xl">{unit}</small></span>
-        <span className="text-sm text-muted">{current.workouts} workout{current.workouts !== 1 && 's'} · {current.sets} set{current.sets !== 1 && 's'}</span>
+      <div className="flex items-center justify-between gap-2 py-2">
+        <span className="min-w-0" aria-live="polite">
+          <span className="font-display text-5xl leading-none font-bold">{metric === 'kg' ? format(current.kg) : current.sets} <small className="text-xl">{metric === 'kg' ? unit : current.sets === 1 ? 'set' : 'sets'}</small></span>
+          <span className="block text-sm text-muted">{current.workouts} workout{current.workouts !== 1 && 's'}</span>
+        </span>
+        <span className="flex shrink-0 rounded-lg bg-surface p-0.5" role="group" aria-label="Chart shows">
+          {(['kg', 'sets'] as const).map(m => (
+            <button key={m} type="button" aria-pressed={metric === m} onClick={() => setMetric(m)}
+              className="min-h-10 rounded-md px-3 text-xs font-semibold text-muted aria-pressed:bg-bg aria-pressed:text-ink">
+              {m === 'kg' ? 'Volume' : 'Sets'}
+            </button>
+          ))}
+        </span>
       </div>
       <div ref={chart} className="flex overflow-x-auto">
         {groups.map((g, i) => (
@@ -69,15 +83,24 @@ export function TrainingVolume({ sessions, range, unit }: {
             onClick={() => select(index === i ? null : i)}
             className="min-w-11 flex-1 text-xs font-medium text-muted">
             <span className="flex h-28 items-end justify-center border-b border-line">
-              {g.kg > 0 && <span className={`w-5 rounded-t-sm ${active === i ? 'bg-signal' : 'bg-muted/60'}`}
-                style={{ height: `${Math.max(2, g.kg / peak * 100)}%` }} />}
+              {g[metric] > 0 && <span className={`chart-bar w-5 rounded-t-sm ${active === i ? 'text-signal' : 'text-muted/60'}`}
+                style={{ height: `${Math.max(2, g[metric] / peak * 100)}%` }} />}
             </span>
             <span className={`block pt-2 ${active === i ? 'text-accent' : ''}`}>{g.label}</span>
           </button>
         ))}
       </div>
       {index !== null && <button type="button" className="min-h-11 text-sm font-semibold text-accent" onClick={() => select(null)}>Show range totals</button>}
-      {!total.kg && <p className="mt-2 text-sm text-muted">No weight logged in this range.</p>}
+      {index !== null && groups[index].items.map(item => (
+        <button key={item.id} type="button" onClick={() => onOpen(item)} className="flex min-h-14 w-full items-center gap-2 border-t border-line text-left text-sm">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-semibold">{sessionName(item)}</span>
+            <span className="block text-xs text-muted">{date(item.date)} · {countDoneSets(item).done} {countDoneSets(item).done === 1 ? 'set' : 'sets'} · {formatVolume(computeSessionVolumeKg(item), unit)}</span>
+          </span>
+          <ChevronRight size={16} className="text-muted" />
+        </button>
+      ))}
+      {metric === 'kg' && !total.kg && <p className="mt-2 text-sm text-muted">No weight logged in this range.</p>}
     </section>
   );
 }

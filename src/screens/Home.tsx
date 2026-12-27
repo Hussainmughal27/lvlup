@@ -166,14 +166,14 @@ export const Home: React.FC<HomeProps> = ({
           {week.map(day => (
             <span key={day.key} className="flex flex-col items-center gap-1 text-xs text-muted" aria-current={day.iso === todayISO ? 'date' : undefined}>
               {t(`days.${day.key}`).slice(0, 1)}
-              <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${day.iso === todayISO ? 'bg-signal text-signal-ink' : doneDates.has(day.iso) ? 'bg-accent/10 text-accent' : 'text-ink'}`}>
+              <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${day.iso === todayISO ? 'bg-signal text-signal-ink' : doneDates.has(day.iso) ? 'bg-accent/10 text-accent' : hasPlan && day.date > now && PLAN.week_template[day.key] !== 'rest' ? 'border border-dashed border-muted text-ink' : 'text-ink'}`}>
                 {doneDates.has(day.iso) ? <Check size={16} aria-label="Completed" /> : day.date.getDate()}
               </span>
             </span>
           ))}
         </button>
         {historyOpen && <WorkoutHistory sessions={completed} settings={settings} onClose={() => setHistoryOpen(false)} />}
-        <HomeSession startDate={settings.startDate} hasHistory={completed.length > 0} today={now} week={weekNumber} planKey={hasPlan ? todaySessionKey : null} restSeconds={settings.restSeconds}
+        <HomeSession startDate={settings.startDate} hasHistory={completed.length > 0} today={now} week={weekNumber} planKey={hasPlan ? todaySessionKey : null} restSeconds={settings.restSeconds} unit={settings.weightUnit}
           onStart={startShortcut} onHistory={() => setHistoryOpen(true)}
           active={inProgressSession} completed={completedToday} onExercise={setDetail}>
           <div className="home-links grid grid-cols-3 border-b border-line">

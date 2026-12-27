@@ -13,7 +13,7 @@ export const RadarChart: React.FC<{ data: { label: string; pct: number }[] }> = 
   const shape = data.map((d, i) => pt(i, (d.pct / max) * R).join(',')).join(' ');
   const has = data.some((d) => d.pct > 0);
   return (
-    <svg viewBox={`-28 0 ${size + 56} ${size}`} className="mx-auto block w-full max-w-[280px]" role="img" aria-label="Muscle group distribution">
+    <svg viewBox={`-60 0 ${size + 120} ${size}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label="Muscle group distribution">
       {[0.33, 0.66, 1].map((k) => (
         <polygon key={k} points={poly(R * k)} fill="none" stroke="var(--color-line)" strokeWidth="1" />
       ))}
@@ -46,7 +46,7 @@ export const RadarChart: React.FC<{ data: { label: string; pct: number }[] }> = 
             y={y}
             textAnchor="middle"
             dominantBaseline="middle"
-            fontSize="10.5"
+            fontSize="15"
             fontWeight="600"
             fill="var(--color-muted)"
             style={{ fontFamily: 'var(--font-body)' }}

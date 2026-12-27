@@ -24,7 +24,8 @@ const sections = [
 
 export const Analytics: React.FC<AnalyticsProps> = ({ settings, sessions, onUpdateProfile }) => {
   const [sheet, show] = useState<typeof sections[number][0]>();
-  const close = () => show(undefined);
+  const [picked, pick] = useState<WorkoutSession>();
+  const close = () => { show(undefined); pick(undefined); };
   const { weightUnit } = settings;
   const done = useMemo(() => sessions.filter((s) => s.status === 'completed'), [sessions]);
   const [range, setRange] = useState<RangeId>('week');
@@ -71,7 +72,8 @@ export const Analytics: React.FC<AnalyticsProps> = ({ settings, sessions, onUpda
           </button>
         </section>
       ) : (
-        <TrainingVolume key={range} sessions={scoped} range={range} unit={weightUnit} />
+        <TrainingVolume key={range} sessions={scoped} range={range} unit={weightUnit}
+          onOpen={s => { pick(s); show('Workout history'); }} />
       )}
 
       <PersonalRecordsCard sessions={done} unit={weightUnit} />
@@ -82,7 +84,7 @@ export const Analytics: React.FC<AnalyticsProps> = ({ settings, sessions, onUpda
           </button>
         ))}
       </div>
-      {sheet === 'Workout history' && <WorkoutHistory sessions={done} settings={settings} onClose={close} />}
+      {sheet === 'Workout history' && <WorkoutHistory initial={picked} sessions={done} settings={settings} onClose={close} />}
       {sheet === 'Body measurements' && <Sheet label={sheet} onClose={close}>
         <BodyCard onClose={close} settings={settings} onUpdate={onUpdateProfile} />
       </Sheet>}
@@ -92,7 +94,20 @@ export const Analytics: React.FC<AnalyticsProps> = ({ settings, sessions, onUpda
           <button aria-label="Close" className="grid size-11 place-items-center" onClick={close}><X /></button>
         </div>
         <p className="mb-3 text-sm text-muted">{RANGES.find(r => r.id === range)?.label} · Share of completed sets</p>
-        {share.some(m => m.sets) ? <RadarChart data={share} /> : <p className="text-sm">No sets with muscle data in this range.</p>}
+        {share.some(m => m.sets) ? <>
+          <RadarChart data={share} />
+          <ul className="mt-2">
+            {[...share].sort((x, y) => y.sets - x.sets).map(m => (
+              <li key={m.id} className="border-t border-line py-2.5">
+                <div className="mb-1.5 flex justify-between text-sm">
+                  <span className="font-semibold">{m.label}</span>
+                  <span className="text-muted tabular-nums">{m.pct}% · {m.sets} {m.sets === 1 ? 'set' : 'sets'}</span>
+                </div>
+                <div className="segments h-2.5" aria-hidden="true"><span style={{ width: `${m.pct}%` }} /></div>
+              </li>
+            ))}
+          </ul>
+        </> : <p className="text-sm">No sets with muscle data in this range.</p>}
       </Sheet>}
     </div>
   );
