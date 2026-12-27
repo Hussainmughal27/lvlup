@@ -13,7 +13,7 @@
   },
   {
     "id": "lat_pulldown",
-    "name": "Lat Pulldown",
+    "name": "Lat Pulldown (Wide Grip)",
     "muscle": "back",
     "equipment": "cable",
     "cues": [
@@ -49,7 +49,7 @@
   },
   {
     "id": "biceps_curl",
-    "name": "Biceps Curl",
+    "name": "Bicep Curl",
     "muscle": "biceps",
     "equipment": "dumbbell",
     "cues": [
@@ -61,7 +61,7 @@
   },
   {
     "id": "triceps_pushdown",
-    "name": "Triceps Pushdown",
+    "name": "Cable Pushdown (Bar)",
     "muscle": "triceps",
     "equipment": "cable",
     "cues": [
@@ -73,7 +73,7 @@
   },
   {
     "id": "squat",
-    "name": "Barbell Back Squat",
+    "name": "Barbell Squat",
     "muscle": "quads",
     "equipment": "barbell",
     "cues": [
@@ -97,7 +97,7 @@
   },
   {
     "id": "leg_curl",
-    "name": "Leg Curl",
+    "name": "Lying Leg Curl",
     "muscle": "hamstrings",
     "equipment": "machine",
     "cues": [
@@ -121,7 +121,7 @@
   },
   {
     "id": "plank",
-    "name": "Forearm Plank",
+    "name": "Plank",
     "muscle": "core",
     "equipment": "bodyweight",
     "loadType": "time",
@@ -134,7 +134,7 @@
   },
   {
     "id": "dumbbell_shoulder_press",
-    "name": "Dumbbell Shoulder Press",
+    "name": "Shoulder Press",
     "muscle": "shoulders",
     "equipment": "dumbbell",
     "cues": [
@@ -158,7 +158,7 @@
   },
   {
     "id": "assisted_pull_up",
-    "name": "Assisted Pull-Up",
+    "name": "Assisted Pull-Up Machine",
     "muscle": "back",
     "equipment": "machine",
     "loadType": "assist",
@@ -171,7 +171,7 @@
   },
   {
     "id": "chest_supported_row",
-    "name": "Chest-Supported Row",
+    "name": "Machine Row (Chest Supported)",
     "muscle": "back",
     "equipment": "machine",
     "cues": [
@@ -195,7 +195,7 @@
   },
   {
     "id": "overhead_triceps_extension",
-    "name": "Overhead Triceps Extension",
+    "name": "Overhead Cable Extension",
     "muscle": "triceps",
     "equipment": "cable",
     "cues": [
@@ -207,7 +207,7 @@
   },
   {
     "id": "leg_press",
-    "name": "45° Leg Press",
+    "name": "Leg Press",
     "muscle": "quads",
     "equipment": "machine",
     "cues": [
@@ -219,7 +219,7 @@
   },
   {
     "id": "walking_lunge",
-    "name": "Dumbbell Walking Lunge",
+    "name": "Dumbbell Lunge",
     "muscle": "glutes",
     "equipment": "dumbbell",
     "cues": [
@@ -244,13 +244,13 @@
   },
   {
     "id": "cable_fly",
-    "name": "Cable Fly",
+    "name": "Cable Chest Fly (High to Low)",
     "muscle": "chest",
     "equipment": "cable",
     "cues": [
-      "Set both pulleys at chest height and keep a slight bend in your elbows.",
-      "Bring your hands together in a wide hugging arc and squeeze your chest.",
-      "Return slowly until you feel a stretch across the chest, without letting your shoulders roll forward."
+      "Set both pulleys high and keep a slight bend in your elbows.",
+      "Sweep your hands down and together in front of your hips and squeeze your chest.",
+      "Return slowly until you feel a stretch, without letting your shoulders roll forward."
     ],
     "media": null
   },
@@ -268,7 +268,7 @@
   },
   {
     "id": "one_arm_dumbbell_row",
-    "name": "One-Arm Dumbbell Row",
+    "name": "Dumbbell Row",
     "muscle": "back",
     "equipment": "dumbbell",
     "cues": [
@@ -280,7 +280,7 @@
   },
   {
     "id": "barbell_bench_press",
-    "name": "Barbell Bench Press",
+    "name": "Bench Press",
     "muscle": "chest",
     "equipment": "barbell",
     "cues": [
@@ -292,7 +292,7 @@
   },
   {
     "id": "machine_chest_press",
-    "name": "Machine Chest Press",
+    "name": "Chest Press (Machine)",
     "muscle": "chest",
     "equipment": "machine",
     "cues": [
@@ -304,7 +304,7 @@
   },
   {
     "id": "pec_deck",
-    "name": "Pec Deck Fly",
+    "name": "Pec Deck (Machine)",
     "muscle": "chest",
     "equipment": "machine",
     "cues": [
@@ -316,7 +316,7 @@
   },
   {
     "id": "dips",
-    "name": "Chest Dip",
+    "name": "Dip",
     "muscle": "chest",
     "equipment": "bodyweight",
     "loadType": "bodyweight",
@@ -367,7 +367,7 @@
   },
   {
     "id": "straight_arm_pulldown",
-    "name": "Straight-Arm Pulldown",
+    "name": "Straight Arm Pulldown",
     "muscle": "back",
     "equipment": "cable",
     "cues": [
@@ -415,7 +415,7 @@
   },
   {
     "id": "dumbbell_shrug",
-    "name": "Dumbbell Shrug",
+    "name": "Dumbbell Shrugs",
     "muscle": "back",
     "equipment": "dumbbell",
     "cues": [
@@ -451,7 +451,7 @@
   },
   {
     "id": "cable_curl",
-    "name": "Cable Curl",
+    "name": "Cable Curl (Straight Bar)",
     "muscle": "biceps",
     "equipment": "cable",
     "cues": [
@@ -475,7 +475,7 @@
   },
   {
     "id": "rope_pushdown",
-    "name": "Rope Pushdown",
+    "name": "Cable Pushdown (Rope)",
     "muscle": "triceps",
     "equipment": "cable",
     "cues": [
@@ -487,7 +487,7 @@
   },
   {
     "id": "hack_squat",
-    "name": "Hack Squat",
+    "name": "Hack Squat Machine",
     "muscle": "quads",
     "equipment": "machine",
     "cues": [
@@ -645,7 +645,7 @@
   },
   {
     "id": "cable_glute_kickback",
-    "name": "Cable Glute Kickback",
+    "name": "Cable Kickbacks",
     "muscle": "glutes",
     "equipment": "cable",
     "cues": [
@@ -667,7 +667,7 @@
   },
   {
     "id": "hip_adduction_machine",
-    "name": "Hip Adduction Machine (Inner Thigh)",
+    "name": "Hip Adduction Machine",
     "muscle": "glutes",
     "equipment": "machine",
     "cues": [
@@ -678,7 +678,7 @@
   },
   {
     "id": "dumbbell_sumo_squat",
-    "name": "Dumbbell Sumo Squat",
+    "name": "Sumo Squat",
     "muscle": "glutes",
     "equipment": "dumbbell",
     "cues": [
@@ -700,7 +700,7 @@
   },
   {
     "id": "dumbbell_step_up",
-    "name": "Dumbbell Step-Up",
+    "name": "Dumbbell Step-Ups",
     "muscle": "quads",
     "equipment": "dumbbell",
     "cues": [
@@ -790,7 +790,7 @@
   },
   {
     "id": "dumbbell_romanian_deadlift",
-    "name": "Dumbbell Romanian Deadlift",
+    "name": "Romanian Deadlift (Dumbbell)",
     "muscle": "hamstrings",
     "equipment": "dumbbell",
     "cues": [
@@ -882,7 +882,7 @@
   },
   {
     "id": "machine_shoulder_press",
-    "name": "Machine Shoulder Press",
+    "name": "Shoulder Press Machine",
     "muscle": "shoulders",
     "equipment": "machine",
     "cues": [
@@ -893,7 +893,7 @@
   },
   {
     "id": "dumbbell_front_raise",
-    "name": "Dumbbell Front Raise",
+    "name": "Front Raise",
     "muscle": "shoulders",
     "equipment": "dumbbell",
     "cues": [
@@ -904,7 +904,7 @@
   },
   {
     "id": "overhead_press",
-    "name": "Barbell Overhead Press",
+    "name": "Overhead Press",
     "muscle": "shoulders",
     "equipment": "barbell",
     "cues": [
@@ -915,7 +915,7 @@
   },
   {
     "id": "triceps_kickback",
-    "name": "Dumbbell Triceps Kickback",
+    "name": "Tricep Kickbacks",
     "muscle": "triceps",
     "equipment": "dumbbell",
     "cues": [
@@ -938,7 +938,7 @@
   },
   {
     "id": "deadlift",
-    "name": "Conventional Deadlift",
+    "name": "Deadlift",
     "muscle": "back",
     "equipment": "barbell",
     "cues": [
@@ -973,7 +973,7 @@
   },
   {
     "id": "close_grip_pulldown",
-    "name": "Close-Grip Lat Pulldown",
+    "name": "Lat Pulldown (Close Grip)",
     "muscle": "back",
     "equipment": "cable",
     "cues": [
@@ -1008,9 +1008,9 @@
   },
   {
     "id": "russian_twist",
-    "name": "Russian Twist",
+    "name": "Dumbbell Russian Twist",
     "muscle": "core",
-    "equipment": "bodyweight",
+    "equipment": "dumbbell",
     "cues": [
       "Lean back slightly, chest tall.",
       "Rotate from your ribs, not just your arms."
@@ -1068,7 +1068,7 @@
   },
   {
     "id": "cable_wood_chop",
-    "name": "Cable Wood Chop",
+    "name": "Cable Woodchopper",
     "muscle": "core",
     "equipment": "cable",
     "cues": [
@@ -1091,7 +1091,7 @@
   },
   {
     "id": "mountain_climber",
-    "name": "Mountain Climbers",
+    "name": "Mountain Climber",
     "muscle": "cardio",
     "equipment": "bodyweight",
     "cues": [
@@ -1172,5 +1172,559 @@
     ],
     "media": null,
     "loadType": "time"
+  },
+  {
+    "id": "barbell_front_squat",
+    "name": "Front Squat",
+    "muscle": "quads",
+    "equipment": "barbell",
+    "cues": [
+      "Rest the bar across the front of your shoulders with elbows high.",
+      "Sit down between your hips and keep your chest tall.",
+      "Drive up through mid-foot without letting your elbows drop."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_bulgarian_split_squat",
+    "name": "Bulgarian Split Squat (Barbell)",
+    "muscle": "quads",
+    "equipment": "barbell",
+    "cues": [
+      "Put your back foot on a bench with the bar across your upper back.",
+      "Lower until your front thigh is about level.",
+      "Push through the front foot to stand."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_incline_bench",
+    "name": "Incline Bench Press",
+    "muscle": "chest",
+    "equipment": "barbell",
+    "cues": [
+      "Set the bench to a low incline and pull your shoulder blades back.",
+      "Lower the bar to your upper chest under control.",
+      "Press up and slightly back over your shoulders."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_decline_bench",
+    "name": "Decline Bench Press",
+    "muscle": "chest",
+    "equipment": "barbell",
+    "cues": [
+      "Lock your legs in and grip just wider than your shoulders.",
+      "Lower the bar to your lower chest.",
+      "Press up without bouncing off the chest."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_reverse_bench",
+    "name": "Reverse Bench Press",
+    "muscle": "chest",
+    "equipment": "barbell",
+    "cues": [
+      "Use a palms-up grip with thumbs wrapped round the bar and a spotter close by.",
+      "Lower to the lower chest with elbows near your sides.",
+      "Press up smoothly, starting light."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_close_grip_bench",
+    "name": "Close-Grip Bench Press",
+    "muscle": "triceps",
+    "equipment": "barbell",
+    "cues": [
+      "Grip about shoulder width.",
+      "Keep your elbows close as you lower to the lower chest.",
+      "Press up and finish by straightening your arms."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_clean_and_press",
+    "name": "Clean and Press",
+    "muscle": "shoulders",
+    "equipment": "barbell",
+    "cues": [
+      "Pull the bar from the floor with a flat back.",
+      "Catch it on your shoulders, then brace.",
+      "Press it overhead without leaning back."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_thruster",
+    "name": "Thruster",
+    "muscle": "quads",
+    "equipment": "barbell",
+    "cues": [
+      "Hold the bar on the front of your shoulders.",
+      "Squat, then stand up fast.",
+      "Use that drive to press the bar overhead in one movement."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_snatch",
+    "name": "Snatch",
+    "muscle": "shoulders",
+    "equipment": "barbell",
+    "cues": [
+      "Take a wide grip and keep your back flat off the floor.",
+      "Drive with your legs and pull the bar close to your body.",
+      "Catch it overhead in a squat, then stand. Learn it light with a coach."
+    ],
+    "media": null
+  },
+  {
+    "id": "barbell_clean_and_jerk",
+    "name": "Clean and Jerk",
+    "muscle": "shoulders",
+    "equipment": "barbell",
+    "cues": [
+      "Clean the bar from the floor to your shoulders.",
+      "Dip slightly and drive it overhead.",
+      "Stand steady before lowering. Learn it light with a coach."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_chest_fly",
+    "name": "Chest Fly",
+    "muscle": "chest",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lie on a flat bench with a slight bend in your elbows.",
+      "Open your arms wide until you feel a chest stretch.",
+      "Bring the dumbbells together in an arc."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_decline_press",
+    "name": "Decline Dumbbell Press",
+    "muscle": "chest",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lock your legs on the decline bench.",
+      "Lower the dumbbells beside your lower chest.",
+      "Press up and squeeze without clanking them together."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_single_arm_press",
+    "name": "Single-Arm Dumbbell Press",
+    "muscle": "chest",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lie on the bench with one dumbbell and brace your core.",
+      "Lower it beside your chest without rolling.",
+      "Press up, then swap arms."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_pullover",
+    "name": "Dumbbell Pullover",
+    "muscle": "back",
+    "equipment": "dumbbell",
+    "cues": [
+      "Hold one dumbbell over your chest with both hands.",
+      "Lower it behind your head with elbows slightly bent.",
+      "Pull it back over your chest without arching your lower back."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_renegade_row",
+    "name": "Renegade Row",
+    "muscle": "back",
+    "equipment": "dumbbell",
+    "cues": [
+      "Start in a push-up position on two dumbbells with feet wide.",
+      "Row one dumbbell to your hip without twisting.",
+      "Set it down and switch sides."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_chest_supported_row",
+    "name": "Chest-Supported Dumbbell Row",
+    "muscle": "back",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lie face down on an incline bench.",
+      "Pull your elbows back and squeeze your shoulder blades.",
+      "Lower until your arms are straight."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_deadlift",
+    "name": "Dumbbell Deadlift",
+    "muscle": "hamstrings",
+    "equipment": "dumbbell",
+    "cues": [
+      "Hold the dumbbells close to your legs with a flat back.",
+      "Push your hips back and bend your knees to lower.",
+      "Drive through your feet and stand tall."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_reverse_fly",
+    "name": "Reverse Fly",
+    "muscle": "shoulders",
+    "equipment": "dumbbell",
+    "cues": [
+      "Hinge forward with a flat back.",
+      "Raise the dumbbells out to the sides with soft elbows.",
+      "Lower slowly without swinging."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_concentration_curl",
+    "name": "Concentration Curl",
+    "muscle": "biceps",
+    "equipment": "dumbbell",
+    "cues": [
+      "Sit and brace your elbow against your inner thigh.",
+      "Curl without moving your upper arm.",
+      "Lower all the way down slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_zottman_curl",
+    "name": "Zottman Curl",
+    "muscle": "biceps",
+    "equipment": "dumbbell",
+    "cues": [
+      "Curl up with your palms facing up.",
+      "Turn your palms down at the top.",
+      "Lower slowly, then turn back."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_tricep_extension",
+    "name": "Tricep Extension",
+    "muscle": "triceps",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lie on a bench with your arms straight above you.",
+      "Bend only your elbows to lower the weight.",
+      "Straighten your arms without flaring your elbows."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_overhead_extension",
+    "name": "Overhead Dumbbell Extension",
+    "muscle": "triceps",
+    "equipment": "dumbbell",
+    "cues": [
+      "Hold one dumbbell overhead with both hands.",
+      "Lower it behind your head with elbows pointing forward.",
+      "Press up until your arms are straight."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_close_grip_press",
+    "name": "Close-Grip Dumbbell Press",
+    "muscle": "triceps",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lie on a bench holding the dumbbells together over your chest.",
+      "Lower with your elbows close to your sides.",
+      "Press up and keep the dumbbells touching."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_curtsy_lunge",
+    "name": "Curtsy Lunge",
+    "muscle": "glutes",
+    "equipment": "dumbbell",
+    "cues": [
+      "Step one leg back and across behind the other.",
+      "Lower with your chest up and front knee over your toes.",
+      "Push through the front foot to return."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_calf_raises",
+    "name": "Dumbbell Calf Raises",
+    "muscle": "calves",
+    "equipment": "dumbbell",
+    "cues": [
+      "Stand tall with a dumbbell in each hand.",
+      "Rise as high as you can on the balls of your feet.",
+      "Pause, then lower slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_hip_thrust",
+    "name": "Dumbbell Hip Thrust",
+    "muscle": "glutes",
+    "equipment": "dumbbell",
+    "cues": [
+      "Rest your upper back on a bench with the weight on your hips.",
+      "Drive your hips up until your body is level.",
+      "Squeeze your glutes, then lower."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_swing",
+    "name": "Dumbbell Swing",
+    "muscle": "glutes",
+    "equipment": "dumbbell",
+    "cues": [
+      "Hold the dumbbell with both hands and hinge at the hips.",
+      "Snap your hips forward to swing it to chest height.",
+      "Let it fall back between your legs with a flat back."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_side_bend",
+    "name": "Dumbbell Side Bend",
+    "muscle": "core",
+    "equipment": "dumbbell",
+    "cues": [
+      "Stand tall holding one dumbbell.",
+      "Bend sideways toward the weight without leaning forward.",
+      "Return using your side muscles, then swap."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_woodchopper",
+    "name": "Dumbbell Woodchopper",
+    "muscle": "core",
+    "equipment": "dumbbell",
+    "cues": [
+      "Hold the dumbbell with both hands high on one side.",
+      "Rotate and chop down across to the opposite side.",
+      "Pivot your feet and control the way back."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_weighted_situp",
+    "name": "Weighted Sit-Up",
+    "muscle": "core",
+    "equipment": "dumbbell",
+    "cues": [
+      "Lie with knees bent and hold the weight on your chest.",
+      "Curl up without pulling with your neck.",
+      "Lower slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "db_weighted_plank",
+    "name": "Weighted Plank",
+    "muscle": "core",
+    "equipment": "dumbbell",
+    "cues": [
+      "Set up on your forearms with a partner placing the weight on your back.",
+      "Keep a straight line from head to heels.",
+      "Breathe and stop before your hips sag."
+    ],
+    "media": null,
+    "loadType": "time"
+  },
+  {
+    "id": "machine_incline_chest_press",
+    "name": "Incline Chest Press (Machine)",
+    "muscle": "chest",
+    "equipment": "machine",
+    "cues": [
+      "Set the seat so the handles start at upper chest height.",
+      "Press up and forward with shoulders back.",
+      "Return slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_reverse_pec_deck",
+    "name": "Reverse Pec Deck",
+    "muscle": "shoulders",
+    "equipment": "machine",
+    "cues": [
+      "Sit facing the pad with arms in front.",
+      "Open your arms out and back with soft elbows.",
+      "Return slowly without shrugging."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_preacher_curl",
+    "name": "Preacher Curl Machine",
+    "muscle": "biceps",
+    "equipment": "machine",
+    "cues": [
+      "Rest your upper arms flat on the pad.",
+      "Curl up without lifting your elbows.",
+      "Lower until your arms are nearly straight."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_assisted_dip",
+    "name": "Assisted Dip Machine",
+    "muscle": "triceps",
+    "equipment": "machine",
+    "cues": [
+      "Pick an assistance weight and kneel on the pad.",
+      "Lower until your elbows are about a right angle.",
+      "Press up without shrugging."
+    ],
+    "media": null,
+    "loadType": "assist"
+  },
+  {
+    "id": "machine_smith_hip_thrust",
+    "name": "Smith Machine Hip Thrust",
+    "muscle": "glutes",
+    "equipment": "machine",
+    "cues": [
+      "Rest your upper back on a bench with the bar padded across your hips.",
+      "Unhook and drive your hips up.",
+      "Squeeze, lower, and rehook safely."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_glute_bridge",
+    "name": "Glute Bridge Machine",
+    "muscle": "glutes",
+    "equipment": "machine",
+    "cues": [
+      "Lie back with the pad across your hips.",
+      "Push through your heels to lift your hips.",
+      "Squeeze at the top and lower slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_crunch",
+    "name": "Machine Crunch",
+    "muscle": "core",
+    "equipment": "machine",
+    "cues": [
+      "Sit with the pads set to your size.",
+      "Curl your ribs toward your hips.",
+      "Return slowly without using your arms to pull."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_ab_coaster",
+    "name": "Ab Coaster",
+    "muscle": "core",
+    "equipment": "machine",
+    "cues": [
+      "Kneel on the carriage and rest your forearms.",
+      "Pull your knees up using your abs.",
+      "Lower slowly without swinging."
+    ],
+    "media": null
+  },
+  {
+    "id": "machine_hanging_knee_raise",
+    "name": "Hanging Knee Raise (Assisted)",
+    "muscle": "core",
+    "equipment": "machine",
+    "cues": [
+      "Rest your forearms on the pads with your back supported.",
+      "Raise your knees toward your chest.",
+      "Lower slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "cable_chest_fly_low_high",
+    "name": "Cable Chest Fly (Low to High)",
+    "muscle": "chest",
+    "equipment": "cable",
+    "cues": [
+      "Set both pulleys low and step forward.",
+      "Sweep your hands up and together to chest height.",
+      "Return slowly to a stretch."
+    ],
+    "media": null
+  },
+  {
+    "id": "cable_single_arm_press",
+    "name": "Single Arm Cable Press",
+    "muscle": "chest",
+    "equipment": "cable",
+    "cues": [
+      "Set the pulley at chest height and stagger your feet.",
+      "Press forward with one arm without twisting.",
+      "Return slowly, then swap."
+    ],
+    "media": null
+  },
+  {
+    "id": "cable_front_raise",
+    "name": "Cable Front Raise",
+    "muscle": "shoulders",
+    "equipment": "cable",
+    "cues": [
+      "Stand with the low pulley behind you or between your legs.",
+      "Raise your arms to shoulder height.",
+      "Lower slowly without leaning back."
+    ],
+    "media": null
+  },
+  {
+    "id": "cable_curl_rope",
+    "name": "Cable Curl (Rope)",
+    "muscle": "biceps",
+    "equipment": "cable",
+    "cues": [
+      "Hold the rope with palms facing each other.",
+      "Curl with your elbows at your sides.",
+      "Lower all the way slowly."
+    ],
+    "media": null
+  },
+  {
+    "id": "cable_bayesian_curl",
+    "name": "Bayesian Cable Curl",
+    "muscle": "biceps",
+    "equipment": "cable",
+    "cues": [
+      "Face away from a low pulley with your arm behind your body.",
+      "Curl without letting your elbow move forward.",
+      "Lower to a full stretch."
+    ],
+    "media": null
+  },
+  {
+    "id": "bw_lunge",
+    "name": "Lunge",
+    "muscle": "quads",
+    "equipment": "bodyweight",
+    "cues": [
+      "Stand tall with hands on your hips.",
+      "Step and lower until both knees are bent about a right angle.",
+      "Push back up and switch legs."
+    ],
+    "media": null
   }
 ]

@@ -87,7 +87,7 @@ GitHub Pages serves the app under `/lvlup/`; the workflow sets `GITHUB_PAGES=tru
 - **Build my plan** (Workout > Explore) creates a weekly plan from goal, days a week (2 to 5) and the equipment your gym has. Code: `src/utils/planGenerator.ts`. It never picks an exercise your gym lacks, and avoids repeating exercises across the week.
 - **Build your own workout** lets you pick exercises, sets and reps, then save it (stored in settings, so it is in the JSON backup) or start it at once.
 - **My gym** has one tap setups (Full gym, Home gym, No equipment) plus per exercise switches. Equipment types: machine, cable, barbell, dumbbell, kettlebell, band, bodyweight.
-- The library has 99 exercises, including glute, inner thigh, home and cardio work. Cardio counts in seconds and is not a muscle group for the "all muscles" achievement.
+- The library has 145 exercises, including glute, inner thigh, home and cardio work. Cardio counts in seconds and is not a muscle group for the "all muscles" achievement.
 
 ## Onboarding, your program and calories
 

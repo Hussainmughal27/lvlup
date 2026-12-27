@@ -152,13 +152,6 @@
         "/audio/hanging_knee_raise-cue-3.mp3"
       ]
     },
-    "cable_fly": {
-      "cue": [
-        "/audio/cable_fly-cue-1.mp3",
-        "/audio/cable_fly-cue-2.mp3",
-        "/audio/cable_fly-cue-3.mp3"
-      ]
-    },
     "face_pull": {
       "cue": [
         "/audio/face_pull-cue-1.mp3",

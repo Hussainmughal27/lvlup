@@ -828,5 +828,327 @@
       "When you touch the floor again, immediately squat down and jump again.",
       "Repeat for the recommended amount of repetitions."
     ]
+  },
+  "barbell_front_squat": {
+    "frames": [
+      "media/exercise-video/barbell_front_squat-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_front_squat.mp4",
+    "poster": "media/exercise-video/barbell_front_squat.jpg"
+  },
+  "barbell_bulgarian_split_squat": {
+    "frames": [
+      "media/exercise-video/barbell_bulgarian_split_squat-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_bulgarian_split_squat.mp4",
+    "poster": "media/exercise-video/barbell_bulgarian_split_squat.jpg"
+  },
+  "barbell_incline_bench": {
+    "frames": [
+      "media/exercise-video/barbell_incline_bench-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_incline_bench.mp4",
+    "poster": "media/exercise-video/barbell_incline_bench.jpg"
+  },
+  "barbell_decline_bench": {
+    "frames": [
+      "media/exercise-video/barbell_decline_bench-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_decline_bench.mp4",
+    "poster": "media/exercise-video/barbell_decline_bench.jpg"
+  },
+  "barbell_reverse_bench": {
+    "frames": [
+      "media/exercise-video/barbell_reverse_bench-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_reverse_bench.mp4",
+    "poster": "media/exercise-video/barbell_reverse_bench.jpg"
+  },
+  "barbell_close_grip_bench": {
+    "frames": [
+      "media/exercise-video/barbell_close_grip_bench-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_close_grip_bench.mp4",
+    "poster": "media/exercise-video/barbell_close_grip_bench.jpg"
+  },
+  "barbell_clean_and_press": {
+    "frames": [
+      "media/exercise-video/barbell_clean_and_press-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_clean_and_press.mp4",
+    "poster": "media/exercise-video/barbell_clean_and_press.jpg"
+  },
+  "barbell_thruster": {
+    "frames": [
+      "media/exercise-video/barbell_thruster-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_thruster.mp4",
+    "poster": "media/exercise-video/barbell_thruster.jpg"
+  },
+  "barbell_snatch": {
+    "frames": [
+      "media/exercise-video/barbell_snatch-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_snatch.mp4",
+    "poster": "media/exercise-video/barbell_snatch.jpg"
+  },
+  "barbell_clean_and_jerk": {
+    "frames": [
+      "media/exercise-video/barbell_clean_and_jerk-thumb.jpg"
+    ],
+    "video": "media/exercise-video/barbell_clean_and_jerk.mp4",
+    "poster": "media/exercise-video/barbell_clean_and_jerk.jpg"
+  },
+  "db_chest_fly": {
+    "frames": [
+      "media/exercise-video/db_chest_fly-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_chest_fly.mp4",
+    "poster": "media/exercise-video/db_chest_fly.jpg"
+  },
+  "db_decline_press": {
+    "frames": [
+      "media/exercise-video/db_decline_press-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_decline_press.mp4",
+    "poster": "media/exercise-video/db_decline_press.jpg"
+  },
+  "db_single_arm_press": {
+    "frames": [
+      "media/exercise-video/db_single_arm_press-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_single_arm_press.mp4",
+    "poster": "media/exercise-video/db_single_arm_press.jpg"
+  },
+  "db_pullover": {
+    "frames": [
+      "media/exercise-video/db_pullover-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_pullover.mp4",
+    "poster": "media/exercise-video/db_pullover.jpg"
+  },
+  "db_renegade_row": {
+    "frames": [
+      "media/exercise-video/db_renegade_row-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_renegade_row.mp4",
+    "poster": "media/exercise-video/db_renegade_row.jpg"
+  },
+  "db_chest_supported_row": {
+    "frames": [
+      "media/exercise-video/db_chest_supported_row-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_chest_supported_row.mp4",
+    "poster": "media/exercise-video/db_chest_supported_row.jpg"
+  },
+  "db_deadlift": {
+    "frames": [
+      "media/exercise-video/db_deadlift-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_deadlift.mp4",
+    "poster": "media/exercise-video/db_deadlift.jpg"
+  },
+  "db_reverse_fly": {
+    "frames": [
+      "media/exercise-video/db_reverse_fly-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_reverse_fly.mp4",
+    "poster": "media/exercise-video/db_reverse_fly.jpg"
+  },
+  "db_concentration_curl": {
+    "frames": [
+      "media/exercise-video/db_concentration_curl-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_concentration_curl.mp4",
+    "poster": "media/exercise-video/db_concentration_curl.jpg"
+  },
+  "db_zottman_curl": {
+    "frames": [
+      "media/exercise-video/db_zottman_curl-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_zottman_curl.mp4",
+    "poster": "media/exercise-video/db_zottman_curl.jpg"
+  },
+  "db_tricep_extension": {
+    "frames": [
+      "media/exercise-video/db_tricep_extension-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_tricep_extension.mp4",
+    "poster": "media/exercise-video/db_tricep_extension.jpg"
+  },
+  "db_overhead_extension": {
+    "frames": [
+      "media/exercise-video/db_overhead_extension-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_overhead_extension.mp4",
+    "poster": "media/exercise-video/db_overhead_extension.jpg"
+  },
+  "db_close_grip_press": {
+    "frames": [
+      "media/exercise-video/db_close_grip_press-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_close_grip_press.mp4",
+    "poster": "media/exercise-video/db_close_grip_press.jpg"
+  },
+  "db_curtsy_lunge": {
+    "frames": [
+      "media/exercise-video/db_curtsy_lunge-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_curtsy_lunge.mp4",
+    "poster": "media/exercise-video/db_curtsy_lunge.jpg"
+  },
+  "db_calf_raises": {
+    "frames": [
+      "media/exercise-video/db_calf_raises-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_calf_raises.mp4",
+    "poster": "media/exercise-video/db_calf_raises.jpg"
+  },
+  "db_hip_thrust": {
+    "frames": [
+      "media/exercise-video/db_hip_thrust-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_hip_thrust.mp4",
+    "poster": "media/exercise-video/db_hip_thrust.jpg"
+  },
+  "db_swing": {
+    "frames": [
+      "media/exercise-video/db_swing-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_swing.mp4",
+    "poster": "media/exercise-video/db_swing.jpg"
+  },
+  "db_side_bend": {
+    "frames": [
+      "media/exercise-video/db_side_bend-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_side_bend.mp4",
+    "poster": "media/exercise-video/db_side_bend.jpg"
+  },
+  "db_woodchopper": {
+    "frames": [
+      "media/exercise-video/db_woodchopper-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_woodchopper.mp4",
+    "poster": "media/exercise-video/db_woodchopper.jpg"
+  },
+  "db_weighted_situp": {
+    "frames": [
+      "media/exercise-video/db_weighted_situp-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_weighted_situp.mp4",
+    "poster": "media/exercise-video/db_weighted_situp.jpg"
+  },
+  "db_weighted_plank": {
+    "frames": [
+      "media/exercise-video/db_weighted_plank-thumb.jpg"
+    ],
+    "video": "media/exercise-video/db_weighted_plank.mp4",
+    "poster": "media/exercise-video/db_weighted_plank.jpg"
+  },
+  "machine_incline_chest_press": {
+    "frames": [
+      "media/exercise-video/machine_incline_chest_press-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_incline_chest_press.mp4",
+    "poster": "media/exercise-video/machine_incline_chest_press.jpg"
+  },
+  "machine_reverse_pec_deck": {
+    "frames": [
+      "media/exercise-video/machine_reverse_pec_deck-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_reverse_pec_deck.mp4",
+    "poster": "media/exercise-video/machine_reverse_pec_deck.jpg"
+  },
+  "machine_preacher_curl": {
+    "frames": [
+      "media/exercise-video/machine_preacher_curl-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_preacher_curl.mp4",
+    "poster": "media/exercise-video/machine_preacher_curl.jpg"
+  },
+  "machine_assisted_dip": {
+    "frames": [
+      "media/exercise-video/machine_assisted_dip-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_assisted_dip.mp4",
+    "poster": "media/exercise-video/machine_assisted_dip.jpg"
+  },
+  "machine_smith_hip_thrust": {
+    "frames": [
+      "media/exercise-video/machine_smith_hip_thrust-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_smith_hip_thrust.mp4",
+    "poster": "media/exercise-video/machine_smith_hip_thrust.jpg"
+  },
+  "machine_glute_bridge": {
+    "frames": [
+      "media/exercise-video/machine_glute_bridge-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_glute_bridge.mp4",
+    "poster": "media/exercise-video/machine_glute_bridge.jpg"
+  },
+  "machine_crunch": {
+    "frames": [
+      "media/exercise-video/machine_crunch-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_crunch.mp4",
+    "poster": "media/exercise-video/machine_crunch.jpg"
+  },
+  "machine_ab_coaster": {
+    "frames": [
+      "media/exercise-video/machine_ab_coaster-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_ab_coaster.mp4",
+    "poster": "media/exercise-video/machine_ab_coaster.jpg"
+  },
+  "machine_hanging_knee_raise": {
+    "frames": [
+      "media/exercise-video/machine_hanging_knee_raise-thumb.jpg"
+    ],
+    "video": "media/exercise-video/machine_hanging_knee_raise.mp4",
+    "poster": "media/exercise-video/machine_hanging_knee_raise.jpg"
+  },
+  "cable_chest_fly_low_high": {
+    "frames": [
+      "media/exercise-video/cable_chest_fly_low_high-thumb.jpg"
+    ],
+    "video": "media/exercise-video/cable_chest_fly_low_high.mp4",
+    "poster": "media/exercise-video/cable_chest_fly_low_high.jpg"
+  },
+  "cable_single_arm_press": {
+    "frames": [
+      "media/exercise-video/cable_single_arm_press-thumb.jpg"
+    ],
+    "video": "media/exercise-video/cable_single_arm_press.mp4",
+    "poster": "media/exercise-video/cable_single_arm_press.jpg"
+  },
+  "cable_front_raise": {
+    "frames": [
+      "media/exercise-video/cable_front_raise-thumb.jpg"
+    ],
+    "video": "media/exercise-video/cable_front_raise.mp4",
+    "poster": "media/exercise-video/cable_front_raise.jpg"
+  },
+  "cable_curl_rope": {
+    "frames": [
+      "media/exercise-video/cable_curl_rope-thumb.jpg"
+    ],
+    "video": "media/exercise-video/cable_curl_rope.mp4",
+    "poster": "media/exercise-video/cable_curl_rope.jpg"
+  },
+  "cable_bayesian_curl": {
+    "frames": [
+      "media/exercise-video/cable_bayesian_curl-thumb.jpg"
+    ],
+    "video": "media/exercise-video/cable_bayesian_curl.mp4",
+    "poster": "media/exercise-video/cable_bayesian_curl.jpg"
+  },
+  "bw_lunge": {
+    "frames": [
+      "media/exercise-video/bw_lunge-thumb.jpg"
+    ],
+    "video": "media/exercise-video/bw_lunge.mp4",
+    "poster": "media/exercise-video/bw_lunge.jpg"
   }
 }
