@@ -39,7 +39,7 @@
   --tab-bar-height: 56px;
   --tab-bar-offset: 0px;
   --tab-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tab-bar-offset));
-  --tab-clearance: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px) + var(--page-gap));
+  --tab-clearance: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px) + var(--spotify-height, 0px) + var(--page-gap));
   --workout-action-height: 56px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
@@ -541,9 +541,26 @@ h1, h2 { letter-spacing: -0.02em; }
   padding-bottom: 0;
 }
 :root:has(.music-strip) .rest-strip {
-  bottom: calc(var(--music-height) + env(safe-area-inset-bottom));
+  bottom: calc(var(--music-height) + var(--spotify-height, 0px) + env(safe-area-inset-bottom));
   padding-bottom: 8px;
 }
+
+/* Spotify keeps playing in this bar after leaving the Music screen. It sits above the local music strip. */
+:root:has(.spotify-mini) { --spotify-height: 80px; }
+:root:has(.spotify-mini) .rest-strip { bottom: calc(var(--music-height, 0px) + 80px + env(safe-area-inset-bottom)); }
+.spotify-mini {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  margin-inline: auto;
+  display: flex;
+  max-width: 480px;
+  height: 80px;
+  bottom: calc(var(--music-height, 0px) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line);
+}
+.spotify-mini.above-tabs { bottom: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px)); }
 
 .profile-xp { background: repeating-linear-gradient(112deg, var(--color-elevated) 0 6px, transparent 6px 9px); }
 .profile-xp > span { display: block; height: 100%; background: repeating-linear-gradient(112deg, var(--color-signal) 0 6px, transparent 6px 9px); }
