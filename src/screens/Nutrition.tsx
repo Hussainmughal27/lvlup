@@ -253,7 +253,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
       )}
       {toast && !sheet && (
         <Portal>
-          <div className="anim-fade pointer-events-none fixed inset-x-0 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--music-height,0px))] z-[60] flex justify-center px-4">
+          <div className="anim-fade pointer-events-none fixed inset-x-0 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+var(--music-height,0px)+var(--spotify-height,0px))] z-[60] flex justify-center px-4">
             <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl border border-line bg-elevated px-4 py-1 text-sm font-bold text-ink shadow-lg">
               <span className="truncate">{toast.text}</span>
               {toast.undo && (
@@ -268,7 +268,7 @@ export const Nutrition: React.FC<NutritionProps> = ({ page, settings, onUpdateSe
     </>
   );
 
-  const pagePadding = 'px-4 pt-4 pb-[calc(5rem+var(--music-height,0px)+env(safe-area-inset-bottom))]';
+  const pagePadding = 'px-4 pt-4 pb-[calc(5rem+var(--music-height,0px)+var(--spotify-height,0px)+env(safe-area-inset-bottom))]';
 
   if (page === 'add') {
     const sections =

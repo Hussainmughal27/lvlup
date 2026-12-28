@@ -523,7 +523,7 @@ export function App() {
         <MiniPlayer key={path} aboveTabs={isTab} />
       )}
 
-      {path !== '/welcome' && <SpotifyDock aboveTabs={isTab} />}
+      {path !== '/welcome' && <SpotifyDock aboveTabs={isTab} hidden={path === '/summary'} />}
 
       <ExercisePickerModal
         open={emptyPicker}

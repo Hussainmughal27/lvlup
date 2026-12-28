@@ -600,7 +600,7 @@ export const WorkoutPlayer: React.FC<WorkoutPlayerProps> = ({
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-[480px] flex-1 px-4 pb-[calc(9rem+env(safe-area-inset-bottom)+var(--music-height,0px))]">
+      <main className="mx-auto w-full max-w-[480px] flex-1 px-4 pb-[calc(9rem+env(safe-area-inset-bottom)+var(--music-height,0px)+var(--spotify-height,0px))]">
         {session.exercises.map((ex, i) => {
           if (i !== selected) return null;
           const { meta, loadType, lastSets, hint } = infoFor(ex);
