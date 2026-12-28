@@ -149,7 +149,10 @@
     "poster": "media/exercise-video/walking_lunge.jpg"
   },
   "hanging_knee_raise": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-hanging_knee_raise-relaxation.png",
+      "/media/exercises/atrova-hanging_knee_raise-tension.png"
+    ],
     "instructions": [
       "Hang from a stable bar with your arms straight and your body still.",
       "Bend both knees and draw them toward your chest, gently curling your hips up.",
@@ -375,7 +378,10 @@
   "ab_wheel": {
     "dbId": "Ab_Roller",
     "dbName": "Ab Roller",
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-ab_wheel-relaxation.png",
+      "/media/exercises/atrova-ab_wheel-tension.png"
+    ],
     "instructions": [
       "Hold the Ab Roller with both hands and kneel on the floor.",
       "Now place the ab roller on the floor in front of you so that you are on all your hands and knees (as in a kneeling push up position). This will be your starting position.",
