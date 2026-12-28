@@ -558,9 +558,24 @@ h1, h2 { letter-spacing: -0.02em; }
   height: 80px;
   bottom: calc(var(--music-height, 0px) + env(safe-area-inset-bottom));
   background: var(--color-bg);
-  border-top: 1px solid var(--color-line);
 }
 .spotify-mini.above-tabs { bottom: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px)); }
+.spotify-away { position: fixed; left: -9999px; top: 0; display: flex; width: 320px; height: 80px; }
+.spotify-sheet {
+  position: fixed;
+  z-index: 50;
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  max-width: 480px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: 16px 16px max(1.5rem, env(safe-area-inset-bottom));
+}
 
 .profile-xp { background: repeating-linear-gradient(112deg, var(--color-elevated) 0 6px, transparent 6px 9px); }
 .profile-xp > span { display: block; height: 100%; background: repeating-linear-gradient(112deg, var(--color-signal) 0 6px, transparent 6px 9px); }

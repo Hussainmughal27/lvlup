@@ -1,16 +1,92 @@
-import { useLayoutEffect, useRef } from 'react';
-import { X } from 'lucide-react';
-import { embedUrl } from '../utils/spotify';
-import { loadInSpotify, useSpotifyPlayer } from '../utils/spotifyPlayer';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronUp, X } from 'lucide-react';
+import { embedHeight, embedUrl, loadSpotify, SpotifyItem } from '../utils/spotify';
+import { EmbedController, loadSpotifyApi } from '../utils/spotifyApi';
+import { bringToFront, loadInSpotify, useSpotifyPlayer } from '../utils/spotifyPlayer';
+import { toggle as toggleLocal, usePlayer } from '../utils/musicPlayer';
 
-/** The one Spotify player. It stays mounted and only moves, because an iframe reloads if re-created. */
+const uri = (item: SpotifyItem) => `spotify:${item.kind}:${item.id}`;
+
+/**
+ * The one Spotify player, kept mounted so the music never stops between screens.
+ * It shows in place on the Music screen and as a bar elsewhere, which opens into a sheet.
+ * The bar is Spotify's own compact player, so it carries each song's cover and colour.
+ */
 export function SpotifyDock({ aboveTabs }: { aboveTabs: boolean }) {
-  const { item, slot } = useSpotifyPlayer();
-  const box = useRef<HTMLElement>(null);
+  const { item, slot, front } = useSpotifyPlayer();
+  return item ? <Dock item={item} slot={slot} front={front} aboveTabs={aboveTabs} /> : null;
+}
 
-  // On the Music screen, lie exactly over the space left for the player.
+interface DockProps {
+  item: SpotifyItem;
+  slot: HTMLElement | null;
+  front: 'spotify' | 'local';
+  aboveTabs: boolean;
+}
+
+function Dock({ item, slot, front, aboveTabs }: DockProps) {
+  const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [plain, setPlain] = useState(false);
+  const [reload, setReload] = useState(0);
+  const holder = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const controller = useRef<EmbedController | null>(null);
+  const latest = useRef(item);
+  latest.current = item;
+  const local = usePlayer();
+  const inline = slot !== null;
+
+  useEffect(() => {
+    let alive = true;
+    void loadSpotifyApi()
+      .then((api) => {
+        if (!alive || !holder.current) return;
+        const target = document.createElement('div');
+        holder.current.appendChild(target);
+        const first = latest.current;
+        api.createController(target, { uri: uri(first), width: '100%', height: '100%' }, (c) => {
+          if (!alive) return c.destroy();
+          controller.current = c;
+          c.addListener('playback_update', (e) => setPlaying(!e.data.isPaused));
+          if (latest.current.id !== first.id) c.loadUri(uri(latest.current));
+        });
+      })
+      .catch(() => alive && setPlain(true));
+    return () => {
+      alive = false;
+      controller.current?.destroy();
+      controller.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    controller.current?.loadUri(uri(item));
+    setPlaying(false);
+  }, [item.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Only one song at a time: whichever starts last pauses the other.
+  useEffect(() => {
+    if (!playing) return;
+    bringToFront('spotify');
+    if (local.playing) void toggleLocal();
+  }, [playing]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!local.playing) return;
+    bringToFront('local');
+    if (playing) controller.current?.togglePlay();
+    // Without the API the player cannot be paused, only reloaded.
+    else if (plain) setReload((n) => n + 1);
+  }, [local.playing]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (inline) setOpen(false);
+  }, [inline]);
+
+  // On the Music screen, lie exactly over the space left for the player, and stay under the tab bar.
   useLayoutEffect(() => {
-    const el = box.current;
+    const el = panel.current;
     if (!el) return;
     if (!slot) {
       el.style.cssText = '';
@@ -19,42 +95,77 @@ export function SpotifyDock({ aboveTabs }: { aboveTabs: boolean }) {
     let frame = 0;
     const follow = () => {
       const to = slot.getBoundingClientRect();
-      const from = (el.offsetParent ?? document.body).getBoundingClientRect();
-      el.style.cssText = `position:absolute;top:${to.top - from.top}px;left:${to.left - from.left}px;width:${to.width}px;height:${to.height}px`;
+      const tabTop = document.querySelector('.tabbar')?.getBoundingClientRect().top ?? window.innerHeight;
+      el.style.cssText = `position:absolute;top:${to.top + window.scrollY}px;left:${to.left + window.scrollX}px;width:${to.width}px;height:${to.height}px;clip-path:inset(0 0 ${Math.max(0, to.bottom - tabTop)}px 0)`;
       frame = requestAnimationFrame(follow);
     };
     follow();
     return () => cancelAnimationFrame(frame);
-  }, [slot, item]);
+  }, [slot, item.id]);
 
-  if (!item) return null;
+  const sheet = !inline && open;
+  const bar = !inline && !sheet && !(local.started && front === 'local');
+  // Loaded but out of sight while the phone's own music has the bar.
+  const away = !inline && !sheet && !bar;
 
-  return (
-    <section
-      ref={box}
-      aria-label="Spotify player"
-      className={slot ? 'z-20 overflow-hidden rounded-2xl' : `spotify-mini ${aboveTabs ? 'above-tabs' : ''}`}
-    >
-      <iframe
-        key={item.id}
-        title={`Spotify: ${item.label}`}
-        src={embedUrl(item)}
-        className="h-full min-w-0 flex-1"
-        width="100%"
-        height="100%"
-        style={{ border: 0, colorScheme: 'normal' }}
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      />
-      {!slot && (
-        <button
-          type="button"
-          onClick={() => loadInSpotify(null)}
-          aria-label="Close Spotify player"
-          className="grid w-11 shrink-0 place-items-center text-muted active:text-ink"
-        >
-          <X size={18} />
-        </button>
-      )}
-    </section>
+  return createPortal(
+    <>
+      {sheet && <div className="anim-fade fixed inset-0 z-40 bg-black/60" onClick={() => setOpen(false)} />}
+      <div
+        ref={panel}
+        role={sheet ? 'dialog' : undefined}
+        aria-label={inline ? undefined : 'Spotify'}
+        className={inline ? 'z-20' : sheet ? 'spotify-sheet anim-sheet' : away ? 'spotify-away' : `spotify-mini ${aboveTabs ? 'above-tabs' : ''}`}
+        inert={away}
+      >
+        {sheet && (
+          <>
+            <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-line" />
+            <div className="flex items-center justify-between">
+              <h2 className="heading">Spotify</h2>
+              <button className="grid size-11 place-items-center" aria-label="Close" onClick={() => setOpen(false)}><X /></button>
+            </div>
+          </>
+        )}
+        <div ref={holder} className="min-w-0 flex-1 overflow-hidden rounded-2xl" style={{ height: inline ? '100%' : sheet ? embedHeight(item.kind) : 80 }}>
+          {plain && (
+            <iframe
+              key={`${item.id}-${reload}`}
+              title={`Spotify: ${item.label}`}
+              src={embedUrl(item)}
+              width="100%"
+              height="100%"
+              style={{ border: 0, colorScheme: 'normal' }}
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            />
+          )}
+        </div>
+        {sheet && (
+          <>
+            <h3 className="mt-3 border-y border-line py-2 font-bold">Saved</h3>
+            <div className="max-h-36 divide-y divide-line overflow-auto">
+              {loadSpotify().map((i) => (
+                <button key={i.id} onClick={() => loadInSpotify(i)} aria-current={i.id === item.id}
+                  className="flex min-h-12 w-full items-center text-left text-sm aria-current:text-accent">
+                  <span className="min-w-0 flex-1 truncate">{i.label}</span>
+                </button>
+              ))}
+            </div>
+            <button className="mt-3 min-h-11 w-full text-sm font-semibold" onClick={() => loadInSpotify(null)}>Stop Spotify</button>
+          </>
+        )}
+        {bar && (
+          <div className="flex w-11 shrink-0 flex-col">
+            <button className="grid flex-1 place-items-center text-muted active:text-ink" aria-label="Open Spotify" onClick={() => setOpen(true)}>
+              <ChevronUp size={20} />
+            </button>
+            <button className="grid flex-1 place-items-center text-muted active:text-ink" aria-label="Close Spotify player" onClick={() => loadInSpotify(null)}>
+              <X size={18} />
+            </button>
+          </div>
+        )}
+      </div>
+    </>,
+    document.body,
   );
 }

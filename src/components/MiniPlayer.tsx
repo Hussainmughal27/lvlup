@@ -3,13 +3,16 @@ import { AudioLines, Plus, Pause, Play, SkipBack, SkipForward, X } from 'lucide-
 import { currentSong, next, play, prev, seek, stop, toggle, usePlayer } from '../utils/musicPlayer';
 import { fmt, useSongPicker } from './useSongPicker';
 import { Sheet } from './ui/Sheet';
+import { useSpotifyPlayer } from '../utils/spotifyPlayer';
 
 export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
   const { picker, note, choose } = useSongPicker();
   const player = usePlayer();
+  const spotify = useSpotifyPlayer();
   const [expanded, setExpanded] = useState(false);
   const song = currentSong(player);
   if (!song || !player.started) return null;
+  if (spotify.item && spotify.front === 'spotify') return null;
 
   const status = player.error ? 'Playback failed' : player.playing ? 'Playing' : 'Paused';
   const Transport = player.playing ? Pause : Play;
