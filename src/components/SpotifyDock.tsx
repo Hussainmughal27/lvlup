@@ -127,7 +127,7 @@ function Dock({ item, slot, front, aboveTabs }: DockProps) {
             </div>
           </>
         )}
-        <div ref={holder} className="min-w-0 flex-1 overflow-hidden rounded-2xl" style={{ height: inline ? '100%' : sheet ? embedHeight(item.kind) : 80 }}>
+        <div ref={holder} className="spotify-frame min-w-0 flex-1 overflow-hidden rounded-2xl" style={{ height: inline ? '100%' : sheet ? embedHeight(item.kind) : 54 }}>
           {plain && (
             <iframe
               key={`${item.id}-${reload}`}
@@ -155,11 +155,11 @@ function Dock({ item, slot, front, aboveTabs }: DockProps) {
           </>
         )}
         {bar && (
-          <div className="flex w-11 shrink-0 flex-col">
-            <button className="grid flex-1 place-items-center text-muted active:text-ink" aria-label="Open Spotify" onClick={() => setOpen(true)}>
+          <div className="flex shrink-0">
+            <button className="grid w-10 place-items-center text-muted active:text-ink" aria-label="Open Spotify" onClick={() => setOpen(true)}>
               <ChevronUp size={20} />
             </button>
-            <button className="grid flex-1 place-items-center text-muted active:text-ink" aria-label="Close Spotify player" onClick={() => loadInSpotify(null)}>
+            <button className="grid w-10 place-items-center text-muted active:text-ink" aria-label="Close Spotify player" onClick={() => loadInSpotify(null)}>
               <X size={18} />
             </button>
           </div>

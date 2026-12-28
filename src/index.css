@@ -546,8 +546,8 @@ h1, h2 { letter-spacing: -0.02em; }
 }
 
 /* Spotify keeps playing in this bar after leaving the Music screen. It sits above the local music strip. */
-:root:has(.spotify-mini) { --spotify-height: 80px; }
-:root:has(.spotify-mini) .rest-strip { bottom: calc(var(--music-height, 0px) + 80px + env(safe-area-inset-bottom)); }
+:root:has(.spotify-mini) { --spotify-height: 54px; }
+:root:has(.spotify-mini) .rest-strip { bottom: calc(var(--music-height, 0px) + 54px + env(safe-area-inset-bottom)); }
 .spotify-mini {
   position: fixed;
   z-index: 30;
@@ -555,12 +555,20 @@ h1, h2 { letter-spacing: -0.02em; }
   margin-inline: auto;
   display: flex;
   max-width: 480px;
-  height: 80px;
+  height: 54px;
   bottom: calc(var(--music-height, 0px) + env(safe-area-inset-bottom));
   background: var(--color-bg);
 }
 .spotify-mini.above-tabs { bottom: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px)); }
-.spotify-away { position: fixed; left: -9999px; top: 0; display: flex; width: 320px; height: 80px; }
+.spotify-away { position: fixed; left: -9999px; top: 0; display: flex; width: 320px; height: 54px; }
+/* Spotify's smallest player is 80px tall. Drawn at that size and scaled down to match the 54px local strip. */
+.spotify-mini .spotify-frame iframe {
+  width: calc(100% / 0.675) !important;
+  height: 80px !important;
+  transform: scale(0.675);
+  transform-origin: 0 0;
+}
+.spotify-mini .spotify-frame { border-radius: 8px; }
 .spotify-sheet {
   position: fixed;
   z-index: 50;
