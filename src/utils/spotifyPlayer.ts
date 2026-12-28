@@ -14,9 +14,11 @@ interface State {
   playing: boolean;
   /** The edge the music bar was swiped to, if any. */
   tucked: 'left' | 'right' | null;
+  /** Height of the arrow above the bottom edge once dragged. Null: beside the Start button. */
+  tabY: number | null;
 }
 
-let state: State = { item: null, slot: null, front: 'spotify', playing: false, tucked: null };
+let state: State = { item: null, slot: null, front: 'spotify', playing: false, tucked: null, tabY: null };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<State>) {
@@ -27,7 +29,8 @@ function set(patch: Partial<State>) {
 export const loadInSpotify = (item: SpotifyItem | null) =>
   set(item?.id === state.item?.id ? { item } : { item, tucked: null });
 export const setSpotifyPlaying = (playing: boolean) => set({ playing });
-export const setTucked = (tucked: State['tucked']) => set({ tucked });
+export const setTucked = (tucked: State['tucked']) => set({ tucked, tabY: null });
+export const moveTab = (tucked: 'left' | 'right', tabY: number | null) => set({ tucked, tabY });
 export const setSpotifySlot = (slot: HTMLElement | null) => set({ slot });
 
 export const bringToFront = (front: State['front']) => set({ front });

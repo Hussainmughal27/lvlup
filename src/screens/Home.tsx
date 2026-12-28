@@ -50,7 +50,10 @@ export const Home: React.FC<HomeProps> = ({
   onUpdateSettings,
 }) => {
   const player = usePlayer();
-  const musicOn = useSpotifyPlayer().playing || player.playing;
+  const spotify = useSpotifyPlayer();
+  const musicOn = spotify.playing || player.playing;
+  // The Start button makes room while the music arrow sits beside it.
+  const arrowAt = spotify.tabY === null && (spotify.item || player.started) ? spotify.tucked : null;
   const [historyOpen, setHistoryOpen] = useState(false);
   const nowSong = currentSong(player);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -258,6 +261,7 @@ export const Home: React.FC<HomeProps> = ({
           <button
             type="button"
             onClick={startShortcut}
+            style={{ left: arrowAt === 'left' ? 72 : undefined, right: arrowAt === 'right' ? 72 : undefined }}
             className="workout-action pointer-events-auto absolute inset-x-4 flex items-center justify-center gap-2 rounded-xl bg-signal text-base font-bold text-signal-ink"
           >
             <Play className="h-5 w-5" fill="currentColor" />

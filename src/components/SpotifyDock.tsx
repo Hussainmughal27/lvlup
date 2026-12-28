@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import { BarTab, useSwipeAway } from './SwipeAway';
 import { embedHeight, embedUrl, loadSpotify, SpotifyItem } from '../utils/spotify';
 import { EmbedController, loadSpotifyApi } from '../utils/spotifyApi';
@@ -162,7 +162,11 @@ function Dock({ item, slot, front, tucked, hidden, aboveTabs }: DockProps) {
                 </button>
               ))}
             </div>
-            <button className="mt-3 min-h-11 w-full text-sm font-semibold" onClick={() => loadInSpotify(null)}>Stop Spotify</button>
+            <a href={`https://open.spotify.com/${item.kind}/${item.id}`} target="_blank" rel="noreferrer"
+              className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-accent">
+              Full song in the Spotify app <ExternalLink size={16} />
+            </a>
+            <button className="min-h-11 w-full text-sm font-semibold" onClick={() => loadInSpotify(null)}>Stop Spotify</button>
           </>
         )}
         {/* Covers Spotify's bar except its play button, so a tap opens and a swipe tucks it away. */}

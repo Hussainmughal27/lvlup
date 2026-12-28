@@ -324,6 +324,7 @@
 .workout-action {
   height: var(--workout-action-height);
   bottom: var(--tab-clearance);
+  transition: bottom 260ms var(--ease-out), left 260ms var(--ease-out), right 260ms var(--ease-out);
 }
 
 .glass-bar {
@@ -562,25 +563,33 @@ h1, h2 { letter-spacing: -0.02em; }
 .spotify-mini.above-tabs { bottom: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px)); }
 /* The invisible layer over Spotify's bar. The right end is left open for its play button. */
 .spotify-touch { position: absolute; top: 0; bottom: 0; left: 0; right: 48px; touch-action: pan-y; }
-/* What remains of a music bar after swiping it to an edge. */
+/* What remains of a music bar after swiping it away: a key the size of the Start button's height. */
 .bar-tab {
   position: fixed;
-  z-index: 30;
-  bottom: calc(var(--tab-clearance) + var(--workout-action-height) + 12px);
+  z-index: 40;
+  bottom: var(--tab-clearance);
   display: flex;
-  min-width: 34px;
-  min-height: 56px;
+  width: 48px;
+  height: var(--workout-action-height);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
+  touch-action: none;
+  user-select: none;
   border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
   color: var(--color-ink);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  animation: bar-tab-in 220ms var(--ease-out);
 }
-.bar-tab--left { left: max(0px, calc(50% - 240px)); border-radius: 0 14px 14px 0; }
-.bar-tab--right { right: max(0px, calc(50% - 240px)); border-radius: 14px 0 0 14px; }
+.bar-tab--left { left: calc(max(0px, 50% - 240px) + 16px); }
+.bar-tab--right { right: calc(max(0px, 50% - 240px) + 16px); }
+/* Dragged away from the button, it sits flush against the edge. */
+.bar-tab--free.bar-tab--left { left: max(0px, calc(50% - 240px)); border-radius: 0 14px 14px 0; }
+.bar-tab--free.bar-tab--right { right: max(0px, calc(50% - 240px)); border-radius: 14px 0 0 14px; }
+@keyframes bar-tab-in { from { opacity: 0; scale: 0.7; } }
 .spotify-away { position: fixed; left: -9999px; top: 0; display: flex; width: 320px; height: 54px; }
 /* Spotify's smallest player is 80px tall. Drawn at that size and scaled down to match the 54px local strip. */
 .spotify-mini .spotify-frame iframe {
