@@ -432,7 +432,10 @@
   "donkey_kick": {
     "dbId": "Glute_Kickback",
     "dbName": "Glute Kickback",
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-donkey_kick-relaxation.jpg",
+      "/media/exercises/atrova-donkey_kick-tension.jpg"
+    ],
     "instructions": [
       "Kneel on the floor or an exercise mat and bend at the waist with your arms extended in front of you (perpendicular to the torso) in order to get into a kneeling push-up position but with the arms spaced at shoulder width. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
       "As you exhale, lift up your right leg until the hamstrings are in line with the back while maintaining the 90-degree angle bend. Contract the glutes throughout this movement and hold the contraction at the top for a second. Tip: At the end of the movement the upper leg should be parallel to the floor while the calf should be perpendicular to it.",
@@ -441,7 +444,10 @@
     ]
   },
   "fire_hydrant": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-fire_hydrant-relaxation.jpg",
+      "/media/exercises/atrova-fire_hydrant-tension.jpg"
+    ],
     "instructions": [
       "Start on hands and knees, hands under shoulders and knees under hips.",
       "Keep one knee bent and lift it to the side without turning your hips.",
@@ -509,7 +515,10 @@
     "poster": "media/exercise-video/bodyweight_squat.jpg"
   },
   "wall_sit": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-wall_sit-relaxation.jpg",
+      "/media/exercises/atrova-wall_sit-tension.jpg"
+    ],
     "instructions": [
       "Stand with your back against a wall and walk your feet a short distance forward.",
       "Slide down to a comfortable seated position, with your feet flat and knees over your ankles.",
@@ -517,7 +526,10 @@
     ]
   },
   "kettlebell_swing": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-kettlebell_swing-relaxation.jpg",
+      "/media/exercises/atrova-kettlebell_swing-tension.jpg"
+    ],
     "instructions": [
       "Stand with your feet apart and grasp the kettlebell with both hands. Bend slightly at the knees and send your hips back.",
       "Swing the bell back between your legs. Straighten your hips so the bell floats up toward chest height.",
@@ -525,7 +537,10 @@
     ]
   },
   "kettlebell_sumo_squat": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-kettlebell_sumo_squat-relaxation.jpg",
+      "/media/exercises/atrova-kettlebell_sumo_squat-tension.jpg"
+    ],
     "instructions": [
       "Stand with feet wide and toes slightly out. Grip the sides of the kettlebell handle with both hands in front of you.",
       "Bend your knees in line with your toes and lower your hips between your feet.",
@@ -554,7 +569,10 @@
     "poster": "media/exercise-video/dumbbell_romanian_deadlift.jpg"
   },
   "banded_glute_bridge": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-banded_glute_bridge-relaxation.jpg",
+      "/media/exercises/atrova-banded_glute_bridge-tension.jpg"
+    ],
     "instructions": [
       "Loop a resistance band just above your knees. Lie on your back with knees bent and feet flat.",
       "Press your knees gently outward against the band and lift your hips until shoulders, hips and knees line up.",
@@ -562,7 +580,10 @@
     ]
   },
   "banded_lateral_walk": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-banded_lateral_walk-relaxation.jpg",
+      "/media/exercises/atrova-banded_lateral_walk-tension.jpg"
+    ],
     "instructions": [
       "Loop a resistance band above your knees. Stand with feet hip width apart and bend your knees slightly.",
       "Step sideways and follow with the other foot, keeping the band taut.",
@@ -605,7 +626,10 @@
   "incline_push_up": {
     "dbId": "Incline_Push-Up",
     "dbName": "Incline Push-Up",
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-incline_push_up-relaxation.jpg",
+      "/media/exercises/atrova-incline_push_up-tension.jpg"
+    ],
     "instructions": [
       "Stand facing bench or sturdy elevated platform. Place hands on edge of bench or platform, slightly wider than shoulder width.",
       "Position forefoot back from bench or platform with arms and body straight. Arms should be perpendicular to body. Keeping body straight, lower chest to edge of box or platform by bending arms.",
@@ -613,7 +637,10 @@
     ]
   },
   "knee_push_up": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-knee_push_up-relaxation.jpg",
+      "/media/exercises/atrova-knee_push_up-tension.jpg"
+    ],
     "instructions": [
       "Place both knees on the floor and hands just wider than your shoulders. Keep a straight line from knees to head.",
       "Bend your elbows and lower your chest toward the floor, keeping both knees down.",
@@ -687,7 +714,9 @@
   "band_pull_apart": {
     "dbId": "Band_Pull_Apart",
     "dbName": "Band Pull Apart",
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-band_pull_apart-tension.jpg"
+    ],
     "instructions": [
       "Begin with your arms extended straight out in front of you, holding the band with both hands.",
       "Initiate the movement by performing a reverse fly motion, moving your hands out laterally to your sides.",
@@ -769,7 +798,8 @@
   },
   "side_plank": {
     "frames": [
-      "/media/exercises/0113-tension.png"
+      "/media/exercises/atrova-side_plank-relaxation.jpg",
+      "/media/exercises/atrova-side_plank-tension.jpg"
     ],
     "instructions": [
       "Lie on your side with your elbow under your shoulder and feet stacked.",
@@ -778,7 +808,10 @@
     ]
   },
   "dead_bug": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-dead_bug-relaxation.jpg",
+      "/media/exercises/atrova-dead_bug-tension.jpg"
+    ],
     "instructions": [
       "Lie on your back with arms pointing up and hips and knees bent at right angles.",
       "Keep your lower back against the floor as you reach one arm overhead and extend the opposite leg.",
@@ -793,7 +826,10 @@
     "poster": "media/exercise-video/cable_wood_chop.jpg"
   },
   "jumping_jacks": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-jumping_jacks-relaxation.jpg",
+      "/media/exercises/atrova-jumping_jacks-tension.jpg"
+    ],
     "instructions": [
       "Stand with your feet together and arms at your sides.",
       "Jump your feet apart while raising both arms overhead.",
@@ -815,7 +851,10 @@
     "poster": "media/exercise-video/burpee.jpg"
   },
   "jump_rope": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-jump_rope-relaxation.jpg",
+      "/media/exercises/atrova-jump_rope-tension.jpg"
+    ],
     "instructions": [
       "Hold a rope handle in each hand with the rope behind your feet.",
       "Turn your wrists to swing the rope overhead. Jump just high enough for it to pass under your feet.",
@@ -823,7 +862,10 @@
     ]
   },
   "incline_treadmill_walk": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-incline_treadmill_walk-relaxation.jpg",
+      "/media/exercises/atrova-incline_treadmill_walk-tension.jpg"
+    ],
     "instructions": [
       "Attach the safety clip and start the treadmill at a comfortable walking pace.",
       "Gradually raise the incline while keeping a walking stride, with one foot always on the belt.",
@@ -831,7 +873,10 @@
     ]
   },
   "stationary_bike": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-stationary_bike-relaxation.jpg",
+      "/media/exercises/atrova-stationary_bike-tension.jpg"
+    ],
     "instructions": [
       "Adjust the bike seat so your knee stays slightly bent at the bottom of each pedal stroke.",
       "Rest your hands lightly on the bars and start pedaling with low resistance.",
@@ -839,7 +884,10 @@
     ]
   },
   "rowing_machine": {
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-rowing_machine-relaxation.jpg",
+      "/media/exercises/atrova-rowing_machine-tension.jpg"
+    ],
     "instructions": [
       "Secure your feet and hold the handle with both hands. Start with knees bent, arms straight and torso tipped slightly forward.",
       "Push with your legs, lean back slightly, then draw the handle to your lower ribs.",
@@ -849,7 +897,10 @@
   "squat_jump": {
     "dbId": "Freehand_Jump_Squat",
     "dbName": "Freehand Jump Squat",
-    "frames": [],
+    "frames": [
+      "/media/exercises/atrova-squat_jump-relaxation.jpg",
+      "/media/exercises/atrova-squat_jump-tension.jpg"
+    ],
     "instructions": [
       "Cross your arms over your chest.",
       "With your head up and your back straight, position your feet at shoulder width.",
