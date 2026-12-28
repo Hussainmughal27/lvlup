@@ -4,6 +4,7 @@ import { currentSong, next, play, prev, seek, stop, toggle, usePlayer } from '..
 import { fmt, useSongPicker } from './useSongPicker';
 import { Sheet } from './ui/Sheet';
 import { useSpotifyPlayer } from '../utils/spotifyPlayer';
+import { BarTab, useSwipeAway } from './SwipeAway';
 
 export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
   const { picker, note, choose } = useSongPicker();
@@ -11,6 +12,7 @@ export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
   const spotify = useSpotifyPlayer();
   const [expanded, setExpanded] = useState(false);
   const song = currentSong(player);
+  const swipe = useSwipeAway((handle) => handle.closest<HTMLElement>('.music-strip'), () => setExpanded(true));
   if (!song || !player.started) return null;
   if (spotify.item && spotify.front === 'spotify') return null;
 
@@ -25,10 +27,12 @@ export function MiniPlayer({ aboveTabs }: { aboveTabs: boolean }) {
     </>
   );
 
+  if (spotify.tucked) return <BarTab side={spotify.tucked} playing={player.playing} />;
+
   return (
     <>
       <section aria-label="Local music" className={`music-strip transport ${aboveTabs ? 'above-tabs' : ''}`}>
-        <button className="min-w-0 flex-1 gap-3 text-left" onClick={() => setExpanded(true)}>
+        <button className="min-w-0 flex-1 touch-pan-y gap-3 text-left select-none" {...swipe}>
           <span aria-hidden="true" className="ring-art size-9 shrink-0 rounded-md" />
           <span className="min-w-0 flex-1">
             <strong className="block truncate text-sm">{song.name}</strong>

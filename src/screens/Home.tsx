@@ -18,6 +18,8 @@ import { t } from '../i18n';
 import { weekTemplate } from '../utils/schedule';
 import { ROUTINES, routineCover, routineIsFree } from '../utils/routines';
 import { currentSong, usePlayer } from '../utils/musicPlayer';
+import { useSpotifyPlayer } from '../utils/spotifyPlayer';
+import { MusicBars } from '../components/MusicBars';
 import { AchievementState, Exercise, UserSettings, WorkoutSession } from '../types/fitness';
 import {
   getProgramProgress,
@@ -48,6 +50,7 @@ export const Home: React.FC<HomeProps> = ({
   onUpdateSettings,
 }) => {
   const player = usePlayer();
+  const musicOn = useSpotifyPlayer().playing || player.playing;
   const [historyOpen, setHistoryOpen] = useState(false);
   const nowSong = currentSong(player);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -179,7 +182,7 @@ export const Home: React.FC<HomeProps> = ({
           <div className="home-links grid grid-cols-3 border-b border-line">
             <button type="button" className="home-link" onClick={() => navigate('/discover')}><Compass size={16} />Discover</button>
             <button type="button" className="home-link" onClick={() => navigate('/music')} title={nowSong?.name}>
-              <Music2 size={16} className={player.playing ? 'text-accent' : ''} /> Music
+              {musicOn ? <MusicBars on /> : <Music2 size={16} />} Music
             </button>
             <button type="button" className="home-link" onClick={() => navigate('/nutrition')} aria-label={`Nutrition, ${eatenToday} calories`}>
               <Utensils size={16} />{eatenToday ? `${eatenToday.toLocaleString()} kcal` : 'Nutrition'}

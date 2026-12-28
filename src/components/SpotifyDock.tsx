@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronUp, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { BarTab, useSwipeAway } from './SwipeAway';
 import { embedHeight, embedUrl, loadSpotify, SpotifyItem } from '../utils/spotify';
 import { EmbedController, loadSpotifyApi } from '../utils/spotifyApi';
-import { bringToFront, loadInSpotify, useSpotifyPlayer } from '../utils/spotifyPlayer';
+import { bringToFront, loadInSpotify, setSpotifyPlaying, useSpotifyPlayer } from '../utils/spotifyPlayer';
 import { toggle as toggleLocal, usePlayer } from '../utils/musicPlayer';
 
 const uri = (item: SpotifyItem) => `spotify:${item.kind}:${item.id}`;
@@ -13,9 +14,9 @@ const uri = (item: SpotifyItem) => `spotify:${item.kind}:${item.id}`;
  * It shows in place on the Music screen and as a bar elsewhere, which opens into a sheet.
  * The bar is Spotify's own compact player, so it carries each song's cover and colour.
  */
-export function SpotifyDock({ aboveTabs }: { aboveTabs: boolean }) {
-  const { item, slot, front } = useSpotifyPlayer();
-  return item ? <Dock item={item} slot={slot} front={front} aboveTabs={aboveTabs} /> : null;
+export function SpotifyDock({ aboveTabs, hidden }: { aboveTabs: boolean; hidden: boolean }) {
+  const { item, slot, front, tucked } = useSpotifyPlayer();
+  return item ? <Dock item={item} slot={slot} front={front} tucked={tucked} hidden={hidden} aboveTabs={aboveTabs} /> : null;
 }
 
 interface DockProps {
@@ -23,9 +24,12 @@ interface DockProps {
   slot: HTMLElement | null;
   front: 'spotify' | 'local';
   aboveTabs: boolean;
+  tucked: 'left' | 'right' | null;
+  /** Screens whose own buttons sit at the bottom: the music goes on, the bar stays away. */
+  hidden: boolean;
 }
 
-function Dock({ item, slot, front, aboveTabs }: DockProps) {
+function Dock({ item, slot, front, tucked, hidden, aboveTabs }: DockProps) {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [plain, setPlain] = useState(false);
@@ -49,7 +53,10 @@ function Dock({ item, slot, front, aboveTabs }: DockProps) {
         api.createController(target, { uri: uri(first), width: '100%', height: '100%' }, (c) => {
           if (!alive) return c.destroy();
           controller.current = c;
-          c.addListener('playback_update', (e) => setPlaying(!e.data.isPaused));
+          c.addListener('playback_update', (e) => {
+            setPlaying(!e.data.isPaused);
+            setSpotifyPlaying(!e.data.isPaused);
+          });
           if (latest.current.id !== first.id) c.loadUri(uri(latest.current));
         });
       })
@@ -58,12 +65,14 @@ function Dock({ item, slot, front, aboveTabs }: DockProps) {
       alive = false;
       controller.current?.destroy();
       controller.current = null;
+      setSpotifyPlaying(false);
     };
   }, []);
 
   useEffect(() => {
     controller.current?.loadUri(uri(item));
     setPlaying(false);
+    setSpotifyPlaying(false);
   }, [item.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only one song at a time: whichever starts last pauses the other.
@@ -104,7 +113,9 @@ function Dock({ item, slot, front, aboveTabs }: DockProps) {
   }, [slot, item.id]);
 
   const sheet = !inline && open;
-  const bar = !inline && !sheet && !(local.started && front === 'local');
+  const shown = !inline && !sheet && !hidden && !(local.started && front === 'local');
+  const bar = shown && !tucked;
+  const swipe = useSwipeAway((handle) => handle.parentElement, () => setOpen(true));
   // Loaded but out of sight while the phone's own music has the bar.
   const away = !inline && !sheet && !bar;
 
@@ -154,17 +165,10 @@ function Dock({ item, slot, front, aboveTabs }: DockProps) {
             <button className="mt-3 min-h-11 w-full text-sm font-semibold" onClick={() => loadInSpotify(null)}>Stop Spotify</button>
           </>
         )}
-        {bar && (
-          <div className="flex shrink-0">
-            <button className="grid w-10 place-items-center text-muted active:text-ink" aria-label="Open Spotify" onClick={() => setOpen(true)}>
-              <ChevronUp size={20} />
-            </button>
-            <button className="grid w-10 place-items-center text-muted active:text-ink" aria-label="Close Spotify player" onClick={() => loadInSpotify(null)}>
-              <X size={18} />
-            </button>
-          </div>
-        )}
+        {/* Covers Spotify's bar except its play button, so a tap opens and a swipe tucks it away. */}
+        {bar && <button type="button" className="spotify-touch" aria-label="Open Spotify" {...swipe} />}
       </div>
+      {shown && tucked && <BarTab side={tucked} playing={playing} />}
     </>,
     document.body,
   );

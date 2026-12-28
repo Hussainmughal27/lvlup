@@ -560,6 +560,27 @@ h1, h2 { letter-spacing: -0.02em; }
   background: var(--color-bg);
 }
 .spotify-mini.above-tabs { bottom: calc(var(--tab-bar-height) + var(--tab-bottom) + var(--music-height, 0px)); }
+/* The invisible layer over Spotify's bar. The right end is left open for its play button. */
+.spotify-touch { position: absolute; top: 0; bottom: 0; left: 0; right: 48px; touch-action: pan-y; }
+/* What remains of a music bar after swiping it to an edge. */
+.bar-tab {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(var(--tab-clearance) + var(--workout-action-height) + 12px);
+  display: flex;
+  min-width: 34px;
+  min-height: 56px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+}
+.bar-tab--left { left: max(0px, calc(50% - 240px)); border-radius: 0 14px 14px 0; }
+.bar-tab--right { right: max(0px, calc(50% - 240px)); border-radius: 14px 0 0 14px; }
 .spotify-away { position: fixed; left: -9999px; top: 0; display: flex; width: 320px; height: 54px; }
 /* Spotify's smallest player is 80px tall. Drawn at that size and scaled down to match the 54px local strip. */
 .spotify-mini .spotify-frame iframe {
