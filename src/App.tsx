@@ -1,4 +1,5 @@
 import { MiniPlayer } from './components/MiniPlayer';
+import { SpotifyDock } from './components/SpotifyDock';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ExerciseDetailSheet } from './components/ExerciseDetailSheet';
 import { TAB_PATHS, TabBar } from './components/TabBar';
@@ -521,6 +522,8 @@ export function App() {
       {path !== '/welcome' && path !== '/summary' && path !== '/music' && (
         <MiniPlayer key={path} aboveTabs={isTab} />
       )}
+
+      {path !== '/welcome' && <SpotifyDock aboveTabs={isTab} />}
 
       <ExercisePickerModal
         open={emptyPicker}

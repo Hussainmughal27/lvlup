@@ -8,12 +8,12 @@ import {
   SpotifyItem,
   defaultLabel,
   embedHeight,
-  embedUrl,
   fetchTitle,
   loadSpotify,
   parseSpotify,
   saveSpotify,
 } from '../utils/spotify';
+import { loadInSpotify, setSpotifySlot } from '../utils/spotifyPlayer';
 
 
 const mb = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
@@ -209,6 +209,10 @@ const SpotifyTab: React.FC = () => {
 
   const current = items.find((i) => i.id === active);
 
+  useEffect(() => {
+    loadInSpotify(current ?? null);
+  }, [current?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <div className="space-y-4">
       <div className="flex gap-2">
@@ -238,20 +242,8 @@ const SpotifyTab: React.FC = () => {
       </div>
       {error && <p className="text-xs font-semibold text-danger">{error}</p>}
 
-      {current && (
-        <div className="overflow-hidden rounded-2xl">
-          <iframe
-            key={current.id}
-            title={`Spotify: ${current.label}`}
-            src={embedUrl(current)}
-            width="100%"
-            height={embedHeight(current.kind)}
-            style={{ border: 0, colorScheme: 'normal' }}
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-          />
-        </div>
-      )}
+      {/* The player is drawn here by SpotifyDock. Tapping a saved item brings it back after closing. */}
+      {current && <div ref={setSpotifySlot} style={{ height: embedHeight(current.kind) }} />}
 
       {items.length > 0 && (
         <section className="space-y-3">
@@ -261,7 +253,10 @@ const SpotifyTab: React.FC = () => {
               <div key={i.id} className="flex min-h-14 items-center">
                 <button
                   type="button"
-                  onClick={() => setActive(i.id)}
+                  onClick={() => {
+                    setActive(i.id);
+                    loadInSpotify(i);
+                  }}
                   className="flex min-h-14 min-w-0 flex-1 flex-col justify-center text-left active:opacity-70"
                 >
                   <span className={`truncate text-[15px] font-bold ${i.id === active ? 'text-accent' : ''}`}>{i.label}</span>
